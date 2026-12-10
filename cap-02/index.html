@@ -392,7 +392,7 @@ details p b{color:var(--teal)}
       <span class="eyebrow">Um cabo de guerra quase empatado</span>
       <h2>A vitória por uma diferença minúscula</h2>
       <p>Aqui vem a parte surpreendente. Você deve imaginar que, num ímã tão forte, quase todos os prótons vão para o time a favor. Nada disso.</p>
-      <p>O calor do corpo deixa os prótons agitados, e eles ficam trocando de time o tempo todo. No fim, a disputa fica <strong>quase empatada</strong>. Num aparelho comum, de cada <strong>1 milhão</strong> de prótons, só uns <strong>5 a mais</strong> ficam no time a favor.</p>
+      <p>O calor do corpo deixa os prótons agitados, e eles ficam trocando de time o tempo todo. No fim, a disputa fica <strong>quase empatada</strong>. Num aparelho comum, de cada <strong>1 milhão</strong> de prótons, o time a favor tem só uns <strong>5 a mais</strong> que o time contra.</p>
       <p>Parece nada. Mas lembre-se da gota d'água com trilhões e trilhões de prótons: 5 em cada milhão, ali, ainda são <strong>milhares de trilhões de bussolinhas extras</strong>, todas puxando para o mesmo lado. Somadas, elas formam uma "seta" que o aparelho consegue medir.</p>
     </div>
     <div class="card reveal" style="gap:18px">
@@ -460,7 +460,7 @@ details p b{color:var(--teal)}
     <figure class="fig reveal"><img src="../img/cap02/11-estacao-de-radio.webp" width="1400" height="781" loading="lazy" alt="Rádio antigo emitindo ondas que fazem os prótons dançarem no mesmo ritmo"></figure>
     <div class="box box--tip reveal">
       <h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/><circle cx="12" cy="12" r="9"/></svg>Uma estação de rádio dentro de você</h3>
-      <p>64 milhões de voltas por segundo é um ritmo muito parecido com o das ondas de rádio FM. É por isso que o aparelho usa <b>ondas de rádio</b> para conversar com os prótons: elas "falam no mesmo ritmo". Como sintonizar exatamente essa estação é o assunto do Capítulo 3.</p>
+      <p>64 milhões de voltas por segundo é o ritmo das ondas de rádio, da mesma família das de FM e TV. É por isso que o aparelho usa <b>ondas de rádio</b> para conversar com os prótons: elas "falam no mesmo ritmo". Como sintonizar exatamente essa estação é o assunto do Capítulo 3.</p>
     </div>
     </div>
   </div>
@@ -537,7 +537,7 @@ $('sum').innerHTML=['O hidrogênio é o átomo mais comum do corpo, e seu núcle
   .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
 $('quiz').innerHTML=[
  ['1. Por que o próton se comporta como um ímã?','<b>Porque ele tem carga elétrica e gira sem parar.</b> Carga elétrica girando cria um campo magnético, como num eletroímã.'],
- ['2. Dentro do aparelho, quase todos os prótons ficam no time a favor?','<b>Não.</b> A disputa fica quase empatada: só uns 5 a mais em cada milhão. Mas, como há trilhões de prótons, essa sobra já basta para gerar sinal.'],
+ ['2. Dentro do aparelho, quase todos os prótons ficam no time a favor?','<b>Não.</b> A disputa fica quase empatada: o time a favor tem só uns 5 a mais que o time contra, em cada milhão. Mas, como há trilhões de prótons, essa sobra já basta para gerar sinal.'],
  ['3. O que acontece com o "bambear" dos prótons num aparelho de 3 tesla, comparado com um de 1,5 tesla?','<b>Ele fica duas vezes mais rápido.</b> A velocidade da precessão acompanha a força do ímã: cerca de 128 milhões de voltas por segundo a 3 tesla.']
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
@@ -561,7 +561,7 @@ $('myths').innerHTML=[
     ['Zoom 2','Uma gota d\'água','Trilhões e trilhões de moléculas H₂O.'],
     ['Zoom 3','O átomo de hidrogênio','Um núcleo no centro e um elétron em volta.'],
     ['Zoom 4','O próton','Uma bolinha com carga "+" que gira sem parar.']
-  ].map(([s,h,p],i)=>`<div class="zc reveal"><img src="../img/cap02/${["02-zoom-corpo","03-zoom-gota","04-zoom-atomo","05-zoom-proton"][i]}.webp" width="700" height="525" loading="lazy" alt=""><div><small>${s}</small><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+  ].map(([s,h,p],i)=>`<div class="zc reveal"><img src="../img/cap02/${["02-zoom-corpo","03-zoom-gota","04-zoom-atomo","05-zoom-proton"][i]}.webp" width="700" height="525" loading="lazy" alt="${h}"><div><small>${s}</small><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 }
 
 /* laboratório */

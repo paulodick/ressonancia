@@ -512,11 +512,11 @@ $('quiz').innerHTML=[
  ['3. Por que não se pode entrar na sala com objetos de metal, mesmo quando ninguém está fazendo exame?','<b>Porque o ímã nunca desliga.</b> Ele atrai com força objetos que contêm ferro, a qualquer hora do dia.']
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
- ['m','"A ressonância usa radiação, como o raio-X."','Ela usa um ímã e ondas de rádio, parecidas com as de uma estação de FM. Não há radiação ionizante, a do raio-X e da tomografia.'],
+ ['m','"A ressonância usa radiação, como o raio-X."','Ela usa um ímã e ondas de rádio, da mesma família das de FM e TV. Não há radiação ionizante, a do raio-X e da tomografia.'],
  ['v','"O ímã continua ligado depois que o exame acaba."','O ímã é feito de fios supercondutores mergulhados em hélio líquido. Ele fica ligado o tempo todo, por anos.'],
  ['v','"É preciso tirar todo objeto de metal antes de entrar."','Chaves, moedas, grampos e celulares podem ser puxados com força pelo ímã. E cartões de banco podem ser apagados.'],
  ['m','"Quem tem qualquer implante nunca pode fazer ressonância."','Muitos implantes modernos são compatíveis com o exame. Mas a equipe precisa saber de todos eles antes, para confirmar se é seguro.'],
- ['m','"O exame dói."','Não se sente nada além do barulho e, às vezes, um leve calor. O mais difícil costuma ser ficar parado.'],
+ ['m','"O exame dói."','Não se sente nada além do barulho e, às vezes, um leve calor ou um leve formigamento, que deve ser avisado à equipe. O mais difícil costuma ser ficar parado.'],
  ['v','"Ficar imóvel faz diferença na imagem."','Cada imagem leva de segundos a minutos para ser montada. Qualquer movimento borra o resultado, como numa foto de longa exposição.']
 ].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
 $('cmp').innerHTML=[
@@ -527,7 +527,7 @@ $('cmp').innerHTML=[
 ].map(([n,r,how,best,time],i)=>`<div class="cmpc ${i===3?'cmpc--rm':''}"><h3>${n}</h3><span class="tag ${r?'tag--yes':'tag--no'}">${r?'Usa radiação ionizante':'Sem radiação ionizante'}</span><dl><div><dt>Como "enxerga"</dt><dd>${how}</dd></div><div><dt>Brilha em</dt><dd>${best}</dd></div><div><dt>Duração típica</dt><dd>${time}</dd></div></dl></div>`).join('');
 
 /* passos */
-const stepImg={on:"img/cap01/05-passo-alinhar.webp",rf:"img/cap01/06-passo-empurrar.webp",listen:"img/cap01/07-passo-escutar.webp",build:"img/cap01/08-passo-montar.webp"};
+const stepImg={on:"../img/cap01/05-passo-alinhar.webp",rf:"../img/cap01/06-passo-empurrar.webp",listen:"../img/cap01/07-passo-escutar.webp",build:"../img/cap01/08-passo-montar.webp"};
 const icons={
  on:`<rect x="20" y="30" width="160" height="90" rx="45" fill="none" stroke="#7FD3D0" stroke-width="6"/>${[50,80,110,140].map(x=>`<line x1="${x}" y1="98" x2="${x}" y2="58" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M${x-7} 64 L${x} 52 L${x+7} 64" fill="#fff"/>`).join('')}`,
  rf:`${[0,1,2].map(i=>`<path d="M${30+i*18} 75 q10 -${30-i*6} 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#EE6C1E" stroke-width="4" opacity="${1-i*.3}" transform="translate(0 ${i*14-14})"/>`).join('')}<line x1="150" y1="100" x2="178" y2="80" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
@@ -539,7 +539,7 @@ $('steps').innerHTML=[
  ['rf','Passo 2','Empurrar','Uma onda de rádio, na frequência certa, dá um "empurrão" nas bussolinhas e as tira da fila por um instante.'],
  ['listen','Passo 3','Escutar','Deitadas e girando juntas, as bussolinhas funcionam como um ímã que gira e produzem um sinal de rádio fraquinho. Uma antena perto do corpo capta esse sinal, que vai sumindo à medida que elas voltam para a fila.'],
  ['build','Passo 4','Montar','Um computador junta milhares desses ecos e calcula quanto sinal veio de cada ponto. O resultado é a imagem.']
-].map(([k,n,h,p])=>`<div class="step reveal"><div class="step__art">${stepImg[k]?`<img src="${stepImg[k]}" width="800" height="600" loading="lazy" alt="">`:`<svg viewBox="0 0 200 140" aria-hidden="true">${icons[k]}</svg>`}</div><div class="step__body"><span class="step__n">${n}</span><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+].map(([k,n,h,p])=>`<div class="step reveal"><div class="step__art">${stepImg[k]?`<img src="${stepImg[k]}" width="800" height="600" loading="lazy" alt="${h}">`:`<svg viewBox="0 0 200 140" aria-hidden="true">${icons[k]}</svg>`}</div><div class="step__body"><span class="step__n">${n}</span><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 
 /* laboratório das bussolinhas */
 {

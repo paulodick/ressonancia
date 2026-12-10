@@ -364,7 +364,7 @@ details p b{color:var(--teal)}
     <figure class="fig reveal">
       <img src="../img/cap03/06-estacao-protons.webp" width="1400" height="781" loading="lazy" alt="Mostrador de rádio sintonizado enviando uma onda até o aparelho de ressonância, onde os prótons bambeiam">
       <svg viewBox="0 0 520 300" id="dial" role="img" aria-label="Mostrador de rádio de 40 a 140 megahertz com as estações dos prótons a 64 e 128 megahertz e a faixa FM entre 88 e 108"></svg>
-      <figcaption>Um "dial" de rádio. Os prótons de um aparelho de 1,5 tesla "tocam" perto de 64. Os de um aparelho de 3 tesla, perto de 128. A faixa FM do seu carro fica bem no meio.</figcaption>
+      <figcaption>Um "dial" de rádio. Os prótons de um aparelho de 1,5 tesla "tocam" perto de 64. Os de um aparelho de 3 tesla, perto de 128. Entre os dois ficam as rádios FM do seu carro.</figcaption>
     </figure>
   </div>
 </section>
@@ -406,7 +406,7 @@ details p b{color:var(--teal)}
       <h2>Um pulso curtinho que <span class="hl">deita a seta</span></h2>
       <p>A onda de rádio não fica ligada o tempo todo. Ela chega em <strong>pulsos</strong>, rajadas de milésimos de segundo, como empurrões rápidos no balanço.</p>
       <p>Cada pulso inclina a "seta total" dos prótons, aquela soma de todas as bussolinhas que você conheceu no Capítulo 2. Um pulso fraco inclina pouco. Um pulso mais longo ou mais forte inclina mais.</p>
-      <p>O empurrão mais famoso é o que <strong>deita a seta por completo</strong>, deixando-a de lado, girando como um pião caído. Os técnicos chamam isso de <strong>pulso de 90 graus</strong>. Há também o de <strong>180 graus</strong>, que vira a seta de cabeça para baixo.</p>
+      <p>O empurrão mais famoso é o que <strong>deita a seta por completo</strong>, deixando-a de lado, girando como um pião caído. Os técnicos chamam isso de <strong>pulso de 90 graus</strong>. Há também o de <strong>180 graus</strong>, um empurrão duas vezes "maior" que o de 90, que vira a seta de cabeça para baixo.</p>
     </div>
     <figure class="fig reveal">
       <img src="../img/cap03/07-empurrao-angulos.webp" width="1400" height="781" loading="lazy" alt="Três painéis: seta do próton levemente inclinada, deitada e virada de cabeça para baixo">
@@ -436,7 +436,7 @@ details p b{color:var(--teal)}
       <span class="eyebrow">O sinal</span>
       <h2>Um ímã girando <span class="or">gera eletricidade</span></h2>
       <p>Você já viu um dínamo de bicicleta? Um ímã gira dentro de um enrolado de fio e, como num passe de mágica, a lâmpada acende. Usinas hidrelétricas fazem a mesma coisa em tamanho gigante: <strong>ímã girando perto de fio gera corrente elétrica</strong>.</p>
-      <p>Depois do empurrão, a seta dos prótons está deitada e girando rapidinho. Ou seja: há um ímã girando dentro do seu corpo. Uma <strong>antena</strong> colocada pertinho, que nada mais é que um fio enrolado, sente esse giro e produz uma correntezinha elétrica.</p>
+      <p>Depois do empurrão, a seta dos prótons está deitada e girando rapidinho. Ou seja: há um ímã girando dentro do seu corpo. Uma <strong>antena</strong> colocada pertinho, que nada mais é que um fio enrolado, sente esse giro e produz uma correntezinha elétrica. Só a parte da seta que ficou deitada gera sinal; a parte que continua de pé não é ouvida.</p>
       <p>Essa corrente é o <strong>sinal da ressonância</strong>. Ela é fraquíssima, milhões de vezes mais fraca que a de uma pilha, mas os computadores do aparelho conseguem ouvi-la e transformá-la em imagem.</p>
     </div>
     <figure class="fig reveal">
@@ -530,7 +530,7 @@ $('quiz').innerHTML=[
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
  ['m','"Ressonância quer dizer que o corpo vibra ou treme durante o exame."','Quem "ressoa" são os prótons, num nível microscópico. Você não sente nada vibrando. A vibração que se percebe é a do próprio aparelho, junto com o barulho.'],
- ['v','"O aparelho usa ondas de rádio, parecidas com as de uma estação FM."','A frequência fica na mesma região das rádios. A diferença é que o aparelho emite em pulsos curtos e numa sala fechada e blindada.'],
+ ['v','"O aparelho usa ondas de rádio, parecidas com as de uma estação FM."','A frequência é vizinha da das rádios FM e da TV. A diferença é que o aparelho emite em pulsos curtos e numa sala fechada e blindada.'],
  ['m','"Quanto mais forte o empurrão, melhor a imagem."','O que importa é o ritmo certo e o tamanho certo do empurrão. Cada tipo de imagem usa um ângulo diferente, e nem sempre o maior é o melhor.'],
  ['v','"É normal sentir um leve calor durante o exame."','Parte da energia das ondas vira calor. O aparelho limita essa quantidade o tempo todo. Se ficar desconfortável, avise a equipe.'],
  ['m','"O sinal que vem do corpo é forte."','Ele é fraquíssimo, milhões de vezes mais fraco que uma pilha. Por isso a sala é blindada e as antenas ficam bem perto da região examinada.']
@@ -550,7 +550,7 @@ $('myths').innerHTML=[
     ['glass','A taça de cristal','Um cantor que acerta a nota exata da taça pode fazê-la vibrar forte, sem encostar nela.'],
     ['radio','O rádio','Entre centenas de estações no ar, o rádio só "responde" àquela em que está sintonizado.'],
     ['bridge','A ponte e os soldados','Tropas costumam desfazer o passo ao cruzar pontes, para não balançá-las no ritmo delas.']
-  ].map(([k,h,p])=>`<div class="ex reveal"><img src="../img/cap03/${exImg[k]}.webp" width="700" height="523" loading="lazy" alt=""><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+  ].map(([k,h,p])=>`<div class="ex reveal"><img src="../img/cap03/${exImg[k]}.webp" width="700" height="523" loading="lazy" alt="${h}"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 }
 
 /* dial */

@@ -364,6 +364,7 @@ details p b{color:var(--teal)}
       <p>Só que essa desafinação tem <strong>dois culpados</strong>.</p>
       <p><strong class="or">O primeiro é o próprio ímã.</strong> Ele é fortíssimo, mas não é perfeito. Em alguns pontos ele é um tiquinho mais forte, em outros um tiquinho mais fraco. Quem está num ponto mais forte gira um pouco mais rápido. Quem está num ponto mais fraco gira um pouco mais devagar.</p>
       <p><strong class="hl">O segundo são os vizinhos.</strong> Cada próton é empurrado o tempo todo pelos pequenos ímãs que passam ao lado. É uma bagunça que muda a cada instante.</p>
+      <p>Perto de ar, osso e metal, o próprio corpo também entorta um pouquinho o campo. Esse entortamento entra no time do primeiro culpado, porque também não muda com o tempo.</p>
       <p>A boa notícia: o primeiro culpado é <strong>sempre o mesmo</strong>. E tudo o que é sempre igual pode ser desfeito.</p>
     </div>
     <div class="figstack">
@@ -385,7 +386,8 @@ details p b{color:var(--teal)}
       <p>Imagine cinco corredores numa pista. Eles saem juntos, mas cada um tem seu ritmo. Depois de alguns segundos, estão todos espalhados: o mais rápido lá na frente, o mais lento lá atrás.</p>
       <p>Agora o juiz apita e todo mundo dá <strong>meia-volta</strong>, cada um mantendo o mesmo ritmo de antes.</p>
       <p>O que acontece? O mais rápido, que tinha ido mais longe, também volta mais rápido. O mais lento, que estava pertinho, volta devagar. Resultado: <strong>todos cruzam a linha de largada exatamente ao mesmo tempo</strong>.</p>
-      <p>Na ressonância, os corredores são os prótons, e o apito é um <strong>segundo empurrão de rádio</strong>, mais forte, que vira todos eles do avesso. No momento em que se reencontram, o coro volta a cantar junto e a antena ouve o sinal de novo. Esse é o <strong>eco</strong>.</p>
+      <p><em>Na física real, os prótons não voltam correndo: a posição deles é espelhada, eles continuam girando no mesmo sentido, e os mais rápidos passam a ficar atrás. O efeito é o mesmo da meia-volta.</em></p>
+      <p>Na ressonância, os corredores são os prótons, e o apito é um <strong>segundo empurrão de rádio</strong>, do tipo que vira a seta de cabeça para baixo (o de 180 graus), e que vira todos eles do avesso. No momento em que se reencontram, o coro volta a cantar junto e a antena ouve o sinal de novo. Esse é o <strong>eco</strong>.</p>
     </div>
     <figure class="picfig reveal"><img class="pic" src="../img/cap05/03-corrida.webp" alt="Cinco prótons espalhados numa pista de luz, cada um prestes a dar meia-volta" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Quem foi mais longe volta mais rápido. Por isso todos chegam juntos.</figcaption></figure>
   </div>
@@ -404,7 +406,7 @@ details p b{color:var(--teal)}
     <div class="prose read reveal">
       <span class="eyebrow">Passo a passo</span>
       <h2>O eco em quatro tempos</h2>
-      <p>Tudo isso acontece em menos de um décimo de segundo, e se repete muitas vezes durante o exame.</p>
+      <p>Tudo isso acontece em frações de segundo, e se repete muitas vezes durante o exame.</p>
     </div>
     <div class="steps4" id="steps"></div>
   </div>
@@ -467,7 +469,7 @@ details p b{color:var(--teal)}
       <span class="eyebrow">A hora de escutar</span>
       <h2>O eco tem hora marcada: o <span class="hl">TE</span></h2>
       <p>Repare numa coisa no laboratório: se o apito vem depois de 1 segundo, o eco chega no segundo 2. Se o apito vem depois de 3 segundos, o eco chega no segundo 6. O eco sempre aparece no <strong>dobro do tempo do apito</strong>.</p>
-      <p>Isso dá ao aparelho um controle precioso: escolhendo a hora do apito, ele escolhe <strong>a hora exata em que vai escutar</strong>. Esse intervalo, do primeiro empurrão até o eco, se chama <strong>tempo de eco</strong>, ou simplesmente <strong>TE</strong>. Você vai ver essa sigla em quase todo laudo e em toda tela de aparelho.</p>
+      <p>Isso dá ao aparelho um controle precioso: escolhendo a hora do apito, ele escolhe <strong>a hora exata em que vai escutar</strong>. Esse intervalo, do primeiro empurrão até o eco, se chama <strong>tempo de eco</strong>, ou simplesmente <strong>TE</strong>. Você vai ver essa sigla em toda tela de protocolo do aparelho.</p>
     </div>
     <figure class="picfig reveal" style="max-width:880px"><img class="pic" src="../img/cap05/10-hora-marcada.webp" alt="Cronômetro com uma linha do tempo: dois pulsos de rádio e, depois, o pico do eco" width="1400" height="788" loading="lazy" decoding="async"><figcaption>O eco aparece à mesma distância do segundo empurrão que o segundo empurrão está do primeiro.</figcaption></figure>
     <div class="timeline">
@@ -563,7 +565,7 @@ const F='font-family="Inter"';
 /* textos */
 $('goals').innerHTML=['Por que o sinal dos prótons some tão depressa','Qual parte desse sumiço pode ser desfeita','O que é um eco e como ele é criado','Por que o eco sempre chega no dobro do tempo','O que é o TE, sigla que aparece em todo exame','Como o eco ajuda a água a brilhar nas fotos']
   .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
-$('sum').innerHTML=['O sinal dos prótons some depressa por dois motivos: o ímã imperfeito e os vizinhos.','O defeito do ímã é sempre igual, então pode ser desfeito.','Um segundo empurrão faz os prótons darem meia-volta, como corredores ao ouvir um apito.','Quando eles se reencontram, o sinal volta: isso é o eco.','O eco chega no dobro do tempo do apito. Esse intervalo se chama TE.','O que o eco não recupera vem do próprio corpo, e é isso que faz a água brilhar em T2.']
+$('sum').innerHTML=['O sinal dos prótons some depressa por dois motivos: a desafinação fixa (ímã imperfeito, ar, metal) e os vizinhos.','A desafinação fixa é sempre igual, então pode ser desfeita.','Um segundo empurrão faz os prótons darem meia-volta, como corredores ao ouvir um apito.','Quando eles se reencontram, o sinal volta: isso é o eco.','O eco chega no dobro do tempo do apito. Esse intervalo se chama TE.','O que o eco não recupera vem do próprio corpo, e é isso que faz a água brilhar em T2.']
   .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
 $('quiz').innerHTML=[
  ['1. Se o segundo empurrão acontece 40 milésimos de segundo depois do primeiro, quando chega o eco?','<b>Aos 80 milésimos de segundo.</b> O eco sempre chega no dobro do tempo do apito.'],
@@ -575,7 +577,7 @@ $('myths').innerHTML=[
  ['v','"O eco recupera um sinal que parecia ter sumido."','É exatamente isso. O sinal não tinha acabado, só estava "embaralhado". O segundo empurrão desembaralha.'],
  ['m','"Com ecos suficientes, dá para recuperar o sinal para sempre."','Cada eco sai um pouco mais fraco, por causa dos vizinhos. Depois de um tempo, não sobra mais nada para recuperar.'],
  ['v','"Muitos exames usam vários ecos seguidos para ganhar tempo."','Sim. As sequências rápidas encadeiam dezenas de ecos para montar a imagem em menos tempo.'],
- ['m','"O eco é um defeito que atrapalha a imagem."','É o contrário: o eco é a ferramenta que limpa o defeito do ímã e deixa aparecer o que realmente vem do corpo.']
+ ['m','"O eco é um defeito que atrapalha a imagem."','É o contrário: o eco é a ferramenta que limpa a desafinação fixa e deixa aparecer o que realmente vem do corpo.']
 ].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
 
 /* figura 1: sinal que some */
@@ -619,7 +621,7 @@ $('myths').innerHTML=[
   const S=[
    ['1º empurrão','Todos deitam juntos','O primeiro empurrão de rádio deita os prótons, que começam a girar juntos. A antena escuta um canto forte.',ring+'<circle cx="100" cy="23" r="22" fill="rgba(238,108,30,.25)"/>'+dots(spread(0))],
    ['Espalham','O coro desafina','Cada próton gira no seu ritmo. Uns vão na frente, outros ficam para trás, e o canto some.',ring+dots(spread(30))],
-   ['2º empurrão','O apito: meia-volta','Um empurrão mais forte vira todos do avesso. Agora quem estava na frente fica atrás.',ring+dots(spread(30).map(([x,y])=>[200-x,y]),'#7FD3D0')+'<path d="M70 130 q30 16 60 0" fill="none" stroke="#fff" stroke-width="2.5" marker-end="url(#sa)"/>'],
+   ['2º empurrão','O apito: meia-volta','Um empurrão de 180 graus vira todos do avesso. Agora quem estava na frente fica atrás.',ring+dots(spread(30).map(([x,y])=>[200-x,y]),'#7FD3D0')+'<path d="M70 130 q30 16 60 0" fill="none" stroke="#fff" stroke-width="2.5" marker-end="url(#sa)"/>'],
    ['Eco','Reencontro','Mantendo o mesmo ritmo, todos se juntam de novo no mesmo instante. O canto volta: é o eco.',ring+'<circle cx="100" cy="23" r="22" fill="rgba(127,211,208,.3)"/><circle cx="100" cy="23" r="32" fill="none" stroke="#F2A877" stroke-width="2" opacity=".6"/>'+dots(spread(0),'#7FD3D0')]
   ];
   const IMG=['05-tempo1','06-tempo2','07-tempo3','08-tempo4'];
