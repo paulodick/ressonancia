@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 7 · O endereço de cada ponto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: o vetor de magnetização voltando para casa em espiral; curvas T1/T2 vivas
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+</style>
+</head>
+<body>
+
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#problema">O problema</a>
+      <a href="#rampa">A rampa</a>
+      <a href="#fatia">A fatia</a>
+      <a href="#lab">Experimente</a>
+      <a href="#linha">Linha e coluna</a>
+      <a href="#barulho">O barulho</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 7</span><span class="chip chip--teal">Do zero, sem fórmulas</span></div>
+      <h1>O endereço de cada ponto</h1>
+      <p class="opener__sub">Como o aparelho descobre de onde veio cada pedacinho do sinal</p>
+      <p class="opener__lead">Até aqui, a antena escuta o corpo inteiro cantando ao mesmo tempo. É como ouvir um estádio lotado: dá para saber que tem gente cantando, mas não quem está cantando, nem onde. Para virar imagem, cada pedacinho do corpo precisa de um <strong style="color:#fff">endereço</strong>. Quem dá esse endereço são uns ímãs extras chamados <strong style="color:#fff">gradientes</strong>. E sim, são eles que fazem todo aquele barulho.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: corpo com uma grade de linhas e um ponto destacado">
+      <img src="../img/cap07/01-abertura.webp" alt="Corpo translúcido dentro de uma grade de luz, com uma fatia laranja acesa e um ponto branco marcando um endereço" width="699" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O PROBLEMA ============ -->
+<section class="section" id="problema">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">O problema</span>
+      <h2>Um coral inteiro, <span class="hl">sem endereço</span></h2>
+      <p>Lembra da estação de rádio dos prótons? No capítulo 3, você viu que todos eles "cantam" na mesma frequência, que depende só da força do ímã. Num aparelho de 1,5 tesla, cerca de 64 milhões de voltas por segundo.</p>
+      <p>Isso é ótimo para fazer os prótons responderem. Mas cria um problema: se todo mundo canta <strong>na mesma nota</strong>, a antena não tem como saber se o som veio da cabeça, do joelho ou do pé.</p>
+      <p>A saída é genial: fazer cada lugar do corpo cantar numa nota <strong>um pouquinho diferente</strong>. Aí basta escutar a nota para saber o endereço.</p>
+    </div>
+    <div class="figstack">
+<figure class="picfig reveal"><img class="pic" src="../img/cap07/02-sem-endereco.webp" alt="Dois corpos deitados: à esquerda as ondas se embaralham até a antena; à direita chegam separadas por cor" width="1242" height="698" loading="lazy" decoding="async"><figcaption>Sem gradiente, o som de todo o corpo chega embaralhado. Com gradiente, cada altura chega com a sua cor.</figcaption></figure>
+<figure class="fig reveal">
+      <svg viewBox="0 0 520 330" id="fig1" role="img" aria-label="Sem gradiente, todos cantam a mesma nota; com gradiente, cada altura do corpo canta uma nota diferente"></svg>
+      <figcaption>À esquerda, todos cantam a mesma nota e o som se mistura. À direita, cada altura do corpo ganha a sua nota.</figcaption>
+    </figure>
+</div>
+  </div>
+</section>
+
+<!-- ============ A RAMPA ============ -->
+<section class="section bg-cream" id="rampa">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">A ferramenta</span>
+      <h2>Uma <span class="or">rampa</span> no ímã</h2>
+      <p>Dentro do tubo, além do ímã gigante, existem três conjuntos de bobinas extras: os <strong>gradientes</strong>. Quando ligados, eles deixam o ímã <strong>um tiquinho mais forte de um lado e um tiquinho mais fraco do outro</strong>, como uma rampa suave.</p>
+      <p>E como a nota dos prótons depende da força do ímã, a rampa de força vira uma rampa de notas. Os prótons perto da cabeça cantam um pouco mais agudo. Os perto dos pés, um pouco mais grave.</p>
+      <p>É exatamente como um <strong>teclado de piano</strong>: cada tecla, uma posição; cada posição, uma nota. Ouvindo a nota, você sabe qual tecla foi tocada.</p>
+      <p>São três gradientes porque o corpo tem três direções: da cabeça aos pés, da esquerda para a direita e da frente para as costas.</p>
+    </div>
+    <div class="figstack">
+<figure class="picfig reveal"><img class="pic" src="../img/cap07/03-rampa.webp" alt="Aparelho em corte mostrando as bobinas de gradiente e um corpo envolto por luz que vai do turquesa nos pés ao laranja na cabeça" width="1242" height="698" loading="lazy" decoding="async"><figcaption>As bobinas de gradiente ficam entre o ímã e o túnel. Elas criam a rampa de força ao longo do corpo.</figcaption></figure>
+<figure class="fig reveal">
+      <svg viewBox="0 0 520 330" id="fig2" role="img" aria-label="Rampa de força do ímã ao longo do corpo, como um teclado de piano"></svg>
+      <figcaption>O gradiente cria uma rampa de força ao longo do corpo. Cada altura passa a ter a sua própria nota.</figcaption>
+    </figure>
+</div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(30px,4vw,48px)">
+    <div class="box box--tip reveal" style="max-width:880px">
+      <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Quanto é "um tiquinho"?</h3>
+      <p>A rampa é minúscula perto do ímã principal: muda a força em menos de 1% de uma ponta do corpo à outra. Mas os prótons são tão sensíveis à nota que essa diferença já basta para separar pontos a menos de 1 milímetro de distância.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A FATIA ============ -->
+<section class="section" id="fatia">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Passo 1 · A fatia</span>
+      <h2>Primeiro, escolher <span class="hl">uma fatia</span></h2>
+      <p>Com a rampa ligada, o aparelho manda o empurrão de rádio numa faixa estreita de notas. Lembra da ressonância? Só responde quem está <strong>sintonizado</strong>. Então só os prótons de uma camada fina do corpo se deitam. O resto nem percebe.</p>
+      <p>É como fatiar um pão: o aparelho escolhe uma fatia de cada vez. Mudando a nota, a fatia anda pelo corpo. Alargando a faixa de notas, a fatia fica mais grossa.</p>
+      <p>E tem um bônus: como existem três gradientes, a fatia pode ser cortada <strong>em qualquer direção</strong>, sem mexer você na mesa. Os médicos usam três nomes:</p>
+    </div>
+    <div class="figstack">
+<figure class="picfig reveal"><img class="pic" src="../img/cap07/04-fatia.webp" alt="Corpo translúcido deitado com uma única fatia acesa em laranja na altura do peito, atingida por um feixe de rádio" width="932" height="698" loading="lazy" decoding="async"><figcaption>O empurrão de rádio só acorda os prótons da fatia que tem a nota certa.</figcaption></figure>
+<figure class="fig reveal">
+      <svg viewBox="0 0 520 330" id="fig3" role="img" aria-label="Os três planos de corte: axial, sagital e coronal"></svg>
+      <figcaption>Axial corta como fatias de pão, de cima para baixo. Sagital divide em lado esquerdo e direito. Coronal separa frente e costas.</figcaption>
+    </figure>
+<figure class="picfig reveal"><img class="pic" src="../img/cap07/05-tres-planos.webp" alt="Três cabeças translúcidas cortadas por planos de luz: horizontal laranja, vertical de lado e vertical de frente" width="1242" height="698" loading="lazy" decoding="async"></figure>
+</div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section bg-cream" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Encontre a fatia</h2>
+      <p>Você está sintonizando o empurrão de rádio. Mude a nota para mover a fatia pelo corpo e mude a largura da faixa para deixá-la mais fina ou mais grossa. Depois, desligue o gradiente e veja o que acontece.</p>
+    </div>
+    <div class="lab">
+      <div class="lab7">
+        <div class="bodybox"><svg viewBox="0 0 340 540" id="bodySvg" aria-label="Corpo com a fatia escolhida acesa"></svg></div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="ctrl">
+            <label for="sPos">Nota do empurrão <output id="posOut"></output></label>
+            <input class="slider" id="sPos" type="range" min="0" max="100" step="1" value="35">
+          </div>
+          <div class="ctrl">
+            <label for="sW">Largura da faixa <output id="wOut"></output></label>
+            <input class="slider" id="sW" type="range" min="2" max="30" step="1" value="5">
+          </div>
+          <label class="toggle"><input type="checkbox" id="grad" checked> Gradiente ligado</label>
+          <div class="readout">
+            <div><small>Você está fatiando</small><b id="region"></b></div>
+            <div><small>Espessura da fatia</small><b id="thick"></b></div>
+          </div>
+          <p class="lab__note" id="labNote" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="micro">Simulação ilustrativa. A espessura aparece ampliada na figura para ficar visível.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINHA E COLUNA ============ -->
+<section class="section" id="linha">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="split">
+      <div class="prose read reveal">
+        <span class="eyebrow">Passo 2 · Dentro da fatia</span>
+        <h2>Depois, <span class="or">linha e coluna</span></h2>
+        <p>Escolhida a fatia, ainda falta saber onde, dentro dela, está cada pontinho. O aparelho usa os outros dois gradientes.</p>
+        <p><strong class="or">A coluna vem pela nota.</strong> Enquanto a antena escuta, um gradiente fica ligado de um lado ao outro. Cada coluna canta numa nota diferente, como as teclas do piano.</p>
+        <p><strong class="hl">A linha vem por um "adiantamento".</strong> Antes de escutar, outro gradiente é ligado por um instante, de cima para baixo. Ele adianta um pouquinho o giro dos prótons de cima e atrasa os de baixo, como acertar relógios em horários levemente diferentes.</p>
+        <p>Esse segundo truque precisa ser repetido com um ajuste diferente a cada vez. É por isso que o aparelho repete o empurrão <strong>centenas de vezes</strong>, como você viu no capítulo 6: cada repetição traz uma parte da informação das linhas.</p>
+      </div>
+      <div class="figstack">
+<figure class="picfig reveal"><img class="pic" src="../img/cap07/06-linha-coluna.webp" alt="Painel de vidro em grade sobre o tórax: uma linha turquesa com relógios e uma coluna laranja com ondas se cruzam num ponto branco" width="932" height="698" loading="lazy" decoding="async"><figcaption>A coluna é encontrada pela nota; a linha, pelo adiantamento dos relógios. No cruzamento, um ponto.</figcaption></figure>
+<figure class="fig reveal">
+        <svg viewBox="0 0 520 330" id="fig4" role="img" aria-label="Fatia dividida em linhas e colunas, com um ponto encontrado no cruzamento"></svg>
+        <figcaption>A nota diz a coluna; o adiantamento diz a linha. No cruzamento está o endereço de cada ponto da imagem.</figcaption>
+      </figure>
+</div>
+    </div>
+    <div class="addr">
+      <div class="card reveal"><span class="n">1</span><h3>A fatia</h3><p>Como a cidade do endereço. Escolhida pela nota do empurrão de rádio.</p></div>
+      <div class="card reveal"><span class="n">2</span><h3>A coluna</h3><p>Como a rua. Descoberta pela nota em que cada coluna canta enquanto a antena escuta.</p></div>
+      <div class="card reveal"><span class="n">3</span><h3>A linha</h3><p>Como o número da casa. Descoberta pelo "adiantamento", repetido centenas de vezes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O BARULHO ============ -->
+<section class="section bg-cream" id="barulho">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">O mistério resolvido</span>
+      <h2>De onde vem <span class="or">aquele barulho</span>?</h2>
+      <p>Os gradientes são ligados e desligados milhares de vezes por segundo. Cada vez que a corrente passa por eles, dentro de um ímã fortíssimo, as bobinas levam um pequeno tranco. Elas vibram, como a membrana de um alto-falante gigante.</p>
+      <p>Por isso cada etapa do exame tem um som diferente: batidas, zumbidos, apitos. O ritmo do barulho é o ritmo em que os gradientes estão desenhando os endereços. Na prática, o barulho é <strong>o som do aparelho montando o mapa do seu corpo</strong>.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:900px"><img class="pic" src="../img/cap07/07-barulho.webp" alt="Bobinas de cobre enroladas num cilindro, vibrando e soltando ondas de som de luz" width="1242" height="698" loading="lazy" decoding="async"><figcaption>As bobinas de gradiente vibram como a membrana de um alto-falante. É daí que vem o barulho.</figcaption></figure>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap07/08-protetor.webp" alt="Paciente tranquila deitada no aparelho usando fones de ouvido, com as ondas de som parando nos fones" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M3 14v-4a9 9 0 0 1 18 0v4"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg>Na prática: proteja os ouvidos</h3>
+        <p>O barulho pode passar de 100 decibéis, como um show de rock. Por isso a equipe sempre oferece protetor auricular ou fones de ouvido. Use sempre, mesmo em exames curtos.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap07/09-formigamento.webp" alt="Braço translúcido apoiado numa almofada, com faíscas turquesa delicadas percorrendo a pele" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Na prática: um leve formigamento</h3>
+        <p>Nas sequências mais rápidas, os gradientes mudam tão depressa que algumas pessoas sentem um leve formigamento ou uma pequena contração na pele. É esperado, o aparelho limita isso o tempo todo. Se incomodar, avise a equipe pela campainha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">O endereço em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>gradientes, um para cada direção do corpo.</span></div>
+      <div class="stat"><b>&lt; 1%</b><span>é quanto a rampa muda a força do ímã de uma ponta à outra.</span></div>
+      <div class="stat"><b>1 a 5 mm</b><span>é a espessura típica de cada fatia de um exame.</span></div>
+      <div class="stat"><b>+100 dB</b><span>pode ser o barulho dos gradientes, como um show de rock.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap07/10-mitos.webp" alt="Profissional de jaleco, de costas, posiciona linhas laranja de corte sobre uma cabeça na tela; ao fundo, o aparelho" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>O espaço k: o quebra-cabeça da imagem</h2>
+      <p>O aparelho não fotografa ponto por ponto. Ele coleta "ingredientes" numa tabela misteriosa e só no fim monta a imagem. Descubra como esse quebra-cabeça funciona, sem nenhuma fórmula.</p>
+    </div>
+    <a class="pill-next" href="../cap-08/">Capítulo 8 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 7 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F='font-family="Inter"';
+
+/* silhueta do corpo (vista de frente), em coordenadas 0..340 x 0..540 */
+const BODY=`<circle cx="170" cy="52" r="34"/><rect x="156" y="82" width="28" height="22" rx="8"/>
+<path d="M112 104h116c16 0 26 10 28 26l6 120c1 12-8 18-16 18s-14-6-15-16l-5-84-2 150H122l-2-150-5 84c-1 10-7 16-15 16s-17-6-16-18l6-120c2-16 12-26 28-26z"/>
+<path d="M122 318h94l-4 194c0 10-8 16-17 16s-16-6-16-16l-8-150-8 150c0 10-7 16-16 16s-17-6-17-16z"/>`;
+
+/* textos */
+$('goals').innerHTML=['Por que o aparelho precisa de um "endereço" para cada ponto','O que são os gradientes e onde eles ficam','Como uma rampa no ímã vira uma rampa de notas','Como o aparelho escolhe uma fatia do corpo','O que são os cortes axial, sagital e coronal','De onde vem, de verdade, o barulho do exame']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['Sem endereço, a antena escuta o corpo inteiro misturado.','Os gradientes deixam o ímã um pouco mais forte de um lado: uma rampa.','A rampa de força vira uma rampa de notas, como um teclado de piano.','Um empurrão numa faixa estreita de notas escolhe uma fatia, em qualquer direção.','Dentro da fatia, a nota diz a coluna e um "adiantamento" diz a linha.','Os gradientes ligando e desligando vibram: são eles que fazem o barulho.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Se todos os prótons cantassem na mesma nota, o que faltaria para montar a imagem?','<b>O endereço.</b> A antena ouviria o sinal, mas não saberia de que parte do corpo ele veio.'],
+ ['2. Como o aparelho faz para fatiar o corpo em outra direção sem mexer o paciente?','<b>Usa outro gradiente.</b> Existem três, um para cada direção, e qualquer combinação deles cria uma rampa na direção desejada.'],
+ ['3. O que causa o barulho alto durante o exame?','<b>Os gradientes.</b> Eles ligam e desligam muito depressa dentro do ímã forte e vibram como um alto-falante.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"O barulho quer dizer que tem algo errado com o aparelho."','O barulho é normal e esperado. É o som dos gradientes trabalhando para montar a imagem.'],
+ ['v','"O aparelho pode fazer cortes em qualquer direção sem você se mexer."','Combinando os três gradientes, a fatia pode ser escolhida de frente, de lado, de cima ou até inclinada.'],
+ ['m','"Os gradientes são o próprio ímã gigante."','O ímã gigante fica sempre ligado. Os gradientes são bobinas menores, por dentro dele, que ligam e desligam o tempo todo.'],
+ ['m','"Quanto mais fina a fatia, sempre melhor."','Fatias finas mostram mais detalhe, mas têm menos prótons e, por isso, menos sinal. Esse equilíbrio é assunto do capítulo 9.'],
+ ['v','"Cada etapa do exame tem um barulho diferente."','Cada sequência liga os gradientes num ritmo próprio. Por isso o som muda de uma etapa para outra.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* figura 1: sem e com gradiente */
+{
+  let g='';const notes=['#7FD3D0','#8FC9C6','#A9BFA5','#C9A47A','#E08546','#EE6C1E'];
+  [0,1].forEach(j=>{const x0=40+j*250;
+    g+=`<text x="${x0+90}" y="26" text-anchor="middle" ${F} font-size="15" font-weight="800" fill="${j?'#D75B10':'#5B6C80'}">${j?'Com gradiente':'Sem gradiente'}</text>
+    <g transform="translate(${x0+40},40) scale(.4)" fill="#FAF6EF" stroke="#C9D3DE" stroke-width="5">${BODY}</g>`;
+    for(let i=0;i<6;i++){const y=60+i*40,c=j?notes[i]:'#12879B';
+      g+=`<circle cx="${x0+108}" cy="${y}" r="7" fill="${c}"/><path d="M${x0+124} ${y} q 8 -8 16 0 t 16 0 t 16 0" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+      if(j)g+=`<text x="${x0+178}" y="${y+5}" ${F} font-size="12" font-weight="700" fill="${c}">nota ${i+1}</text>`}
+    if(!j)g+=`<text x="${x0+178}" y="165" ${F} font-size="12" font-weight="700" fill="#12879B">mesma</text><text x="${x0+178}" y="181" ${F} font-size="12" font-weight="700" fill="#12879B">nota</text>`;
+  });
+  g+=`<line x1="270" y1="40" x2="270" y2="300" stroke="#E5DCCB" stroke-width="2" stroke-dasharray="4 6"/>`;
+  $('fig1').innerHTML=g;
+}
+
+/* figura 2: rampa + piano */
+{
+  let g=`<defs><linearGradient id="ramp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE6C1E"/><stop offset="1" stop-color="#7FD3D0"/></linearGradient></defs>
+  <g transform="translate(60,22) scale(.52)" fill="#FAF6EF" stroke="#C9D3DE" stroke-width="4">${BODY}</g>
+  <rect x="270" y="22" width="22" height="282" rx="11" fill="url(#ramp)"/>
+  <text x="300" y="36" ${F} font-size="12" font-weight="700" fill="#D75B10">mais forte · nota aguda</text>
+  <text x="300" y="304" ${F} font-size="12" font-weight="700" fill="#0E7C7B">mais fraco · nota grave</text>`;
+  for(let i=0;i<10;i++){const y=44+i*24;g+=`<rect x="330" y="${y}" width="150" height="24" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>`}
+  for(let i=0;i<9;i++){if([2,6].includes(i))continue;const y=44+(i+1)*24;g+=`<rect x="330" y="${y-7}" width="90" height="14" rx="2" fill="#0B2545"/>`}
+  g+=`<path d="M246 150 h20" stroke="#0B2545" stroke-width="2" marker-end="url(#a2)"/><defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B2545"/></marker></defs>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3: três planos */
+{
+  const head=(cx,cy)=>`<ellipse cx="${cx}" cy="${cy}" rx="52" ry="62" fill="#FAF6EF" stroke="#C9D3DE" stroke-width="3"/><path d="M${cx-10} ${cy+60} q10 14 20 0" fill="none" stroke="#C9D3DE" stroke-width="3"/>`;
+  let g='';
+  const P=[['Axial','#EE6C1E',(cx,cy)=>`<ellipse cx="${cx}" cy="${cy-4}" rx="66" ry="14" fill="#EE6C1E" opacity=".35" stroke="#EE6C1E" stroke-width="2.5"/>`],
+           ['Sagital','#0E7C7B',(cx,cy)=>`<path d="M${cx-8} ${cy-80} l20 10 v150 l-20 -10z" fill="#0E7C7B" opacity=".35" stroke="#0E7C7B" stroke-width="2.5"/>`],
+           ['Coronal','#3E8EDB',(cx,cy)=>`<path d="M${cx-70} ${cy-50} l140 0 l-14 110 l-112 0z" fill="#3E8EDB" opacity=".3" stroke="#3E8EDB" stroke-width="2.5"/>`]];
+  P.forEach(([n,c,pl],i)=>{const cx=90+i*170,cy=150;g+=head(cx,cy)+pl(cx,cy)+`<text x="${cx}" y="285" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="20" font-weight="700" fill="${c}">${n}</text>`});
+  $('fig3').innerHTML=g;
+}
+
+/* figura 4: linhas e colunas */
+{
+  const x0=150,y0=30,n=8,s=32;let g='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){g+=`<rect x="${x0+c*s}" y="${y0+r*s}" width="${s-3}" height="${s-3}" rx="5" fill="${r===3&&c===5?'#fff':r===3?'rgba(14,124,123,.35)':c===5?'rgba(238,108,30,.35)':'#E9EEF3'}" ${r===3&&c===5?'stroke="#0B2545" stroke-width="3"':''}/>`}
+  for(let c=0;c<n;c++)g+=`<text x="${x0+c*s+14}" y="${y0+n*s+18}" text-anchor="middle" ${F} font-size="11" font-weight="700" fill="#D75B10">♪</text>`;
+  for(let r=0;r<n;r++)g+=`<g transform="translate(${x0-22},${y0+r*s+14})"><circle r="9" fill="none" stroke="#0E7C7B" stroke-width="2"/><line x1="0" y1="0" x2="${(6*Math.sin(r*.5)).toFixed(1)}" y2="${(-6*Math.cos(r*.5)).toFixed(1)}" stroke="#0E7C7B" stroke-width="2"/></g>`;
+  g+=`<text x="${x0+n*s/2}" y="${y0+n*s+38}" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#D75B10">coluna: cada uma canta uma nota</text>
+  <text x="${x0-40}" y="${y0+n*s/2}" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#0E7C7B" transform="rotate(-90 ${x0-40} ${y0+n*s/2})">linha: relógios adiantados</text>`;
+  $('fig4').innerHTML=g;
+}
+
+/* laboratório: encontre a fatia */
+{
+  const svg=$('bodySvg'),sPos=$('sPos'),sW=$('sW'),grad=$('grad'),posO=$('posOut'),wO=$('wOut'),reg=$('region'),thk=$('thick'),note=$('labNote');
+  const top=14,bot=530;
+  const region=y=>y<88?'a cabeça':y<112?'o pescoço':y<200?'o tórax':y<268?'o abdome':y<330?'o quadril':y<430?'as coxas':'as pernas';
+  function draw(){
+    const p=+sPos.value,mm=+sW.value,on=grad.checked,y=top+(bot-top)*p/100,h=3+mm*1.6;
+    const khz=Math.round(400-800*p/100);
+    posO.textContent=on?`64 MHz ${khz>=0?'+':'−'} ${Math.abs(khz)} kHz`:'64 MHz';
+    wO.textContent=mm+' mm';
+    let g=`<defs><clipPath id="bc">${BODY}</clipPath><linearGradient id="lr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE6C1E"/><stop offset="1" stop-color="#7FD3D0"/></linearGradient></defs>
+    <g fill="${on?'rgba(127,211,208,.10)':'rgba(238,108,30,.55)'}" stroke="#7FD3D0" stroke-width="2">${BODY}</g>`;
+    if(on){g+=`<g clip-path="url(#bc)"><rect x="0" y="${y-h/2}" width="340" height="${h}" fill="#EE6C1E"/><rect x="0" y="${y-h/2-6}" width="340" height="${h+12}" fill="#EE6C1E" opacity=".25"/></g>
+      <line x1="0" y1="${y}" x2="22" y2="${y}" stroke="#fff" stroke-width="2"/>`}
+    g+=`<rect x="306" y="${top}" width="12" height="${bot-top}" rx="6" fill="url(#lr)" opacity="${on?1:.2}"/>`;
+    if(on)g+=`<circle cx="312" cy="${y}" r="8" fill="#fff" stroke="#0B2545" stroke-width="2.5"/>`;
+    svg.innerHTML=g;
+    reg.textContent=on?region(y):'o corpo inteiro';thk.textContent=on?mm+' mm':'—';
+    note.textContent=on?(mm<=5?`Fatia fina sobre ${region(y)}: muito detalhe, mas poucos prótons cantando. Fatias assim são comuns em cérebro e articulações.`:mm<=12?`Fatia média sobre ${region(y)}: mais prótons, mais sinal, um pouco menos de detalhe.`:`Fatia grossa sobre ${region(y)}: bastante sinal, mas detalhes pequenos se misturam.`)
+      :'Sem gradiente, todos os prótons cantam a mesma nota. O empurrão atinge o corpo inteiro de uma vez, e a antena não tem como saber de onde veio cada parte do sinal.';
+    sPos.disabled=!on;sW.disabled=!on;
+  }
+  [sPos,sW,grad].forEach(e=>e.addEventListener('input',draw));draw();
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

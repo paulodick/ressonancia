@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 4 · A volta para casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: o vetor de magnetização voltando para casa em espiral; curvas T1/T2 vivas
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* cérebros esquemáticos */
+{
+  const pal={t1:{scalp:'#F4EFE6',bone:'#1A1F27',csf:'#2B323C',gm:'#8E97A2',wm:'#C8CED5'},
+             t2:{scalp:'#C9CED4',bone:'#10141A',csf:'#F2F6FA',gm:'#9AA3AE',wm:'#5E6874'}};
+  document.querySelectorAll('svg[data-brain]').forEach(s=>{const c=pal[s.dataset.brain];s.innerHTML=`
+    <ellipse cx="150" cy="150" rx="128" ry="142" fill="${c.scalp}"/>
+    <ellipse cx="150" cy="150" rx="116" ry="130" fill="${c.bone}"/>
+    <ellipse cx="150" cy="150" rx="108" ry="122" fill="${c.csf}"/>
+    <ellipse cx="150" cy="150" rx="102" ry="116" fill="${c.gm}"/>
+    <path d="M150 52c-30 0-62 16-76 44-10 20-10 46-4 68 6 24 22 46 44 56 12 6 24 8 36 8s24-2 36-8c22-10 38-32 44-56 6-22 6-48-4-68-14-28-46-44-76-44z" fill="${c.wm}"/>
+    <path d="M150 36v228" stroke="${c.csf}" stroke-width="5"/>
+    <path d="M128 112c-8 10-10 26-6 40 3 10 10 18 18 22l4-4c-4-10-4-24 0-38l-6-22zM172 112c8 10 10 26 6 40-3 10-10 18-18 22l-4-4c4-10 4-24 0-38l6-22z" fill="${c.csf}"/>
+    <path d="M82 120c10 4 16 14 18 24M218 120c-10 4-16 14-18 24M90 196c12-2 22 4 28 12M210 196c-12-2-22 4-28 12M110 82c8 8 10 18 10 26M190 82c-8 8-10 18-10 26" fill="none" stroke="${c.csf}" stroke-width="4" stroke-linecap="round"/>`});
+}
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.brainimg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+</head>
+<body>
+
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#depois">Depois do empurrão</a>
+      <a href="#levanta">A seta se levanta</a>
+      <a href="#desafina">O coro desafina</a>
+      <a href="#lab">Experimente</a>
+      <a href="#imagem">Na imagem</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 4</span><span class="chip chip--teal">Do zero, sem fórmulas</span></div>
+      <h1>A volta para casa</h1>
+      <p class="opener__sub">Por que algumas partes do corpo aparecem brancas e outras pretas na imagem</p>
+      <p class="opener__lead">O empurrão de rádio acabou. Agora os prótons fazem o caminho de volta para o lugar de antes. A grande surpresa: cada parte do corpo volta num ritmo diferente. A gordura é apressada, a água é preguiçosa. É dessa diferença que nasce o claro e o escuro de cada imagem.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: a seta dos prótons volta a ficar de pé, desenhando uma espiral">
+      <img class="" src="../img/cap04/01-abertura.webp" alt="Prótons voltando para a posição de pé, desenhando uma espiral luminosa" width="1200" height="1200" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIS DO EMPURRÃO ============ -->
+<section class="section" id="depois">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Depois do empurrão</span>
+      <h2>Dois relógios disparam <span class="hl">ao mesmo tempo</span></h2>
+      <p>Lembra do Capítulo 3? O pulso de rádio deitou a seta dos prótons, e ela ficou girando de lado, com todos os prótons no mesmo passo. É nesse momento que a antena ouve o sinal.</p>
+      <p>Mas o empurrão dura só um instante. Quando ele acaba, os prótons começam a voltar para a posição de antes, alinhados com o ímã. E essa volta acontece de <strong>dois jeitos ao mesmo tempo</strong>, como se dois relógios disparassem juntos.</p>
+      <p>Os médicos chamam esses relógios de <strong>T1</strong> e <strong>T2</strong>. Não se assuste com os nomes: você vai ver que a ideia é bem simples.</p>
+    </div>
+    <figure class="picfig reveal"><img class="pic" src="../img/cap04/02-dois-relogios.webp" alt="Dois relógios disparando juntos ao fim do empurrão de rádio" width="1400" height="781" loading="lazy" decoding="async"></figure>
+    <div class="duo reveal">
+      <div class="card">
+        <div class="card__top"><span class="badge badge--t1">T1</span><div><small>Relógio 1</small><h3>A seta se levanta</h3></div></div>
+        <p>Os prótons devolvem a energia que ganharam no empurrão e, aos poucos, a seta volta a ficar de pé, apontando para o ímã.</p>
+      </div>
+      <div class="card">
+        <div class="card__top"><span class="badge badge--t2">T2</span><div><small>Relógio 2</small><h3>O coro desafina</h3></div></div>
+        <p>Os prótons que giravam juntos começam a sair do passo. Um atrapalha o outro e o sinal vai sumindo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ T1 ============ -->
+<section class="section bg-cream" id="levanta">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Relógio 1 · T1</span>
+      <h2>A seta se levanta, como uma <span class="hl">bateria recarregando</span></h2>
+      <p>Pense no celular ligado na tomada. No começo a bateria sobe rápido; perto do 100%, cada pontinho demora mais. A seta dos prótons volta a ficar de pé exatamente desse jeito.</p>
+      <p>E aqui vem o mais importante: <strong>cada tecido recarrega numa velocidade diferente</strong>.</p>
+      <p><strong class="or">A gordura é apressada:</strong> em menos de meio segundo, ela já está quase de pé de novo.</p>
+      <p><strong style="color:#3E8EDB">A água solta é preguiçosa:</strong> o líquido em volta do cérebro, por exemplo, leva vários segundos para se levantar por completo.</p>
+      <p>O músculo e o cérebro ficam no meio do caminho.</p>
+    </div>
+    <figure class="fig reveal">
+      <img class="pic" src="../img/cap04/03-baterias.webp" alt="Três baterias carregando: gordura quase cheia, músculo pela metade e água ainda baixa" width="1400" height="1045" loading="lazy" decoding="async">
+      <figcaption>Mesmo tempo de "tomada" para os três. A gordura já está quase cheia, o músculo pela metade e a água ainda lá embaixo.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap" style="margin-top:clamp(30px,4vw,48px)">
+    <div class="box box--tip box--pic reveal" style="max-width:880px">
+      <img class="pic" src="../img/cap04/04-ritmo-moleculas.webp" alt="Moléculas de gordura se movendo no mesmo ritmo dos prótons, enquanto a água se agita depressa demais" width="1400" height="1045" loading="lazy" decoding="async">
+      <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Por que a gordura é tão rápida?</h3>
+      <p>Lembra do balanço do Capítulo 3? Para passar energia, é preciso estar no ritmo certo. As moléculas de gordura se mexem num ritmo parecido com o dos prótons, então recebem a energia de volta com facilidade. A água solta se agita depressa demais, "fora do ritmo", e a devolução fica lenta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ T2 ============ -->
+<section class="section" id="desafina">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Relógio 2 · T2</span>
+      <h2>O coro <span class="or">desafina</span></h2>
+      <p>Logo depois do empurrão, os prótons giram todos juntos, como um coral cantando a mesma nota. Somadas, as vozes fazem um som forte, e é esse som que a antena escuta.</p>
+      <p>Só que cada próton tem vizinhos, e cada vizinho é um pequeno ímã que atrapalha um pouquinho. Uns aceleram, outros atrasam. Em pouco tempo, o coral perde a sincronia, as vozes se cancelam e <strong>o sinal se apaga</strong>.</p>
+      <p>Esse relógio é muito mais rápido que o primeiro: o coro desafina em <strong>frações de segundo</strong>, bem antes de a seta terminar de se levantar.</p>
+      <p>E de novo, cada tecido tem seu ritmo. <strong>A água solta segura o coro afinado por mais tempo.</strong> Nos outros tecidos, a desafinação vem mais cedo.</p>
+    </div>
+    <figure class="fig reveal">
+      <img class="pic" src="../img/cap04/05-coro-desafina.webp" alt="Prótons sincronizados se espalhando como um leque e o sinal caindo até sumir" width="1400" height="781" loading="lazy" decoding="async">
+      <figcaption>Os prótons começam juntos e vão se abrindo como um leque. A soma deles, que é o sinal, vai sumindo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section bg-cream" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>A corrida da volta para casa</h2>
+      <p>Escolha um dos relógios e arraste o tempo. Repare: em certos momentos, a diferença entre gordura, músculo e água fica enorme. É exatamente nesses momentos que o aparelho "tira a foto".</p>
+    </div>
+    <div class="lab">
+      <div class="tabs" role="group" aria-label="Escolha o relógio">
+        <button class="tab" id="tabT1" aria-pressed="true">Relógio 1: quem se levanta</button>
+        <button class="tab" id="tabT2" aria-pressed="false">Relógio 2: quem ainda canta</button>
+      </div>
+      <div class="lab__grid">
+        <div class="chart" id="chart"><svg id="chartSvg" aria-label="Curvas da volta para casa de cada tecido"></svg></div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="ctrl">
+            <label for="time">Tempo depois do empurrão <output id="tOut"></output></label>
+            <input class="slider" id="time" type="range" min="0" max="5000" step="10" value="500">
+          </div>
+          <div class="meters" id="meters"></div>
+          <p class="lab__note" id="labNote" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="micro">Valores aproximados para um aparelho de 1,5 tesla. "Água" aqui é o líquido que envolve o cérebro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NA IMAGEM ============ -->
+<section class="section" id="imagem">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Do relógio para a imagem</span>
+      <h2>Mesmo corpo, duas fotos diferentes</h2>
+      <p>O aparelho escolhe <strong>quando</strong> escutar o sinal, como um fotógrafo escolhe quando clicar numa corrida.</p>
+      <p><strong>Escutando cedo</strong>, enquanto a seta se levanta, quem é rápido (a gordura) aparece branco e a água aparece preta. Essa é a imagem <strong>"em T1"</strong>, ótima para ver a anatomia.</p>
+      <p><strong>Escutando mais tarde</strong>, depois que o coro desafinou, quem ainda canta (a água) é que brilha. Essa é a imagem <strong>"em T2"</strong>, ótima para achar água onde não deveria haver.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:880px"><img class="pic" src="../img/cap04/06-hora-da-foto.webp" alt="O aparelho escolhe o momento certo de escutar o sinal, como um fotógrafo numa corrida" width="1400" height="781" loading="lazy" decoding="async"><figcaption>Escutar cedo ou tarde muda quem aparece claro.</figcaption></figure>
+    <div class="brains reveal">
+      <div class="brain">
+        <img class="brainimg" src="../img/cap04/07a-cerebro-t1.webp" alt="Cérebro em T1: líquido do centro escuro, gordura da pele clara" width="707" height="708" loading="lazy" decoding="async">
+        <h3>Foto "em T1"</h3>
+        <p>Líquido do cérebro escuro. Gordura da pele branca. O cérebro aparece com bons detalhes de forma.</p>
+      </div>
+      <div class="brain">
+        <img class="brainimg" src="../img/cap04/07b-cerebro-t2.webp" alt="Cérebro em T2: líquido do centro branco e brilhante" width="707" height="707" loading="lazy" decoding="async">
+        <h3>Foto "em T2"</h3>
+        <p>Líquido do cérebro brilhante. Tudo que tem muita água chama atenção.</p>
+      </div>
+    </div>
+    <p class="micro">Ilustração, não é uma imagem real de exame.</p>
+    <div class="split">
+      <div class="box box--tip reveal">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Na prática: o inchaço tem "mais água"</h3>
+        <img class="pic" src="../img/cap04/08-inchaco-agua.webp" alt="Região inchada acumulando água e brilhando como uma lanterna" width="1200" height="896" loading="lazy" decoding="async">
+        <p>Inflamações, inchaços e muitas lesões acumulam água. Por isso, costumam aparecer <b>brancas nas fotos em T2</b>. É uma das primeiras pistas que o médico procura, como uma lanterna apontando para onde algo mudou.</p>
+      </div>
+      <div class="box box--warm reveal">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>Na prática: o contraste "acelera" o relógio 1</h3>
+        <img class="pic" src="../img/cap04/09-contraste.webp" alt="Contraste chegando ao tecido e acelerando a volta dos prótons" width="1200" height="896" loading="lazy" decoding="async">
+        <p>O contraste usado em alguns exames não é uma tinta que aparece sozinha. Ele ajuda os prótons vizinhos a se levantarem mais depressa. Onde ele chega, o tecido <b>acende nas fotos em T1</b>.</p>
+      </div>
+    </div>
+    <div class="box box--pic reveal" style="background:#fff;border:1px dashed rgba(11,37,69,.25);max-width:880px">
+      <img class="pic" src="../img/cap04/10-agua-brilha.webp" alt="Gota de água brilhando, lembrando que no T2 a água fica clara" width="1200" height="896" loading="lazy" decoding="async">
+      <h3>Truque para memorizar</h3>
+      <p><b>T2: a água brilha.</b> Pense em H<sub>2</sub>O: o "2" da água é o mesmo "2" do T2. No T1 é o contrário: a água fica escura e quem brilha é a gordura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">A volta para casa em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>2</b><span>relógios disparam juntos no fim de cada empurrão: T1 e T2.</span></div>
+      <div class="stat"><b>&lt; 0,5 s</b><span>é o que a gordura leva para ficar quase de pé de novo.</span></div>
+      <div class="stat"><b>~4 s</b><span>é o ritmo da água em volta do cérebro, a mais lenta da corrida.</span></div>
+      <div class="stat"><b>2 fotos</b><span>do mesmo lugar, T1 e T2, costumam fazer parte de quase todo exame.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap04/11-medico-compara.webp" alt="Médico comparando as imagens em T1 e T2 lado a lado" width="1400" height="1045" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>O eco: como recuperar um sinal que sumiu</h2>
+      <p>O coro desafinou? Um segundo empurrão, dado na hora certa, faz todo mundo voltar a cantar junto. Conheça o truque do eco, usado em praticamente todo exame.</p>
+    </div>
+    <a class="pill-next" href="../cap-05/">Capítulo 5 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 4 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="Inter" font-size="${o.fs||13}" font-weight="${o.fw||500}" fill="${o.c||'#5B6C80'}" text-anchor="${o.a||'start'}">${s}</text>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tissues=[{n:'Gordura',t1:260,t2:80,c:'#EE6C1E'},{n:'Músculo',t1:900,t2:45,c:'#0B2545'},{n:'Água',t1:4000,t2:2000,c:'#3E8EDB'}];
+
+/* textos */
+$('goals').innerHTML=['O que acontece quando o empurrão de rádio acaba','O que são, de verdade, os famosos T1 e T2','Por que a gordura é rápida e a água é lenta','Como o aparelho escolhe a hora de "tirar a foto"','Por que a água às vezes é preta e às vezes branca','Como isso ajuda o médico a achar problemas']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['Quando o empurrão acaba, os prótons voltam para o lugar, de dois jeitos ao mesmo tempo.','T1: a seta se levanta, como uma bateria recarregando.','T2: o coro de prótons desafina e o sinal se apaga, bem mais rápido.','A gordura é rápida; a água solta é lenta nos dois relógios.','Escutando cedo, a gordura brilha (foto em T1). Escutando tarde, a água brilha (foto em T2).','Inchaços têm mais água e costumam aparecer brancos na foto em T2.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Um cisto cheio de líquido aparece branco ou preto na foto em T2?','<b>Branco.</b> O líquido segura o "coro afinado" por mais tempo, então ainda está cantando quando o aparelho escuta.'],
+ ['2. O que é mais rápido: a seta se levantar (T1) ou o coro desafinar (T2)?','<b>O coro desafinar.</b> O sinal some em frações de segundo, bem antes de a seta terminar de se levantar.'],
+ ['3. Por que o médico pede fotos em T1 e em T2 do mesmo lugar?','<b>Porque cada uma destaca coisas diferentes.</b> A T1 mostra bem a forma e a gordura; a T2 mostra onde há água a mais.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"Primeiro acontece o T1 e, quando ele termina, começa o T2."','Os dois relógios disparam juntos, no instante em que o empurrão acaba. O T2 só é muito mais rápido.'],
+ ['m','"Tudo que aparece branco na imagem é doença."','Depende da foto. Na foto em T2, o líquido normal do corpo também é branco. O médico compara várias fotos antes de concluir qualquer coisa.'],
+ ['v','"A mesma parte do corpo pode ser branca numa foto e preta em outra."','É justamente o truque da ressonância: mudando a hora de escutar, muda quem brilha.'],
+ ['m','"O contraste é uma tinta que aparece sozinha na imagem."','Ele não aparece sozinho. Ele acelera a volta dos prótons vizinhos, e é por isso que o tecido acende.'],
+ ['v','"Um exame tem várias sequências de fotos diferentes."','Cada sequência escolhe uma hora diferente de escutar. Por isso o exame tem vários barulhos e várias etapas.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* cérebros esquemáticos */
+{
+  const pal={t1:{scalp:'#F4EFE6',bone:'#1A1F27',csf:'#2B323C',gm:'#8E97A2',wm:'#C8CED5'},
+             t2:{scalp:'#C9CED4',bone:'#10141A',csf:'#F2F6FA',gm:'#9AA3AE',wm:'#5E6874'}};
+  document.querySelectorAll('svg[data-brain]').forEach(s=>{const c=pal[s.dataset.brain];s.innerHTML=`
+    <ellipse cx="150" cy="150" rx="128" ry="142" fill="${c.scalp}"/>
+    <ellipse cx="150" cy="150" rx="116" ry="130" fill="${c.bone}"/>
+    <ellipse cx="150" cy="150" rx="108" ry="122" fill="${c.csf}"/>
+    <ellipse cx="150" cy="150" rx="102" ry="116" fill="${c.gm}"/>
+    <path d="M150 52c-30 0-62 16-76 44-10 20-10 46-4 68 6 24 22 46 44 56 12 6 24 8 36 8s24-2 36-8c22-10 38-32 44-56 6-22 6-48-4-68-14-28-46-44-76-44z" fill="${c.wm}"/>
+    <path d="M150 36v228" stroke="${c.csf}" stroke-width="5"/>
+    <path d="M128 112c-8 10-10 26-6 40 3 10 10 18 18 22l4-4c-4-10-4-24 0-38l-6-22zM172 112c8 10 10 26 6 40-3 10-10 18-18 22l-4-4c4-10 4-24 0-38l6-22z" fill="${c.csf}"/>
+    <path d="M82 120c10 4 16 14 18 24M218 120c-10 4-16 14-18 24M90 196c12-2 22 4 28 12M210 196c-12-2-22 4-28 12M110 82c8 8 10 18 10 26M190 82c-8 8-10 18-10 26" fill="none" stroke="${c.csf}" stroke-width="4" stroke-linecap="round"/>`});
+}
+
+
+/* laboratório */
+{
+  const svg=$('chartSvg'),box=$('chart'),slider=$('time'),out=$('tOut'),meters=$('meters'),note=$('labNote'),bT1=$('tabT1'),bT2=$('tabT2');
+  let mode='t1';const cfg={t1:{max:5000,start:500,step:10},t2:{max:400,start:80,step:2}};
+  const val=(t,ms)=>mode==='t1'?1-Math.exp(-ms/t.t1):Math.exp(-ms/t.t2);
+  meters.innerHTML=tissues.map((t,i)=>`<div class="meter"><span><span class="dot" style="background:${t.c}"></span>${t.n}</span><div class="meter__bar"><i id="m${i}" style="background:${t.c}"></i></div><b id="v${i}"></b></div>`).join('');
+  function draw(){const W=box.clientWidth,H=box.clientHeight,small=W<520,L=small?36:48,R=14,Tp=14,B=small?30:40,max=cfg[mode].max,ms=+slider.value;
+    const X=v=>L+(W-L-R)*v/max,Y=v=>Tp+(H-Tp-B)*(1-v);let g='';
+    [0,.5,1].forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EDF1F5"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B6C80" font-family="Inter">${v*100}%</text>`});
+    const ticks=small?2:4;for(let i=0;i<=ticks;i++){const v=max*i/ticks;g+=`<text x="${X(v)}" y="${H-B+18}" text-anchor="${i===0?'start':i===ticks?'end':'middle'}" font-size="11" fill="#5B6C80" font-family="Inter">${(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})} s</text>`}
+    tissues.forEach(t=>{let d='';for(let i=0;i<=120;i++){const x=max*i/120;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(val(t,x)).toFixed(1)}g+=`<path d="${d}" fill="none" stroke="${t.c}" stroke-width="3.5" stroke-linecap="round"/>`});
+    g+=`<line x1="${X(ms)}" x2="${X(ms)}" y1="${Tp}" y2="${H-B}" stroke="#EE6C1E" stroke-width="2" stroke-dasharray="5 4"/>`;
+    tissues.forEach(t=>{g+=`<circle cx="${X(ms)}" cy="${Y(val(t,ms))}" r="6" fill="${t.c}" stroke="#fff" stroke-width="2"/>`});svg.innerHTML=g;}
+  function update(){const ms=+slider.value;out.textContent=(ms/1000).toLocaleString('pt-BR',{minimumFractionDigits:mode==='t1'?1:2,maximumFractionDigits:mode==='t1'?1:2})+' s';
+    tissues.forEach((t,i)=>{const v=val(t,ms);$('m'+i).style.width=(v*100).toFixed(1)+'%';$('v'+i).textContent=Math.round(v*100)+'%'});
+    if(mode==='t1')note.textContent=ms<60?'Logo depois do empurrão, ninguém se levantou ainda. Sem diferença, sem contraste.':ms>3500?'Esperou demais: quase todos já estão de pé, e a diferença diminui. Só a água ainda está atrasada.':'Olhe a diferença! A gordura já está quase de pé e a água ficou para trás. Uma foto agora sai "em T1": gordura branca, água escura.';
+    else note.textContent=ms<10?'No comecinho, todo mundo ainda canta junto. Sem diferença, sem contraste.':'Gordura e músculo já desafinaram, mas a água continua cantando. Uma foto agora sai "em T2": a água brilha.';
+    draw();}
+  function setMode(m){mode=m;bT1.setAttribute('aria-pressed',m==='t1');bT2.setAttribute('aria-pressed',m==='t2');slider.max=cfg[m].max;slider.step=cfg[m].step;slider.value=cfg[m].start;update()}
+  bT1.addEventListener('click',()=>setMode('t1'));bT2.addEventListener('click',()=>setMode('t2'));slider.addEventListener('input',update);
+  const ro=new ResizeObserver(draw);ro.observe(box);update();
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

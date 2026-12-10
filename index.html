@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por dentro da Ressonância · Sumário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0B2545;--navy-3:#071B33;--teal:#0E7C7B;--teal-soft:#E6F2F2;--turq:#7FD3D0;--orange:#EE6C1E;--orange-2:#D75B10;--cream:#FAF6EF;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+--shadow:0 10px 30px -18px rgba(11,37,69,.45);--shadow-lg:0 24px 60px -28px rgba(11,37,69,.55);--serif:'Source Serif 4',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--navy);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.section{padding-block:clamp(48px,6vw,76px)}
+.bg-cream{background:var(--cream)}
+.eyebrow{display:inline-block;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px)}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;color:#fff;white-space:nowrap}
+.logo b{color:var(--turq)}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:700px){.toc{display:none}}
+.hero{background:radial-gradient(1200px 600px at 85% 10%,rgba(14,124,123,.35),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-3) 100%);color:#DCE7F1;padding-block:clamp(56px,8vw,100px)}
+.hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero__grid{grid-template-columns:1fr}}
+.hero .eyebrow{background:rgba(127,211,208,.14);color:var(--turq)}
+.hero h1{color:#fff;font-size:clamp(2.5rem,6.2vw,4.4rem);line-height:1.02;margin:18px 0 18px}
+.hero h1 em{font-style:italic;color:var(--turq)}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:#C7D6E5;max-width:560px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:1.6rem;color:#fff;line-height:1.1}
+.stat span{font-size:.78rem;color:#A9BDD1}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:999px;box-shadow:0 12px 30px -12px rgba(238,108,30,.7)}
+.cta:hover{background:var(--orange-2)}
+.hero__img{border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.12);aspect-ratio:1}
+.hero__img img{width:100%;height:100%;object-fit:cover;display:block}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.how b{display:block;font-family:var(--serif);font-size:1.1rem;margin-bottom:4px}
+.how p{color:var(--muted);font-size:.95rem}
+.phead{max-width:720px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-bottom:30px}
+.phead h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.phead p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--navy)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;left:14px;bottom:12px;font-family:var(--serif);font-weight:700;font-size:1.5rem;color:#fff;background:rgba(7,27,51,.72);backdrop-filter:blur(4px);border-radius:12px;padding:2px 12px}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cap{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.body h3{font-size:1.22rem}
+.body p{color:#3A4E66;font-size:.95rem;flex:1}
+.go{font-size:.85rem;font-weight:700;color:var(--orange-2);margin-top:6px}
+.card:hover .go b{margin-left:4px}
+footer{background:var(--navy-3);color:#A9BDD1;padding:36px 0;font-size:.85rem;text-align:center}
+footer b{color:#fff;font-family:var(--serif)}
+</style>
+</head>
+<body>
+<header class="bookbar"><div class="bookbar__in"><span class="logo">Por dentro da <b>Ressonância</b></span><nav class="toc"><a href="#parte1">Parte 1</a><a href="#parte2">Parte 2</a><a href="#parte3">Parte 3</a><a href="#parte4">Parte 4</a><a href="#parte5">Parte 5</a></nav></div></header>
+
+<section class="hero"><div class="wrap hero__grid">
+<div>
+<span class="eyebrow">E-book completo · Sumário</span>
+<h1>Por dentro da <em>Ressonância</em></h1>
+<p class="lead">Um guia ilustrado para entender, sem fórmulas, como uma máquina feita de ímã e ondas de rádio consegue fotografar o interior do corpo. Escolha um capítulo e comece por onde quiser.</p>
+<div class="stats"><div class="stat"><b>20</b><span>capítulos</span></div><div class="stat"><b>5</b><span>partes</span></div><div class="stat"><b>0</b><span>fórmulas</span></div></div>
+<a class="cta" href="cap-01/">Começar pelo capítulo 1 →</a>
+</div>
+<div class="hero__img"><img src="img/sumario/hero.webp" alt="Ilustração de um aparelho de ressonância magnética" width="1000" height="1000"></div>
+</div></section>
+
+<section class="section bg-cream"><div class="wrap">
+<div class="phead"><span class="eyebrow">Como ler</span><h2>Um caminho em cinco etapas</h2><p>Os capítulos foram escritos para quem nunca viu uma ressonância. Cada um traz ilustrações, um laboratório interativo, mitos e verdades e um teste rápido no final.</p></div>
+<div class="how">
+<div><b>Do começo ao fim</b><p>Siga a ordem: cada capítulo prepara o próximo, das peças básicas até as técnicas.</p></div>
+<div><b>Por curiosidade</b><p>Vai fazer um exame? Os capítulos 1 e 20 explicam o aparelho e a segurança.</p></div>
+<div><b>Para revisar</b><p>Cada capítulo termina com resumo e quiz: ótimo para fixar o que aprendeu.</p></div>
+</div></div></section>
+
+<section class="section" id="parte1"><div class="wrap">
+<div class="phead"><span class="eyebrow">Parte 1 · caps 1–3</span><h2>Os personagens</h2><p>Quem participa da ressonância: o ímã, a água do corpo e as ondas de rádio.</p></div>
+<div class="grid"><a class="card" href="cap-01/">
+<div class="thumb"><img src="img/sumario/cap01.webp" alt="" width="560" height="350"><span class="num">01</span></div>
+<div class="body"><span class="cap">Capítulo 1</span><h3>O que acontece dentro do tubo?</h3><p>Uma visita guiada pelo exame e pelo aparelho, do zero.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-02/">
+<div class="thumb"><img src="img/sumario/cap02.webp" alt="" width="560" height="350"><span class="num">02</span></div>
+<div class="body"><span class="cap">Capítulo 2</span><h3>O hidrogênio, nosso minúsculo ímã</h3><p>Por que a água do corpo se comporta como bilhões de bússolas.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-03/">
+<div class="thumb"><img src="img/sumario/cap03.webp" alt="" width="560" height="350"><span class="num">03</span></div>
+<div class="body"><span class="cap">Capítulo 3</span><h3>O empurrão na hora certa</h3><p>Como uma onda de rádio no ritmo certo faz o corpo “responder”.</p><span class="go">Abrir capítulo <b>→</b></span></div></a></div></div></section>
+<section class="section bg-cream" id="parte2"><div class="wrap">
+<div class="phead"><span class="eyebrow">Parte 2 · caps 4–6</span><h2>De onde vem o contraste</h2><p>Por que cada tecido aparece de um jeito diferente na imagem.</p></div>
+<div class="grid"><a class="card" href="cap-04/">
+<div class="thumb"><img src="img/sumario/cap04.webp" alt="" width="560" height="350"><span class="num">04</span></div>
+<div class="body"><span class="cap">Capítulo 4</span><h3>A volta para casa</h3><p>T1 e T2: por que cada tecido aparece mais claro ou mais escuro.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-05/">
+<div class="thumb"><img src="img/sumario/cap05.webp" alt="" width="560" height="350"><span class="num">05</span></div>
+<div class="body"><span class="cap">Capítulo 5</span><h3>O eco</h3><p>Como o aparelho recupera um sinal que parecia perdido.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-06/">
+<div class="thumb"><img src="img/sumario/cap06.webp" alt="" width="560" height="350"><span class="num">06</span></div>
+<div class="body"><span class="cap">Capítulo 6</span><h3>Os dois botões da foto</h3><p>TR e TE: os ajustes que decidem o que brilha na imagem.</p><span class="go">Abrir capítulo <b>→</b></span></div></a></div></div></section>
+<section class="section" id="parte3"><div class="wrap">
+<div class="phead"><span class="eyebrow">Parte 3 · caps 7–9</span><h2>Como nasce a imagem</h2><p>Do sinal invisível até a figura na tela do computador.</p></div>
+<div class="grid"><a class="card" href="cap-07/">
+<div class="thumb"><img src="img/sumario/cap07.webp" alt="" width="560" height="350"><span class="num">07</span></div>
+<div class="body"><span class="cap">Capítulo 7</span><h3>O endereço de cada ponto</h3><p>Gradientes: como o aparelho sabe de onde vem cada sinal.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-08/">
+<div class="thumb"><img src="img/sumario/cap08.webp" alt="" width="560" height="350"><span class="num">08</span></div>
+<div class="body"><span class="cap">Capítulo 8</span><h3>O espaço k: o quebra-cabeça da imagem</h3><p>Onde os dados são guardados antes de virar imagem, sem fórmulas.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-09/">
+<div class="thumb"><img src="img/sumario/cap09.webp" alt="" width="560" height="350"><span class="num">09</span></div>
+<div class="body"><span class="cap">Capítulo 9</span><h3>Nitidez, sinal e tempo</h3><p>O eterno equilíbrio entre imagem nítida, limpa e rápida.</p><span class="go">Abrir capítulo <b>→</b></span></div></a></div></div></section>
+<section class="section bg-cream" id="parte4"><div class="wrap">
+<div class="phead"><span class="eyebrow">Parte 4 · caps 10–17</span><h2>As técnicas</h2><p>As receitas que os aparelhos usam para cada pergunta médica.</p></div>
+<div class="grid"><a class="card" href="cap-10/">
+<div class="thumb"><img src="img/sumario/cap10.webp" alt="" width="560" height="350"><span class="num">10</span></div>
+<div class="body"><span class="cap">Capítulo 10</span><h3>Spin eco e turbo spin eco</h3><p>A técnica clássica e a versão acelerada usada todo dia.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-11/">
+<div class="thumb"><img src="img/sumario/cap11.webp" alt="" width="560" height="350"><span class="num">11</span></div>
+<div class="body"><span class="cap">Capítulo 11</span><h3>Gradiente eco, SSFP e imagens 3D</h3><p>Técnicas rápidas que capturam volumes inteiros.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-12/">
+<div class="thumb"><img src="img/sumario/cap12.webp" alt="" width="560" height="350"><span class="num">12</span></div>
+<div class="body"><span class="cap">Capítulo 12</span><h3>Apagando a gordura (ou a água)</h3><p>STIR, FLAIR, fat sat e Dixon: escolher o que some da imagem.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-13/">
+<div class="thumb"><img src="img/sumario/cap13.webp" alt="" width="560" height="350"><span class="num">13</span></div>
+<div class="body"><span class="cap">Capítulo 13</span><h3>Imagens ultrarrápidas</h3><p>EPI, HASTE e imagem paralela: fotos em menos de um segundo.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-14/">
+<div class="thumb"><img src="img/sumario/cap14.webp" alt="" width="560" height="350"><span class="num">14</span></div>
+<div class="body"><span class="cap">Capítulo 14</span><h3>Difusão: o movimento da água</h3><p>Como medir o passeio da água ajuda a achar um AVC em minutos.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-15/">
+<div class="thumb"><img src="img/sumario/cap15.webp" alt="" width="560" height="350"><span class="num">15</span></div>
+<div class="body"><span class="cap">Capítulo 15</span><h3>Contraste e perfusão</h3><p>O que o gadolínio faz e como ver o sangue chegando aos tecidos.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-16/">
+<div class="thumb"><img src="img/sumario/cap16.webp" alt="" width="560" height="350"><span class="num">16</span></div>
+<div class="body"><span class="cap">Capítulo 16</span><h3>Vasos sem agulha</h3><p>Angio-RM: enxergar artérias e veias, muitas vezes sem contraste.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-17/">
+<div class="thumb"><img src="img/sumario/cap17.webp" alt="" width="560" height="350"><span class="num">17</span></div>
+<div class="body"><span class="cap">Capítulo 17</span><h3>O cérebro pensando e a química do corpo</h3><p>fMRI e espectroscopia: ver o cérebro trabalhar e medir moléculas.</p><span class="go">Abrir capítulo <b>→</b></span></div></a></div></div></section>
+<section class="section" id="parte5"><div class="wrap">
+<div class="phead"><span class="eyebrow">Parte 5 · caps 18–20</span><h2>Na vida real</h2><p>O aparelho por dentro, as armadilhas da imagem e a segurança.</p></div>
+<div class="grid"><a class="card" href="cap-18/">
+<div class="thumb"><img src="img/sumario/cap18.webp" alt="" width="560" height="350"><span class="num">18</span></div>
+<div class="body"><span class="cap">Capítulo 18</span><h3>Por dentro do aparelho</h3><p>Ímã, bobinas, hélio e a sala blindada, peça por peça.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-19/">
+<div class="thumb"><img src="img/sumario/cap19.webp" alt="" width="560" height="350"><span class="num">19</span></div>
+<div class="body"><span class="cap">Capítulo 19</span><h3>Quando a imagem engana</h3><p>Artefatos: as ilusões da imagem e como reconhecê-las.</p><span class="go">Abrir capítulo <b>→</b></span></div></a>
+<a class="card" href="cap-20/">
+<div class="thumb"><img src="img/sumario/cap20.webp" alt="" width="560" height="350"><span class="num">20</span></div>
+<div class="body"><span class="cap">Capítulo 20</span><h3>Segurança em primeiro lugar</h3><p>Metais, implantes, calor, ruído e gestação: o exame com tranquilidade.</p><span class="go">Abrir capítulo <b>→</b></span></div></a></div></div></section>
+
+<footer><div class="wrap"><b>Por dentro da Ressonância</b> · Um e-book para entender a ressonância magnética de um jeito simples.</div></footer>
+</body>
+</html>

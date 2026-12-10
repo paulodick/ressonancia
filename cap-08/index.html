@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 8 · O espaço k: o quebra-cabeça da imagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: uma tabela de luz (espaço k) que vira um corte de cérebro
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#receita">A receita</a>
+      <a href="#listras">As listras</a>
+      <a href="#tabela">A tabela</a>
+      <a href="#lab">Experimente</a>
+      <a href="#montagem">A montagem</a>
+      <a href="#pratica">Na prática</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 8</span><span class="chip chip--teal">Do zero, sem fórmulas</span></div>
+      <h1>O espaço k: o quebra-cabeça da imagem</h1>
+      <p class="opener__sub">Como o aparelho monta a imagem sem fotografar ponto por ponto</p>
+      <p class="opener__lead">Uma câmera comum registra cada pontinho da cena de uma vez. A ressonância não funciona assim. Ela coleta, eco por eco, uma coleção de <strong style="color:#fff">ingredientes</strong> e guarda tudo numa tabela com um nome estranho: o <strong style="color:#fff">espaço k</strong>. Só no final o computador junta os ingredientes e a imagem aparece. Neste capítulo você vai ver que essa tabela é bem menos misteriosa do que parece.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: tabela de luz que se transforma num corte de cérebro">
+      <img src="../img/cap08/01-abertura.webp" alt="Painel de vidro com uma grade de pontos de luz e o centro brilhante, de onde nasce um cérebro translúcido" width="699" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A RECEITA ============ -->
+<section class="section" id="receita">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">A grande ideia</span>
+      <h2>A imagem é uma <span class="hl">receita</span>, não uma foto</h2>
+      <p>Pense numa música tocada por uma orquestra. Você escuta um som só, mas ele é a soma de vários instrumentos: o grave do contrabaixo, o médio do violoncelo e o agudo do violino. Separando os instrumentos, dá para reconstruir a música inteira.</p>
+      <p>Com imagens acontece a mesma coisa. <strong>Qualquer imagem pode ser montada somando padrões de listras</strong>: listras largas e listras finas, deitadas, em pé e inclinadas, cada uma mais forte ou mais fraca.</p>
+      <p>A ressonância não mede os pontinhos da imagem. Ela mede <strong>quanto de cada padrão de listras</strong> existe no corpo. Esses são os ingredientes da receita.</p>
+    </div>
+    <div class="figstack">
+<figure class="picfig reveal"><img class="pic" src="../img/cap08/02-receita.webp" alt="Placas de vidro com listras largas, inclinadas e finas que, sobrepostas, formam um cérebro" width="1242" height="698" loading="lazy" decoding="async"></figure>
+<figure class="fig reveal">
+      <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="Padrões de listras de larguras e direções diferentes que, somados, formam um corte de cérebro"></svg>
+      <figcaption>Três padrões de listras de uma lista com milhares. Somando todos, na medida certa, surge o corte do cérebro.</figcaption>
+    </figure>
+</div>
+  </div>
+</section>
+
+<!-- ============ AS LISTRAS ============ -->
+<section class="section bg-cream" id="listras">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Os ingredientes</span>
+      <h2>Listras largas e <span class="or">listras finas</span></h2>
+      <p>Os padrões não são todos iguais em importância. Eles se dividem em dois times.</p>
+      <p><strong class="hl">As listras largas</strong> desenham o grosso da imagem: as formas grandes, o claro e o escuro de cada região. São elas que dão o <strong>contraste</strong>. Na orquestra, seriam os graves que sustentam a música.</p>
+      <p><strong class="or">As listras finas</strong> desenham as bordas e os detalhes pequenos: o contorno de um vaso, a dobra do cérebro, uma lesão de poucos milímetros. São os agudos, que dão o <strong>brilho e a nitidez</strong>.</p>
+      <p>Só com listras largas, a imagem fica certa, mas borrada. Só com listras finas, sobram contornos soltos, sem preenchimento. Para uma boa imagem, é preciso os dois times.</p>
+    </div>
+    <div class="figstack">
+<figure class="picfig reveal"><img class="pic" src="../img/cap08/03-largas-finas.webp" alt="Dois painéis: à esquerda um cérebro borrado em turquesa, só com as formas; à direita só os contornos finos em laranja" width="1242" height="698" loading="lazy" decoding="async"><figcaption>Listras largas: formas e contraste. Listras finas: contornos e detalhes.</figcaption></figure>
+<figure class="fig reveal">
+      <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="A mesma imagem montada com cada vez mais ingredientes, de borrada a nítida"></svg>
+      <figcaption>A mesma imagem montada com cada vez mais ingredientes. Primeiro aparecem as formas, depois os detalhes.</figcaption>
+    </figure>
+</div>
+  </div>
+</section>
+
+<!-- ============ A TABELA ============ -->
+<section class="section" id="tabela">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">O nome estranho</span>
+      <h2>A tabela dos ingredientes: <span class="hl">o espaço k</span></h2>
+      <p>O aparelho guarda cada ingrediente numa tabela. Essa tabela é o <strong>espaço k</strong>. O nome assusta, mas pense nela como uma <strong>despensa organizada</strong>.</p>
+      <p>No <strong>centro</strong> da tabela ficam as listras largas, as que dão o contraste. Quanto mais longe do centro, mais finas as listras. Nas <strong>bordas</strong> moram os detalhes.</p>
+      <p>E aqui o capítulo 7 se encaixa. Lembra que cada eco era colhido com um "adiantamento" diferente? Cada adiantamento enche <strong>uma linha da tabela</strong>. Por isso o aparelho repete o empurrão centenas de vezes: uma linha por vez, até a despensa ficar completa.</p>
+    </div>
+    <div class="figstack">
+<figure class="picfig reveal"><img class="pic" src="../img/cap08/04-tabela.webp" alt="Tabela de pontos de luz com centro brilhante; uma onda laranja preenche a próxima linha" width="932" height="698" loading="lazy" decoding="async"><figcaption>Linha por linha, eco por eco, a tabela vai sendo preenchida.</figcaption></figure>
+<figure class="fig reveal">
+      <svg viewBox="0 0 520 330" id="fig3" role="img" aria-label="Tabela do espaço k: centro com o contraste, bordas com os detalhes, linhas preenchidas uma a uma"></svg>
+      <figcaption>Cada eco preenche uma linha. O centro guarda o contraste; as bordas, os detalhes.</figcaption>
+    </figure>
+</div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(30px,4vw,48px)">
+    <div class="box box--tip reveal" style="max-width:880px">
+      <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>O detalhe que confunde todo mundo</h3>
+      <p>Um ponto da tabela <b>não é</b> um ponto do corpo. O canto de cima da tabela não guarda o topo da cabeça. Cada ponto da tabela é um padrão de listras que atravessa <b>a imagem inteira</b>. Por isso, cada pedacinho da tabela fala um pouco sobre o corpo todo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section bg-cream" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Monte o quebra-cabeça</h2>
+      <p>À esquerda está a tabela de um corte de cérebro esquemático. À direita, a imagem que o computador monta com ela. Escolha que pedaço da tabela usar e veja o que acontece com a imagem. Os dois últimos botões mostram o que acontece quando a coleta dá errado.</p>
+    </div>
+    <div class="lab">
+      <div class="presets" role="group" aria-label="Escolha o que usar da tabela">
+        <button class="btn btn--3" data-m="all">Tabela inteira</button>
+        <button class="btn btn--1" data-m="center">Só o centro</button>
+        <button class="btn btn--2" data-m="edges">Só as bordas</button>
+        <button class="btn btn--ghost" data-m="skip">Pular linhas</button>
+        <button class="btn btn--ghost" data-m="motion">Paciente se mexeu</button>
+      </div>
+      <div class="lab8">
+        <div class="kpanel"><span class="kpanel__t">A tabela (espaço k)</span><canvas id="cvK" width="96" height="96" aria-label="Tabela do espaço k, com a parte usada acesa"></canvas></div>
+        <div class="kpanel"><span class="kpanel__t">A imagem montada</span><canvas id="cvI" width="96" height="96" aria-label="Imagem montada a partir da parte escolhida da tabela"></canvas></div>
+      </div>
+      <div class="ctrl" id="ctrlR">
+        <label for="sR"><span id="rLab">Tamanho do pedaço do centro</span> <output id="rOut"></output></label>
+        <input class="slider" id="sR" type="range" min="2" max="48" step="1" value="10">
+      </div>
+      <p class="lab__note" id="labNote" aria-live="polite"></p>
+      <p class="micro">Simulação real, feita no seu navegador com uma tabela de 96 × 96 de um cérebro esquemático. Um exame de verdade costuma usar tabelas de 256 × 256 ou mais.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A MONTAGEM ============ -->
+<section class="section" id="montagem">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">O último passo</span>
+      <h2>Do quebra-cabeça <span class="hl">à imagem</span></h2>
+      <p>Quando a tabela está cheia, o computador faz o caminho de volta: pega cada ingrediente, desenha o seu padrão de listras na medida certa e soma tudo. É como um ouvido treinado que escuta um acorde e diz quais notas foram tocadas, só que ao contrário.</p>
+      <p>Essa conta tem nome: <strong>transformada de Fourier</strong>, em homenagem a um matemático francês. Você não precisa saber fazê-la. Basta saber que ela transforma a tabela de listras numa imagem, em <strong>frações de segundo</strong>.</p>
+      <p>É por isso que, no fim de cada etapa do exame, a imagem aparece na tela quase na mesma hora. O trabalho demorado é encher a tabela. Montar a imagem é rapidinho.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:900px"><img class="pic" src="../img/cap08/05-montagem.webp" alt="Tabela de luz à esquerda, um prisma de vidro no meio e um cérebro nítido à direita" width="1242" height="698" loading="lazy" decoding="async"><figcaption>O computador transforma a tabela de listras em imagem em frações de segundo.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ NA PRÁTICA ============ -->
+<section class="section bg-cream" id="pratica">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Na vida real</span>
+      <h2>Por que <span class="or">ficar parado</span> faz tanta diferença</h2>
+      <p>A tabela é preenchida aos poucos, linha por linha, ao longo de vários minutos. Se você se mexe no meio do caminho, as linhas colhidas antes e depois do movimento descrevem dois corpos em lugares diferentes. A receita fica misturada.</p>
+      <p>E como cada linha fala da imagem inteira, o estrago não fica num cantinho: aparecem <strong>cópias fantasmas</strong> repetidas por toda a imagem. Você viu isso no botão "Paciente se mexeu". Esse e outros "enganos" da imagem estão no capítulo 19.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap08/06-fantasmas.webp" alt="Cérebro sobre uma placa de vidro com cópias fantasmas tênues repetidas acima e abaixo" width="932" height="698" loading="lazy" decoding="async"><figcaption>Um movimento no meio da coleta espalha cópias fantasmas pela imagem.</figcaption></figure>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap08/07-parado.webp" alt="Paciente deitado imóvel na mesa do aparelho, com uma bobina sobre o abdome" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg>Na prática: parado e respirando como pedirem</h3>
+        <p>Fique o mais imóvel que conseguir durante cada etapa, mesmo quando o barulho parar por alguns segundos. Nos exames de barriga e de tórax, a equipe vai pedir para você <b>prender a respiração</b> por alguns segundos. Isso evita que a respiração embaralhe a tabela.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap08/08-pular-linhas.webp" alt="Tabela com uma linha acesa a cada duas e antenas ao redor preenchendo as linhas vazias" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Na prática: o truque de pular linhas</h3>
+        <p>Encher a tabela inteira leva tempo. Por isso os aparelhos modernos colhem só parte das linhas e completam o resto com a ajuda de várias antenas e de contas espertas. O exame fica bem mais curto. Esse truque aparece no capítulo 13.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">O quebra-cabeça em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>256</b><span>linhas é um tamanho comum de tabela, uma linha por eco colhido.</span></div>
+      <div class="stat"><b>65 mil</b><span>ingredientes numa tabela de 256 por 256.</span></div>
+      <div class="stat"><b>&lt; 1 s</b><span>é o tempo que o computador leva para montar a imagem.</span></div>
+      <div class="stat"><b>1807</b><span>é o ano em que Fourier apresentou a ideia de somar ondas, muito antes de existir a ressonância.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap08/09-mitos.webp" alt="Profissional de jaleco, de costas, olha duas telas: uma com a tabela de luz e outra com o cérebro montado" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>Nitidez, sinal e tempo</h2>
+      <p>Mais detalhe, menos chuvisco, exame mais curto: dá para ter tudo ao mesmo tempo? Descubra o acordo que existe por trás de toda imagem de ressonância.</p>
+    </div>
+    <a class="pill-next" href="../cap-09/">Capítulo 9 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 8 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F='font-family="Inter"';
+
+/* textos */
+$('goals').innerHTML=['Por que a ressonância não fotografa ponto por ponto','Como uma imagem pode ser montada somando listras','A diferença entre listras largas (contraste) e finas (detalhe)','O que é o espaço k e como ele é preenchido','Como o computador transforma a tabela em imagem','Por que se mexer durante o exame cria fantasmas']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['A ressonância não mede pontinhos: mede quanto de cada padrão de listras existe no corpo.','Qualquer imagem pode ser montada somando listras largas e finas.','As listras largas dão o contraste; as finas dão as bordas e os detalhes.','Os ingredientes ficam numa tabela, o espaço k: contraste no centro, detalhes nas bordas.','Cada eco enche uma linha da tabela; no fim, o computador monta a imagem em menos de um segundo.','Como cada linha fala da imagem inteira, um movimento no meio da coleta cria fantasmas.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Se o aparelho colhesse só o centro do espaço k, como ficaria a imagem?','<b>Com o contraste certo, mas borrada.</b> O centro guarda as listras largas; faltariam as finas, que desenham os detalhes.'],
+ ['2. O que preenche cada linha da tabela?','<b>Um eco.</b> Cada eco é colhido com um "adiantamento" diferente e vira uma linha do espaço k.'],
+ ['3. Por que um movimento rápido estraga a imagem inteira, e não só um pedaço?','<b>Porque cada ponto da tabela fala do corpo todo.</b> As linhas misturadas espalham o erro e criam cópias fantasmas pela imagem.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"O aparelho tira uma foto do corpo, como uma câmera."','Ele colhe ingredientes, linha por linha, numa tabela. A imagem só aparece quando o computador junta tudo.'],
+ ['m','"Cada ponto do espaço k é um ponto do corpo."','Cada ponto da tabela é um padrão de listras que atravessa a imagem inteira.'],
+ ['v','"O centro da tabela é o que mais pesa no contraste da imagem."','É lá que ficam as listras largas, que decidem o claro e o escuro de cada região.'],
+ ['v','"Se mexer um pouquinho pode criar cópias fantasmas na imagem."','As linhas colhidas antes e depois do movimento não combinam, e o erro se espalha pela imagem.'],
+ ['m','"Montar a imagem é a parte demorada do exame."','O demorado é encher a tabela. O computador monta a imagem em menos de um segundo.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* ===== motor: cérebro esquemático + transformada de verdade ===== */
+const N=96,H=N/2;
+const PH=new Float32Array(N*N);
+{
+  const E=(x,y,cx,cy,a,b,t)=>{const c=Math.cos(t),s=Math.sin(t),u=(x-cx)*c+(y-cy)*s,v=-(x-cx)*s+(y-cy)*c;return (u*u)/(a*a)+(v*v)/(b*b)<=1};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const x=(i+.5)/H-1,y=(j+.5)/H-1;let v=0;
+    if(E(x,y,0,0,.74,.9,0))v=1;
+    if(E(x,y,0,0,.67,.83,0))v=.5;
+    if(E(x,y,0,.02,.58,.74,0))v=.62;
+    if(E(x,y,-.13,-.02,.07,.24,.32)||E(x,y,.13,-.02,.07,.24,-.32))v=.12;
+    if(Math.abs(x)<.018&&y<-.3&&y>-.74)v=.9;
+    if(E(x,y,.36,.36,.075,.075,0))v=.98;
+    [[-.4,-.4],[-.46,.1],[.45,-.15],[-.3,.45],[.2,-.55]].forEach(([cx,cy])=>{if(E(x,y,cx,cy,.035,.035,0))v=.9});
+    PH[j*N+i]=v;
+  }
+}
+const CS=new Float32Array(N),SN=new Float32Array(N);for(let k=0;k<N;k++){CS[k]=Math.cos(2*Math.PI*k/N);SN[k]=Math.sin(2*Math.PI*k/N)}
+function dft2(re,im,inv){
+  const sg=inv?1:-1,tr=new Float32Array(N),ti=new Float32Array(N);
+  for(let pass=0;pass<2;pass++){
+    for(let a=0;a<N;a++){
+      for(let k=0;k<N;k++){let sr=0,si=0;for(let n=0;n<N;n++){const idx=pass?n*N+a:a*N+n,m=(k*n)%N,c=CS[m],s=sg*SN[m],xr=re[idx],xi=im[idx];sr+=xr*c-xi*s;si+=xr*s+xi*c}tr[k]=sr;ti[k]=si}
+      for(let k=0;k<N;k++){const idx=pass?k*N+a:a*N+k;re[idx]=tr[k];im[idx]=ti[k]}
+    }
+  }
+}
+const KR=Float32Array.from(PH),KI=new Float32Array(N*N);dft2(KR,KI,false);
+const fq=u=>u<H?u:u-N;
+function recon(keep,phase){
+  const r=new Float32Array(N*N),i=new Float32Array(N*N);
+  for(let v=0;v<N;v++)for(let u=0;u<N;u++){const p=v*N+u,kx=fq(u),ky=fq(v);if(!keep(kx,ky))continue;let a=KR[p],b=KI[p];if(phase){const t=phase(ky);if(t){const c=Math.cos(t),s=Math.sin(t);[a,b]=[a*c-b*s,a*s+b*c]}}r[p]=a;i[p]=b}
+  dft2(r,i,true);const out=new Float32Array(N*N);let mx=1e-9;for(let p=0;p<N*N;p++){out[p]=Math.hypot(r[p],i[p]);if(out[p]>mx)mx=out[p]}
+  for(let p=0;p<N*N;p++)out[p]/=mx;return out;
+}
+function paintImg(cv,arr){const c=cv.getContext('2d'),d=c.createImageData(N,N);for(let p=0;p<N*N;p++){const g=Math.max(0,Math.min(255,Math.round(Math.pow(arr[p],.9)*255)));d.data[4*p]=g;d.data[4*p+1]=g;d.data[4*p+2]=g;d.data[4*p+3]=255}c.putImageData(d,0,0)}
+const KL=new Float32Array(N*N);{let mx=0;for(let p=0;p<N*N;p++){KL[p]=Math.log(1+Math.hypot(KR[p],KI[p]));if(KL[p]>mx)mx=KL[p]}for(let p=0;p<N*N;p++)KL[p]/=mx}
+function paintK(cv,keep){const c=cv.getContext('2d'),d=c.createImageData(N,N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const kx=x-H,ky=y-H,u=(kx+N)%N,v=(ky+N)%N,t=KL[v*N+u],on=keep(kx,ky),q=4*(y*N+x);
+    const r=on?(t<.5?11+(14-11)*t*2:14+(250-14)*(t-.5)*2):11+20*t,g=on?(t<.5?37+(124-37)*t*2:124+(246-124)*(t-.5)*2):37+20*t,b=on?(t<.5?69+(123-69)*t*2:123+(239-123)*(t-.5)*2):69+20*t;
+    d.data[q]=r;d.data[q+1]=g;d.data[q+2]=b;d.data[q+3]=255}
+  c.putImageData(d,0,0)}
+const toURL=arr=>{const cv=document.createElement('canvas');cv.width=cv.height=N;paintImg(cv,arr);return cv.toDataURL()};
+const circ=R=>(x,y)=>x*x+y*y<=R*R;
+
+/* figura 1: listras somadas */
+{
+  const stripe=(id,ang,per,col)=>`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${per}" height="${per}" patternTransform="rotate(${ang})"><rect width="${per}" height="${per}" fill="#0B2545"/><rect width="${per/2}" height="${per}" fill="${col}"/></pattern>`;
+  const brain=toURL(recon(circ(14)));
+  let g=`<defs>${stripe('p1',0,40,'#7FD3D0')}${stripe('p2',45,20,'#0E7C7B')}${stripe('p3',90,9,'#EE6C1E')}</defs>`;
+  [['p1',20],['p2',130],['p3',240]].forEach(([p,x],i)=>{g+=`<rect x="${x}" y="70" width="90" height="90" rx="14" fill="url(#${p})"/><text x="${x+45}" y="186" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#5B6C80">${['larga, deitada','média, inclinada','fina, em pé'][i]}</text>`;
+    g+=`<text x="${x+101}" y="122" text-anchor="middle" ${F} font-size="22" font-weight="800" fill="#0B2545">${i<2?'+':''}</text>`});
+  g+=`<text x="344" y="122" text-anchor="middle" ${F} font-size="18" font-weight="800" fill="#0B2545">…</text><text x="372" y="124" text-anchor="middle" ${F} font-size="24" font-weight="800" fill="#EE6C1E">=</text>
+  <image href="${brain}" x="392" y="58" width="114" height="114"/><text x="449" y="198" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#5B6C80">a imagem</text>
+  <text x="260" y="252" text-anchor="middle" ${F} font-size="13" fill="#5B6C80">Cada padrão entra com uma "força" diferente. Essa força é o que o aparelho mede.</text>`;
+  $('fig1').innerHTML=g;
+}
+
+/* figura 2: mais ingredientes, mais nitidez */
+{
+  let g='';[[3,'só os mais largos'],[8,'um pouco mais'],[18,'quase tudo'],[99,'todos']].forEach(([R,l],i)=>{const x=14+i*126;
+    g+=`<image href="${toURL(recon(circ(R)))}" x="${x}" y="40" width="114" height="114"/><text x="${x+57}" y="178" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="${i<3?'#0E7C7B':'#D75B10'}">${l}</text>`;
+    if(i<3)g+=`<path d="M${x+117} 97h6" stroke="#C9D3DE" stroke-width="2"/>`});
+  g+=`<path d="M40 214H480" stroke="url(#ar)" stroke-width="6" stroke-linecap="round"/><defs><linearGradient id="ar"><stop offset="0" stop-color="#7FD3D0"/><stop offset="1" stop-color="#EE6C1E"/></linearGradient></defs>
+  <text x="40" y="242" ${F} font-size="12" fill="#5B6C80">formas e contraste</text><text x="480" y="242" text-anchor="end" ${F} font-size="12" fill="#5B6C80">bordas e detalhes</text>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3: a tabela */
+{
+  const x0=40,y0=30,S=260;let g=`<defs><radialGradient id="kc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#7FD3D0"/><stop offset=".5" stop-color="#0E7C7B" stop-opacity=".6"/><stop offset="1" stop-color="#0B2545" stop-opacity="0"/></radialGradient></defs>
+  <rect x="${x0}" y="${y0}" width="${S}" height="${S}" rx="14" fill="#0B2545"/><rect x="${x0}" y="${y0}" width="${S}" height="${S}" rx="14" fill="url(#kc)"/>`;
+  for(let k=0;k<13;k++){const y=y0+10+k*(S-20)/12;g+=`<line x1="${x0+8}" y1="${y}" x2="${x0+S-8}" y2="${y}" stroke="#7FD3D0" stroke-opacity="${k<9?.55:.12}" stroke-width="1.5" ${k<9?'':'stroke-dasharray="3 5"'}/>`}
+  g+=`<path d="M${x0+S+14} ${y0+10}v${(S-20)*8/12}" stroke="#EE6C1E" stroke-width="3" stroke-linecap="round"/><path d="M${x0+S+8} ${y0+10+(S-20)*8/12-8}l6 8 6-8" stroke="#EE6C1E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="${x0+S+28}" y="${y0+28}" ${F} font-size="13" font-weight="800" fill="#D75B10">cada eco</text><text x="${x0+S+28}" y="${y0+46}" ${F} font-size="13" font-weight="800" fill="#D75B10">enche uma linha</text>
+  <circle cx="${x0+S/2}" cy="${y0+S/2}" r="34" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M${x0+S/2+34} ${y0+S/2}H${x0+S+24}" stroke="#0E7C7B" stroke-width="2"/><text x="${x0+S+28}" y="${y0+S/2-4}" ${F} font-size="13" font-weight="800" fill="#0E7C7B">centro:</text><text x="${x0+S+28}" y="${y0+S/2+14}" ${F} font-size="13" font-weight="700" fill="#0E7C7B">contraste</text>
+  <path d="M${x0+S-14} ${y0+S-14}L${x0+S+24} ${y0+S-6}" stroke="#5B6C80" stroke-width="2"/><text x="${x0+S+28}" y="${y0+S-10}" ${F} font-size="13" font-weight="800" fill="#0B2545">bordas:</text><text x="${x0+S+28}" y="${y0+S+8}" ${F} font-size="13" font-weight="700" fill="#0B2545">detalhes</text>`;
+  $('fig3').innerHTML=g;
+}
+
+/* laboratório */
+{
+  const cvK=$('cvK'),cvI=$('cvI'),sR=$('sR'),rO=$('rOut'),note=$('labNote'),ctrl=$('ctrlR');let mode='center';
+  const btns=document.querySelectorAll('[data-m]');
+  function draw(){
+    const R=+sR.value;let keep=()=>true,phase=null,txt='';
+    if(mode==='center'){keep=circ(R);txt=R<8?'Só o miolo da tabela: as formas grandes e o claro e escuro aparecem, mas tudo fica borrado. Aumente o pedaço e veja os detalhes chegando.':R<20?'Com um pedaço maior, os contornos começam a aparecer. As bolinhas pequenas e a linha do meio ainda estão borradas.':'Quase a tabela inteira: a imagem fica nítida. As bordas da tabela trouxeram os detalhes finos.'}
+    else if(mode==='edges'){keep=(x,y)=>!circ(R)(x,y);txt='Sem o centro, o contraste some. Sobram só os contornos, como um desenho a lápis. É a prova de que o centro da tabela guarda o claro e o escuro.'}
+    else if(mode==='skip'){keep=(x,y)=>((y+N)%2)===0;txt='Colhendo só uma linha a cada duas, o exame levaria metade do tempo, mas a imagem se dobra e aparece sobreposta. Os aparelhos usam várias antenas para desfazer essa dobra (capítulo 13).'}
+    else if(mode==='motion'){phase=ky=>((ky+N)%4===1)?2*Math.PI*ky*10/N:0;txt='Em uma de cada quatro linhas o "paciente" estava 10 pontinhos mais para baixo. Resultado: cópias fantasmas repetidas na direção das linhas, por toda a imagem.'}
+    else txt='A tabela inteira: todos os ingredientes, da largura ao detalhe. Esta é a imagem completa.';
+    paintK(cvK,keep);paintImg(cvI,recon(keep,phase));
+    let n=0;for(let y=-H;y<H;y++)for(let x=-H;x<H;x++)if(keep(x,y))n++;
+    rO.textContent=Math.round(n/(N*N)*100)+'% da tabela';
+    note.textContent=txt;$('rLab').textContent=mode==='edges'?'Tamanho do buraco no centro':'Tamanho do pedaço do centro';
+    ctrl.style.display=(mode==='center'||mode==='edges')?'':'none';
+    btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;if(mode==='edges'&&+sR.value>20)sR.value=10;draw()}));
+  sR.addEventListener('input',draw);draw();
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

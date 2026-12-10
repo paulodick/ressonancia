@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 13 · Imagens ultrarrápidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: uma tabela preenchida em zigue-zague
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#epi">EPI</a>
+      <a href="#haste">Um tiro só</a>
+      <a href="#paralela">Antenas em equipe</a>
+      <a href="#lab">Experimente</a>
+      <a href="#preco">O preço</a>
+      <a href="#pratica">Na prática</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 13</span><span class="chip chip--teal">Parte 4 · As técnicas</span></div>
+      <h1>Imagens ultrarrápidas</h1>
+      <p class="opener__sub">Uma foto inteira em menos de um segundo, e as antenas que trabalham em equipe</p>
+      <p class="opener__lead">Nos capítulos anteriores, cada foto levava minutos. Mas há partes do corpo que não esperam: a barriga sobe e desce, o coração bate, o bebê dentro da barriga da mãe se mexe. Para elas, a ressonância tem receitas <strong style="color:#fff">ultrarrápidas</strong>, capazes de encher a tabela inteira num piscar de olhos. Vamos ver três ideias: o <strong style="color:#fff">zigue-zague</strong>, o <strong style="color:#fff">tiro único</strong> e as <strong style="color:#fff">antenas em equipe</strong>.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: uma tabela de vidro preenchida por um feixe em zigue-zague">
+      <img src="../img/cap13/01-abertura.webp" alt="Tabela de vidro sendo preenchida por um feixe de luz em zigue-zague, com rastro de velocidade" width="1242" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EPI ============ -->
+<section class="section" id="epi">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">O zigue-zague</span>
+      <h2>EPI: a tabela inteira <span class="hl">de uma passada</span></h2>
+      <p>Lembra da tabela do espaço k, do capítulo 8? Até aqui, o aparelho enchia uma linha (ou um trem de linhas) e depois esperava para continuar. O <strong>EPI</strong> não espera.</p>
+      <p>Depois de um único empurrão, os gradientes começam a trocar de direção sem parar: para a direita, sobe uma linha, para a esquerda, sobe outra linha. Como um <strong>cortador de grama em zigue-zague</strong>, que vai e volta até cobrir o gramado inteiro sem desligar o motor.</p>
+      <p>Resultado: a tabela fica cheia em <strong>cerca de 50 milésimos de segundo</strong>. Dá para fazer dezenas de fatias por segundo. É essa velocidade que torna possíveis os exames do capítulo 14, de difusão, e do capítulo 17, do cérebro pensando.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap13/02-zigue-zague.webp" alt="Feixe de luz percorrendo uma tabela de vidro em zigue-zague, linha por linha, depois de um único pulso" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="Caminho em zigue-zague que percorre toda a tabela do espaço k depois de um único empurrão"></svg>
+        <figcaption>Um empurrão, um caminho em zigue-zague, a tabela inteira cheia.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HASTE ============ -->
+<section class="section bg-cream" id="haste">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">O flash</span>
+      <h2>Uma foto de <span class="or">um tiro só</span></h2>
+      <p>No capítulo 10, você conheceu o trem de ecos do turbo spin eco. Agora leve a ideia ao extremo: um trem <strong>tão comprido</strong> que enche a tabela inteira com um único empurrão. Essa receita tem nomes como <strong>HASTE</strong> ou SSFSE.</p>
+      <p>A diferença para o EPI é a qualidade do sinal: aqui cada eco nasce de uma meia-volta de rádio, então a imagem é limpa e quase não sofre com os defeitos do ímã. Cada fatia sai em <strong>menos de um segundo</strong>.</p>
+      <p>É como a foto com flash contra a foto de longa exposição. A de longa exposição tem mais detalhes, mas tudo o que se mexe fica borrado. A do flash congela o momento. Por isso o HASTE é muito usado na <strong>barriga</strong> e nos exames de <strong>bebês ainda na barriga da mãe</strong>.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap13/03-tiro.webp" alt="Um único pulso seguido de um trem longuíssimo de ecos que enche uma tabela inteira de uma vez" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="Comparação entre várias rodadas para encher a tabela e um tiro só que enche tudo"></svg>
+        <figcaption>Turbo comum: várias rodadas. Tiro único: a tabela inteira de uma vez.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARALELA ============ -->
+<section class="section" id="paralela">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Trabalho em equipe</span>
+      <h2>Antenas em equipe: <span class="hl">pular linhas</span> sem perder a foto</h2>
+      <p>As bobinas que ficam em volta do corpo não têm uma antena só. Têm <strong>várias</strong>, às vezes dezenas, cada uma escutando melhor a região mais perto dela. Cada antena ouve o mesmo eco, mas de um "ponto de vista" diferente.</p>
+      <p>A <strong>imagem paralela</strong> usa isso para economizar tempo. O aparelho pula linhas da tabela, por exemplo uma sim, outra não. Sozinha, uma tabela com buracos dá uma imagem dobrada. Mas o computador sabe onde cada antena está e o que cada uma consegue ouvir. Com essas pistas, ele <strong>preenche o que faltou</strong>.</p>
+      <p>É como vários amigos lendo partes diferentes de um livro ao mesmo tempo e depois contando o resumo: o livro termina mais rápido. Pular metade das linhas deixa o exame <strong>duas vezes mais rápido</strong>. Os nomes variam: SENSE, GRAPPA, ASSET, iPAT.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap13/04-antenas.webp" alt="Cabeça translúcida cercada por várias pequenas antenas, cada uma iluminando uma parte, que se juntam numa imagem completa" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig3" role="img" aria-label="Várias antenas em volta da cabeça; a tabela com linhas puladas é completada pelo computador"></svg>
+        <figcaption>Cada antena ouve melhor um lado. Juntas, elas permitem pular linhas da tabela.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section bg-cream" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Quanto pular?</h2>
+      <p>Escolha quantas linhas o aparelho pula com a ajuda das antenas. À esquerda, as linhas colhidas (as apagadas foram puladas). À direita, a imagem montada pelo computador. Veja o tempo cair e repare no chuvisco.</p>
+    </div>
+    <div class="lab">
+      <div class="lab8">
+        <div class="kpanel"><span class="kpanel__t">Linhas colhidas</span><canvas id="cvK" width="96" height="96" aria-label="Tabela com as linhas colhidas e puladas"></canvas></div>
+        <div class="kpanel"><span class="kpanel__t">A imagem montada</span><canvas id="cvI" width="96" height="96" aria-label="Imagem montada com a aceleração escolhida"></canvas></div>
+      </div>
+      <div class="ctrl">
+        <label for="sR">Aceleração <output id="rOut"></output></label>
+        <input class="slider" id="sR" type="range" min="1" max="6" step="1" value="1">
+      </div>
+      <div class="readout readout--3"><div><small>Linhas colhidas</small><b id="nOut"></b></div><div><small>Tempo da etapa</small><b id="tOut"></b></div><div><small>Chuvisco</small><b id="cOut"></b></div></div>
+      <p class="lab__note" id="labNote" aria-live="polite"></p>
+      <p class="micro">Simulação ilustrativa: etapa de 4 minutos sem aceleração e cérebro esquemático. O chuvisco cresce mais rápido que a economia de tempo, como acontece nos aparelhos de verdade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O PREÇO ============ -->
+<section class="section" id="preco">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Nada é de graça</span>
+      <h2>O preço da <span class="or">pressa</span></h2>
+      <p>Velocidade é ótima, mas cada truque cobra a sua conta. Conhecer o preço ajuda a entender por que nem todo exame é ultrarrápido.</p>
+    </div>
+    <figure class="picfig reveal"><img class="pic" src="../img/cap13/05-preco.webp" alt="Três painéis de vidro: um cérebro levemente esticado na frente, um cérebro granulado e ondas de som em rajadas" width="1242" height="698" loading="lazy" decoding="async"></figure>
+    <div class="cards3">
+      <div class="card reveal"><span class="n">1</span><h3>Formas esticadas</h3><p>O EPI demora um pouquinho entre a primeira e a última linha, e nesse tempo os defeitos do ímã se acumulam. Perto do ar dos seios da face, a imagem do cérebro pode ficar esticada ou amassada.</p></div>
+      <div class="card reveal"><span class="n">2</span><h3>Mais chuvisco</h3><p>Pular linhas é colher menos sinal. Quanto mais se pula, mais chuvisco aparece, e no meio da imagem pode surgir uma mancha granulada onde as antenas "enxergam" pior.</p></div>
+      <div class="card reveal"><span class="n">3</span><h3>Menos detalhe e mais barulho</h3><p>O tiro único é limpo, mas um pouco mais macio nos detalhes. E o EPI troca os gradientes tão depressa que produz um zumbido agudo e forte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NA PRÁTICA ============ -->
+<section class="section bg-cream" id="pratica">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Na vida real</span>
+      <h2>Quando a pressa <span class="hl">salva o exame</span></h2>
+      <p>Você talvez nem perceba, mas quase todo exame de hoje usa antenas em equipe para encurtar o tempo. E as receitas de um tiro só e em zigue-zague aparecem sempre que o corpo não colabora.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:720px"><img class="pic" src="../img/cap13/08-gestante.webp" alt="Gestante deitada de lado, tranquila, entrando no aparelho de ressonância, com luz suave" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap13/06-barriga.webp" alt="Abdome translúcido com fatias de vidro congeladas no tempo, como fotos com flash" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg>Na prática: a barriga que não para</h3>
+        <p>No exame do abdome, a equipe pede que você prenda a respiração por alguns segundos. Com o tiro único, cada fatia sai em menos de um segundo, e algumas etapas funcionam até com você respirando normalmente.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap13/07-zumbido.webp" alt="Aparelho de ressonância com ondas sonoras finas e rápidas saindo do anel" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Na prática: o zumbido agudo</h3>
+        <p>Se, no meio do exame de cérebro, o barulho virar um zumbido alto e contínuo, como uma sirene, é bem provável que seja uma etapa EPI. Ela costuma ser curta e é a responsável pelas imagens de difusão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">A pressa em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>~50 ms</b><span>basta para o EPI encher a tabela de uma fatia.</span></div>
+      <div class="stat"><b>&lt; 1 s</b><span>é o tempo de uma fatia com o tiro único.</span></div>
+      <div class="stat"><b>2 a 3×</b><span>é a aceleração mais comum com as antenas em equipe.</span></div>
+      <div class="stat"><b>até 64</b><span>antenas podem existir numa bobina de cabeça moderna.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap13/09-mitos.webp" alt="Profissional de jaleco, de costas, observa na tela uma sequência de fatias aparecendo rapidamente" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>Difusão: o movimento da água</h2>
+      <p>A água do corpo nunca fica parada. Veja como a ressonância mede esse vaivém e por que isso revela um AVC minutos depois de ele começar.</p>
+    </div>
+    <a class="pill-next" href="../cap-14/">Capítulo 14 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 13 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const F='font-family="Inter"';
+
+/* textos */
+$('goals').innerHTML=['Como o EPI enche a tabela inteira em zigue-zague','O que é uma foto de tiro único e onde ela é usada','Como várias antenas trabalham em equipe para pular linhas','Por que pular linhas aumenta o chuvisco','Os preços da pressa: formas esticadas, chuvisco e barulho','Em que exames as receitas ultrarrápidas fazem diferença']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['O EPI enche a tabela inteira depois de um único empurrão, num caminho em zigue-zague.','Com ele, cada fatia sai em cerca de 50 milésimos de segundo.','O tiro único (HASTE) é um trem de ecos tão longo que enche tudo de uma vez: imagem limpa em menos de um segundo.','A imagem paralela usa várias antenas para pular linhas e deixar o exame 2 a 3 vezes mais rápido.','Pular linhas aumenta o chuvisco; o EPI pode esticar a imagem e faz um zumbido forte.','Essas receitas salvam os exames de barriga, de bebês e de difusão.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Quantos empurrões o EPI precisa para encher a tabela de uma fatia?','<b>Apenas um.</b> Depois dele, os gradientes fazem o zigue-zague até o fim.'],
+ ['2. Se o aparelho pula uma linha sim, outra não, quanto o exame fica mais rápido?','<b>Duas vezes.</b> Ele colhe metade das linhas, e as antenas ajudam a completar o resto.'],
+ ['3. Por que o tiro único é bom para a barriga?','<b>Porque congela o movimento.</b> Cada fatia sai em menos de um segundo, antes que a respiração borre a imagem.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"Exame rápido é exame malfeito."','As receitas rápidas são escolhidas justamente onde a pressa melhora a imagem, porque evitam o borrão do movimento.'],
+ ['v','"Pular linhas da tabela aumenta o chuvisco."','Com menos linhas colhidas, há menos sinal. Por isso a equipe não acelera além do necessário.'],
+ ['m','"A imagem paralela precisa de um aparelho especial."','Ela usa as várias antenas que já existem nas bobinas modernas. Hoje está presente em quase todos os aparelhos.'],
+ ['v','"O EPI é uma das etapas mais barulhentas do exame."','Os gradientes trocam de direção milhares de vezes por segundo, o que gera um zumbido agudo e forte.'],
+ ['m','"Se a foto sai em menos de um segundo, o exame inteiro leva um segundo."','Cada etapa tem muitas fatias e, às vezes, várias repetições. O exame completo continua levando de 15 a 40 minutos.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* figura 1: zigue-zague */
+{
+  let g=`<rect x="170" y="20" width="200" height="200" rx="14" fill="#0B2545"/>`;
+  let d='M190 40';for(let k=0;k<9;k++){const y=40+k*20;d+=(k%2?` L190 ${y}`:` L350 ${y}`);if(k<8)d+=(k%2?` L190 ${y+20}`:` L350 ${y+20}`)}
+  g+=`<path d="${d}" fill="none" stroke="#7FD3D0" stroke-width="3" stroke-linejoin="round"/>`;
+  for(let k=0;k<9;k++){const y=40+k*20,xe=k%2?190:350;g+=`<path d="M${k%2?xe+10:xe-10} ${y-5} L${xe} ${y} L${k%2?xe+10:xe-10} ${y+5}" fill="none" stroke="#7FD3D0" stroke-width="2.5"/>`}
+  g+=`<circle cx="190" cy="40" r="6" fill="#EE6C1E"/><text x="160" y="44" text-anchor="end" ${F} font-size="12" font-weight="700" fill="#D75B10">começa</text>`;
+  g+=`<path d="M40 120 q8 -50 16 0 q8 50 16 0" fill="none" stroke="#EE6C1E" stroke-width="3.5"/><text x="56" y="160" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#D75B10">um empurrão</text>`;
+  g+=`<text x="270" y="250" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">a tabela inteira, sem parar</text><text x="270" y="270" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">cerca de 50 milésimos de segundo</text>`;
+  $('fig1').innerHTML=g;
+}
+
+/* figura 2: várias rodadas x tiro único */
+{
+  const tab=(x,y,fill)=>{let g=`<rect x="${x}" y="${y}" width="110" height="110" rx="10" fill="#0B2545"/>`;for(let k=0;k<10;k++)g+=`<rect x="${x+10}" y="${y+8+k*10}" width="90" height="5" rx="2.5" fill="${fill(k)}"/>`;return g};
+  let g='';
+  const cols=['#7FD3D0','#3FAFAE','#D7702C','#EE6C1E'];
+  g+=tab(30,40,k=>cols[k%4]);
+  g+=`<text x="85" y="176" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">turbo comum</text><text x="85" y="194" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">4 rodadas, cada cor uma</text>`;
+  for(let r=0;r<4;r++)g+=`<path d="M${40+r*24} 230 q4 -20 8 0 q4 20 8 0" fill="none" stroke="${cols[r]}" stroke-width="3"/>`;
+  g+=tab(330,40,()=> '#7FD3D0');
+  g+=`<text x="385" y="176" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#D75B10">tiro único</text><text x="385" y="194" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">tudo num só empurrão</text>`;
+  g+=`<path d="M340 230 q4 -20 8 0 q4 20 8 0" fill="none" stroke="#EE6C1E" stroke-width="3"/>`;
+  for(let k=0;k<12;k++){const x=362+k*10;g+=`<path d="M${x} 230 q3 ${-16*Math.exp(-k/10)} 6 0" fill="none" stroke="#7FD3D0" stroke-width="2"/>`}
+  g+=`<path d="M200 95 H300" stroke="#C9D3DE" stroke-width="2" stroke-dasharray="5 6"/><text x="250" y="86" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">vs.</text>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3: antenas */
+{
+  let g=`<ellipse cx="140" cy="150" rx="70" ry="88" fill="#E8F2F6" stroke="#7FD3D0" stroke-width="3"/>`;
+  const cols=['#0E7C7B','#3FAFAE','#EE6C1E','#D7702C','#7A8F6E','#5FC1C0'];
+  for(let k=0;k<6;k++){const a=-Math.PI/2+k*Math.PI/3,x=140+100*Math.cos(a),y=150+112*Math.sin(a);
+    g+=`<circle cx="${140+40*Math.cos(a)}" cy="${150+50*Math.sin(a)}" r="34" fill="${cols[k]}" fill-opacity=".14"/><rect x="${x-12}" y="${y-12}" width="24" height="24" rx="6" fill="${cols[k]}"/>`}
+  g+=`<text x="140" y="290" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0B2545">cada antena ouve melhor um lado</text>`;
+  g+=`<rect x="320" y="40" width="160" height="160" rx="12" fill="#0B2545"/>`;
+  for(let k=0;k<12;k++)g+=`<rect x="332" y="${50+k*12.5}" width="136" height="6" rx="3" fill="${k%2?'#24416A':'#7FD3D0'}" ${k%2?'stroke="#EE6C1E" stroke-width="1.2" stroke-dasharray="3 3"':''}/>`;
+  g+=`<text x="400" y="228" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0B2545">uma linha sim, outra não</text><text x="400" y="246" text-anchor="middle" ${F} font-size="12" fill="#D75B10">o computador completa as tracejadas</text>`;
+  g+=`<path d="M240 150 H310" stroke="#C9D3DE" stroke-width="2.5"/><path d="M302 143 L312 150 L302 157" fill="none" stroke="#C9D3DE" stroke-width="2.5"/>`;
+  $('fig3').innerHTML=g;
+}
+
+/* cérebro esquemático */
+const N=96,H=N/2;
+const PH=new Float32Array(N*N);
+{
+  const E=(x,y,cx,cy,a,b,t)=>{const c=Math.cos(t),s=Math.sin(t),u=(x-cx)*c+(y-cy)*s,v=-(x-cx)*s+(y-cy)*c;return (u*u)/(a*a)+(v*v)/(b*b)<=1};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const x=(i+.5)/H-1,y=(j+.5)/H-1;let v=0;
+    if(E(x,y,0,0,.74,.9,0))v=.95;
+    if(E(x,y,0,0,.67,.83,0))v=.45;
+    if(E(x,y,0,.02,.58,.74,0))v=.55;
+    if(E(x,y,-.13,-.02,.07,.24,.32)||E(x,y,.13,-.02,.07,.24,-.32))v=1;
+    if(Math.abs(x)<.018&&y<-.3&&y>-.74)v=.85;
+    if(E(x,y,.36,.36,.06,.06,0))v=.98;
+    [[-.4,-.4],[-.46,.1],[.45,-.15],[-.3,.45],[.2,-.55]].forEach(([cx,cy])=>{if(E(x,y,cx,cy,.035,.035,0))v=.9});
+    for(let k=0;k<6;k++){if(Math.abs(y-(-.2+k*.09))<.012&&x>-.55&&x<-.3)v=.85}
+    PH[j*N+i]=v;
+  }
+}
+
+/* laboratório */
+{
+  const cvK=$('cvK'),cvI=$('cvI'),sR=$('sR'),note=$('labNote');
+  let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const NZ=new Float32Array(N*N);for(let p=0;p<N*N;p++)NZ[p]=(rnd()+rnd()+rnd()+rnd()-2)*.9;
+  function draw(){
+    const R=+sR.value,g=1+.05*(R-1)**2.2;
+    const sd=.025*Math.sqrt(R)*g;
+    const c=cvI.getContext('2d'),d=c.createImageData(N,N);
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=j*N+i;const x=(i-H)/H,y=(j-H)/H;const centre=1+(g-1)*1.6*Math.exp(-(x*x+y*y)/.25);
+      let v=PH[p]+NZ[p]*sd*centre;const q=4*p,gg=Math.max(0,Math.min(255,Math.round(v*255)));d.data[q]=d.data[q+1]=d.data[q+2]=gg;d.data[q+3]=255}
+    c.putImageData(d,0,0);
+    const k=cvK.getContext('2d'),e=k.createImageData(N,N);
+    for(let y=0;y<N;y++){const on=((y-H)%R===0);const ctr=Math.abs(y-H)<4;const got=on||ctr;
+      for(let x=0;x<N;x++){const q=4*(y*N+x),edge=1;const [r,gg,b]=got?[127,211,208]:[36,65,106];e.data[q]=r*edge;e.data[q+1]=gg*edge;e.data[q+2]=b*edge;e.data[q+3]=255}}
+    k.putImageData(e,0,0);
+    let lines=0;for(let y=0;y<N;y++){if(((y-H)%R===0)||Math.abs(y-H)<4)lines++}
+    const pct=Math.round(lines/N*100),sec=Math.round(240*lines/N);
+    $('rOut').textContent=R===1?'sem pular':R+'×';
+    $('nOut').textContent=pct+'%';
+    $('tOut').textContent=sec>=60?`${Math.floor(sec/60)} min ${String(sec%60).padStart(2,'0')} s`:`${sec} s`;
+    $('cOut').textContent=R===1?'mínimo':R<=2?'leve':R<=3?'moderado':R<=4?'forte':'muito forte';
+    note.textContent=R===1?'Sem pular linhas: a imagem mais limpa, mas a etapa leva 4 minutos.':
+      R===2?'Uma linha sim, outra não: quase metade do tempo e um chuvisco que mal se nota. É o ajuste do dia a dia.':
+      R===3?'Três vezes: bom ganho de tempo, com chuvisco moderado. Ainda muito usado, principalmente com antenas modernas.':
+      'Acelerar demais: o tempo cai pouco a pouco, mas o chuvisco cresce depressa, principalmente no meio da imagem, onde as antenas ouvem pior.';
+  }
+  sR.addEventListener('input',draw);draw();
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

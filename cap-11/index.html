@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 11 · Gradiente eco, SSFP e imagens 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: um bloco 3D de vidro e uma sequência rápida de pulsos
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#ge">Gradiente eco</a>
+      <a href="#ponto">O ponto fraco</a>
+      <a href="#ssfp">SSFP</a>
+      <a href="#tresd">Imagens 3D</a>
+      <a href="#lab">Experimente</a>
+      <a href="#pratica">Na prática</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 11</span><span class="chip chip--teal">Parte 4 · As técnicas</span></div>
+      <h1>Gradiente eco, SSFP e imagens 3D</h1>
+      <p class="opener__sub">As receitas mais rápidas: um eco sem meia-volta, um ritmo que nunca para e fotos em blocos inteiros</p>
+      <p class="opener__lead">No capítulo anterior, o eco nascia de uma meia-volta feita com rádio. Agora vamos trocar essa peça por outra bem mais rápida: os próprios <strong style="color:#fff">gradientes</strong>. Com essa troca vêm as fotos em segundos, o <strong style="color:#fff">filme do coração</strong> batendo e os exames em <strong style="color:#fff">3D</strong>, que podem ser recortados em qualquer direção depois.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: um bloco de vidro com um cérebro em camadas finas e uma sequência rápida de pulsos">
+      <img src="../img/cap11/01-abertura.webp" alt="Bloco de vidro translúcido com um cérebro em camadas finas, ao lado de uma sequência rápida de pulsos" width="1242" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRADIENTE ECO ============ -->
+<section class="section" id="ge">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Um eco sem meia-volta</span>
+      <h2>Gradiente eco: <span class="hl">espalha e junta</span></h2>
+      <p>Lembra dos gradientes do capítulo 7? Eles deixam o ímã um pouquinho mais forte de um lado do que do outro. Com isso, os prótons de um lado giram mais depressa que os do outro, e o grupo <strong>se espalha</strong>. O sinal some.</p>
+      <p>Agora vem o truque: o aparelho <strong>inverte o gradiente</strong>. Quem estava adiantado passa a atrasar, quem estava atrasado passa a adiantar, e o grupo <strong>se junta de novo</strong>. Nesse reencontro nasce o eco. É como uma bola que vai e volta na raquete: o gradiente manda, o gradiente invertido traz de volta.</p>
+      <p>Sem a meia-volta de rádio, tudo fica mais curto. E o empurrão inicial pode ser <strong>pequeno</strong>, uma leve inclinação em vez de um tombo inteiro. Os prótons voltam ao lugar mais depressa, e o aparelho pode repetir tudo em poucos milésimos de segundo.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap11/02-espalha-junta.webp" alt="Esferas de prótons se espalham sobre uma rampa de luz e se juntam de novo num pico brilhante quando a rampa se inverte" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="Linha do tempo do gradiente eco: um empurrão pequeno, o gradiente espalha, o gradiente invertido junta, e nasce o eco"></svg>
+        <figcaption>Um empurrão pequeno, um gradiente que espalha, um gradiente invertido que junta: eis o eco.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O PONTO FRACO ============ -->
+<section class="section bg-cream" id="ponto">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Nada é de graça</span>
+      <h2>O ponto fraco: <span class="or">os desafinos do ímã</span></h2>
+      <p>A meia-volta de rádio do spin eco tinha um superpoder escondido: ela desfazia os pequenos desafinos que vêm de defeitos do ímã e de diferenças entre os tecidos. O gradiente invertido <strong>não desfaz</strong> esses desafinos. Ele só desfaz o que ele mesmo causou.</p>
+      <p>Por isso, no gradiente eco, o sinal some mais depressa em lugares onde o ímã fica "torto": perto de <strong>metal</strong>, como clipes e implantes, e na divisa entre <strong>ar e osso</strong>, como nos seios da face. Ali aparecem manchas escuras e um pouco deformadas.</p>
+      <p>Esse defeito também é útil. Pequenos depósitos de <strong>sangue antigo</strong> e de cálcio entortam o ímã ao redor deles. No gradiente eco, eles aparecem como pontinhos pretos bem visíveis, que no spin eco passariam despercebidos. Esse tipo de contraste tem nome: <strong>T2 estrela</strong> (T2*).</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap11/03-desafinos.webp" alt="Dois painéis do mesmo corte de cérebro: um limpo e outro com uma mancha escura em volta de um pequeno clipe de metal" width="932" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="Comparação: perto de um metal, o spin eco mostra uma mancha pequena e o gradiente eco uma mancha escura bem maior"></svg>
+        <figcaption>O mesmo clipe de metal: no gradiente eco, a sombra escura em volta dele fica muito maior.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SSFP ============ -->
+<section class="section" id="ssfp">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">O ritmo que nunca para</span>
+      <h2>SSFP: <span class="hl">pedalar sem parar</span></h2>
+      <p>Agora imagine dar os empurrões tão rápido, a cada <strong>3 milésimos de segundo</strong>, que o sinal nem tem tempo de sumir entre um e outro. Depois de alguns empurrões, os prótons entram num ritmo estável, como um ciclista que achou a cadência certa e pedala sem esforço. O sinal fica <strong>constante</strong>, empurrão após empurrão.</p>
+      <p>Essa receita se chama <strong>SSFP</strong>, sigla em inglês para "precessão livre em estado de equilíbrio". Cada fabricante dá um nome: TrueFISP, FIESTA ou bFFE. O resultado é sempre o mesmo: imagens muito rápidas, com bom sinal, em que <strong>líquidos e sangue brilham</strong> forte.</p>
+      <p>É a receita perfeita para o <strong>coração</strong>. O aparelho tira dezenas de fotos ao longo de cada batimento e monta um filme. Seu ponto fraco: se o ímã não estiver bem uniforme, surgem <strong>faixas escuras</strong> na imagem. Por isso ela gosta de áreas pequenas e de um ímã muito bem ajustado.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap11/04-ritmo.webp" alt="Fileira regular de pulsos laranja com uma faixa contínua de luz turquesa acima, diante de um coração translúcido" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig3" role="img" aria-label="No SSFP, empurrões muito rápidos levam o sinal a um nível estável depois de alguns passos"></svg>
+        <figcaption>Empurrões em ritmo constante: depois de alguns passos, o sinal encontra um nível estável.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3D ============ -->
+<section class="section bg-cream" id="tresd">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Fatiar depois de assado</span>
+      <h2>Imagens 3D: <span class="or">o bloco inteiro</span> de uma vez</h2>
+      <p>Até aqui, o aparelho fotografava <strong>uma fatia por vez</strong> (é o chamado 2D). Funciona bem, mas tem limites: as fatias não ficam muito finas, e normalmente sobra um espacinho entre uma e outra.</p>
+      <p>No modo <strong>3D</strong>, o empurrão acorda um <strong>bloco inteiro</strong> do corpo. Depois, os gradientes dão um endereço extra, na espessura, igual ao que já davam na altura e na largura. O computador separa o bloco em fatias finíssimas, <strong>coladas umas nas outras</strong>.</p>
+      <p>É como assar o pão inteiro e só depois fatiar. A grande vantagem: com cubinhos iguais em todas as direções, dá para <strong>recortar o bloco em qualquer direção</strong> depois do exame, de frente, de lado ou de cima, sem pedir nada de novo ao paciente. Como os empurrões do gradiente eco são rápidos, o bloco inteiro cabe em poucos minutos.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap11/05-bloco.webp" alt="À esquerda, fatias de vidro separadas de uma cabeça; à direita, um bloco contínuo de vidro do qual se tira um corte em outra direção" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig4" role="img" aria-label="Comparação entre fatias 2D separadas e um bloco 3D contínuo que pode ser recortado em outra direção"></svg>
+        <figcaption>2D: fatias separadas, uma por vez. 3D: um bloco contínuo, recortado depois em qualquer direção.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Fatias ou bloco?</h2>
+      <p>Escolha entre fatias 2D e um bloco 3D, e a espessura de cada fatia. A cabeça tem 12 centímetros para cobrir. À esquerda, como o aparelho divide a cabeça. À direita, o que acontece quando o médico recorta o exame em outra direção. Repare no tempo.</p>
+    </div>
+    <div class="lab">
+      <div class="tabs" role="group" aria-label="Escolha o modo">
+        <button class="tab" data-m="2d" aria-pressed="true">Fatias 2D (turbo spin eco)</button>
+        <button class="tab" data-m="3d" aria-pressed="false">Bloco 3D (gradiente eco)</button>
+      </div>
+      <div class="lab8">
+        <div class="kpanel"><span class="kpanel__t">Como a cabeça é dividida</span><canvas id="cvA" width="288" height="288" style="image-rendering:auto" aria-label="Vista de lado da cabeça com as fatias escolhidas"></canvas></div>
+        <div class="kpanel"><span class="kpanel__t">Recortado em outra direção</span><canvas id="cvB" width="96" height="96" aria-label="Imagem reconstruída em outra direção a partir das fatias"></canvas></div>
+      </div>
+      <div class="ctrl">
+        <label for="sT">Espessura de cada fatia <output id="tOutS"></output></label>
+        <input class="slider" id="sT" type="range" min="0" max="8" step="1" value="6">
+      </div>
+      <div class="readout readout--3"><div><small>Fatias</small><b id="nOut"></b></div><div><small>Tempo do exame</small><b id="tOut"></b></div><div><small>Recorte em outra direção</small><b id="rOut"></b></div></div>
+      <p class="lab__note" id="labNote" aria-live="polite"></p>
+      <p class="micro">Simulação ilustrativa, com números arredondados e cérebro esquemático. Os tempos reais variam conforme o aparelho e os truques de aceleração.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NA PRÁTICA ============ -->
+<section class="section bg-cream" id="pratica">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Na vida real</span>
+      <h2>Onde a <span class="hl">rapidez</span> faz diferença</h2>
+      <p>As receitas deste capítulo aparecem sempre que o tempo é curto: no coração, que não para de bater; na barriga, que se mexe com a respiração; e nos exames em que o médico quer recortar tudo depois, com fatias muito finas.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:720px"><img class="pic" src="../img/cap11/08-respiracao.webp" alt="Paciente deitado no aparelho com uma bobina leve sobre o peito, prendendo a respiração com calma" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap11/06-coracao.webp" alt="Coração em quatro quadros de vidro, como quadros de um filme, mostrando o batimento" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>Na prática: o filme do coração</h3>
+        <p>No exame do coração, você recebe adesivos no peito, como num eletrocardiograma. Eles avisam o aparelho de cada batida. Com o SSFP, o aparelho junta pedaços de vários batimentos e monta um filme do coração contraindo e relaxando. Cada etapa pede que você prenda a respiração por alguns segundos.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap11/07-tres-direcoes.webp" alt="Cubo de vidro com um cérebro e três planos luminosos que o cortam em direções diferentes" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg>Na prática: um bloco, todas as direções</h3>
+        <p>Antes de uma cirurgia no cérebro, é comum fazer um bloco 3D com fatias de 1 milímetro. Com ele, o médico olha o cérebro de frente, de lado e de cima, mede tudo com precisão e até usa as imagens como mapa durante a operação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">A rapidez em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>~3 ms</b><span>é o intervalo entre um empurrão e o próximo no SSFP.</span></div>
+      <div class="stat"><b>~25</b><span>quadros por batimento formam o filme do coração.</span></div>
+      <div class="stat"><b>1 mm</b><span>é o tamanho dos cubinhos de um bloco 3D típico do cérebro, igual em todas as direções.</span></div>
+      <div class="stat"><b>~15 s</b><span>basta para fotografar a barriga inteira em 3D, numa única prendida de fôlego.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap11/09-mitos.webp" alt="Profissional de jaleco, de costas, observa na tela um bloco 3D do cérebro e um coração em movimento" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>Apagando a gordura (ou a água)</h2>
+      <p>A gordura brilha forte e às vezes esconde o que importa. Conheça os truques que a ressonância usa para apagar a gordura, ou a água, só onde o médico quer.</p>
+    </div>
+    <a class="pill-next" href="../cap-12/">Capítulo 12 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 11 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const F='font-family="Inter"';
+
+/* textos */
+$('goals').innerHTML=['Como os gradientes criam um eco sem a meia-volta de rádio','Por que o gradiente eco é tão rápido','Por que metal e ar atrapalham o gradiente eco, e quando isso ajuda','O que é o SSFP e por que ele é ideal para o coração','A diferença entre fatias 2D e um bloco 3D','Por que um bloco 3D pode ser recortado em qualquer direção']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['No gradiente eco, o gradiente espalha os prótons e o gradiente invertido os junta de novo: nasce o eco.','Sem meia-volta de rádio e com um empurrão pequeno, cada repetição leva poucos milésimos de segundo.','O gradiente invertido não desfaz os desafinos do ímã: metal e ar deixam manchas escuras.','Esse mesmo defeito revela pequenos depósitos de sangue antigo, como pontinhos pretos (contraste T2*).','O SSFP dá empurrões num ritmo constante; líquidos e sangue brilham, e o coração vira filme.','No 3D, um bloco inteiro é fotografado e fatiado depois, com fatias finas que podem ser recortadas em qualquer direção.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. No gradiente eco, o que faz os prótons se juntarem de novo para formar o eco?','<b>O gradiente invertido.</b> Quem estava adiantado passa a atrasar, e o grupo se reencontra.'],
+ ['2. Por que um clipe de metal deixa uma mancha escura maior no gradiente eco do que no spin eco?','<b>Porque só a meia-volta de rádio desfaz os desafinos do ímã.</b> O gradiente eco não tem essa meia-volta.'],
+ ['3. Qual a grande vantagem de um bloco 3D com cubinhos de 1 mm?','<b>Recortar o exame em qualquer direção depois</b>, sem perder nitidez e sem repetir nada.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"Gradiente eco é só uma versão pior do spin eco."','Ele é diferente, não pior: é muito mais rápido, permite o 3D e o filme do coração, e mostra coisas que o spin eco esconde, como pequenos sangramentos antigos.'],
+ ['v','"Perto de um implante de metal, o gradiente eco costuma mostrar uma sombra maior."','Sem a meia-volta de rádio, os desafinos causados pelo metal não são desfeitos. Por isso a equipe prefere outras receitas nessas regiões.'],
+ ['m','"Exame em 3D quer dizer que a imagem sai em 3D, como num filme de cinema."','3D quer dizer que o aparelho fotografou um bloco inteiro. O resultado são fatias finas, que o computador pode recortar e até montar em volume.'],
+ ['v','"No exame do coração, os adesivos no peito ajudam a montar o filme."','Eles avisam o aparelho de cada batida, para que cada pedaço de informação vá para o quadro certo do filme.'],
+ ['m','"O SSFP funciona igual em qualquer parte do corpo."','Ele é sensível a um ímã pouco uniforme e pode mostrar faixas escuras. Brilha mais em áreas menores e bem ajustadas, como o coração.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* figura 1: gradiente eco */
+{
+  let g=`<line x1="30" y1="80" x2="490" y2="80" stroke="#C9D3DE" stroke-width="2"/><text x="30" y="62" ${F} font-size="12" font-weight="700" fill="#5B6C80">rádio</text>`;
+  g+=`<path d="M60 80 q6 -26 12 0 q6 26 12 0" fill="none" stroke="#EE6C1E" stroke-width="3.5"/><text x="72" y="112" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#D75B10">empurrão pequeno</text>`;
+  g+=`<line x1="30" y1="190" x2="490" y2="190" stroke="#C9D3DE" stroke-width="2"/><text x="30" y="150" ${F} font-size="12" font-weight="700" fill="#5B6C80">gradiente</text>`;
+  g+=`<rect x="110" y="190" width="90" height="34" rx="6" fill="#0E7C7B" fill-opacity=".25" stroke="#0E7C7B" stroke-width="2.5"/><text x="155" y="246" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#0E7C7B">espalha</text>`;
+  g+=`<rect x="200" y="156" width="180" height="34" rx="6" fill="#EE6C1E" fill-opacity=".2" stroke="#D75B10" stroke-width="2.5"/><text x="290" y="146" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#D75B10">invertido: junta</text>`;
+  g+=`<path d="M262 80 Q290 18 318 80" fill="rgba(14,124,123,.15)" stroke="#0E7C7B" stroke-width="3.5"/><text x="290" y="112" text-anchor="middle" ${F} font-size="12" font-weight="800" fill="#0E7C7B">eco</text>`;
+  g+=`<path d="M400 80H470" stroke="#C9D3DE" stroke-width="2" stroke-dasharray="5 6"/><path d="M466 80 q5 -26 10 0 q5 26 10 0" fill="none" stroke="#EE6C1E" stroke-width="3"/><text x="440" y="112" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">logo de novo</text>`;
+  g+=`<text x="260" y="286" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">tudo em poucos milésimos de segundo</text>`;
+  $('fig1').innerHTML=g;
+}
+
+/* figura 2: metal no spin eco x gradiente eco */
+{
+  const head=(cx,lbl,r)=>{let g=`<ellipse cx="${cx}" cy="140" rx="92" ry="108" fill="#0B2545"/><ellipse cx="${cx}" cy="140" rx="80" ry="96" fill="#5B7894"/><ellipse cx="${cx}" cy="142" rx="66" ry="80" fill="#8FA7BD"/>`;
+    g+=`<ellipse cx="${cx-18}" cy="138" rx="8" ry="24" fill="#E8F2F6" transform="rotate(18 ${cx-18} 138)"/><ellipse cx="${cx+18}" cy="138" rx="8" ry="24" fill="#E8F2F6" transform="rotate(-18 ${cx+18} 138)"/>`;
+    g+=`<defs><radialGradient id="dk${cx}"><stop offset="0" stop-color="#0B0F18"/><stop offset=".7" stop-color="#0B0F18" stop-opacity=".9"/><stop offset="1" stop-color="#0B0F18" stop-opacity="0"/></radialGradient></defs>`;
+    g+=`<circle cx="${cx+40}" cy="90" r="${r}" fill="url(#dk${cx})"/><rect x="${cx+36}" y="86" width="8" height="8" rx="2" fill="#F2A877"/>`;
+    g+=`<text x="${cx}" y="280" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">${lbl}</text>`;return g};
+  $('fig2').innerHTML=head(140,'spin eco',12)+head(380,'gradiente eco',36);
+}
+
+/* figura 3: SSFP */
+{
+  let g=`<line x1="30" y1="240" x2="490" y2="240" stroke="#C9D3DE" stroke-width="2"/>`;
+  const lv=[1,.35,.7,.45,.6,.52,.56,.55,.55,.55,.55,.55,.55,.55,.55,.55];
+  let pts='';
+  for(let k=0;k<lv.length;k++){const x=48+k*28;g+=`<path d="M${x-4} 240 q2 -14 4 0 q2 14 4 0" fill="none" stroke="#EE6C1E" stroke-width="2"/>`;const y=220-lv[k]*150;pts+=(k?' L':'M')+(x+14)+' '+y;g+=`<circle cx="${x+14}" cy="${y}" r="4.5" fill="${k<6?'#7FD3D0':'#0E7C7B'}"/>`}
+  g=`<path d="${pts}" fill="none" stroke="#0E7C7B" stroke-width="2" stroke-opacity=".5"/>`+g;
+  g+=`<rect x="214" y="122" width="290" height="22" rx="11" fill="#0E7C7B" fill-opacity=".12"/>`;
+  g+=`<text x="100" y="40" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#5B6C80">primeiros passos</text><text x="360" y="110" text-anchor="middle" ${F} font-size="12" font-weight="800" fill="#0E7C7B">sinal estável</text><text x="260" y="276" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#D75B10">empurrões a cada ~3 milésimos de segundo</text>`;
+  $('fig3').innerHTML=g;
+}
+
+/* figura 4: 2D x 3D */
+{
+  let g='';
+  for(let k=0;k<7;k++){const y=50+k*28;g+=`<path d="M40 ${y+14} L150 ${y} L230 ${y+10} L120 ${y+24}Z" fill="#7FD3D0" fill-opacity=".55" stroke="#0E7C7B" stroke-width="1.5"/>`}
+  g+=`<text x="135" y="270" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">2D: uma fatia por vez</text><text x="135" y="288" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">com espacinhos entre elas</text>`;
+  g+=`<path d="M300 76 L410 50 L490 70 L380 96Z" fill="#B8E6E4"/><path d="M300 76 L380 96 L380 236 L300 216Z" fill="#7FD3D0"/><path d="M380 96 L490 70 L490 210 L380 236Z" fill="#3FAFAE"/>`;
+  for(let k=1;k<14;k++){const y=k*10;g+=`<path d="M300 ${76+y} L380 ${96+y} L490 ${70+y}" fill="none" stroke="#0E7C7B" stroke-opacity=".35" stroke-width="1"/>`}
+  g+=`<path d="M340 86 L450 60 L450 200 L340 226Z" fill="#EE6C1E" fill-opacity=".35" stroke="#D75B10" stroke-width="2.5"/>`;
+  g+=`<text x="395" y="270" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">3D: um bloco inteiro</text><text x="395" y="288" text-anchor="middle" ${F} font-size="11.5" fill="#D75B10">recortado depois em qualquer direção</text>`;
+  $('fig4').innerHTML=g;
+}
+
+/* cérebro esquemático (corte de frente) */
+const N=96,H=N/2;
+const PH=new Float32Array(N*N);
+{
+  const E=(x,y,cx,cy,a,b,t)=>{const c=Math.cos(t),s=Math.sin(t),u=(x-cx)*c+(y-cy)*s,v=-(x-cx)*s+(y-cy)*c;return (u*u)/(a*a)+(v*v)/(b*b)<=1};
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const x=(i+.5)/H-1,y=(j+.5)/H-1;let v=0;
+    if(E(x,y,0,0,.74,.9,0))v=.95;
+    if(E(x,y,0,0,.67,.83,0))v=.45;
+    if(E(x,y,0,.02,.58,.74,0))v=.55;
+    if(E(x,y,-.13,-.02,.07,.24,.32)||E(x,y,.13,-.02,.07,.24,-.32))v=1;
+    if(Math.abs(x)<.018&&y<-.3&&y>-.74)v=.85;
+    if(E(x,y,.36,.36,.06,.06,0))v=.98;
+    [[-.4,-.4],[-.46,.1],[.45,-.15],[-.3,.45],[.2,-.55]].forEach(([cx,cy])=>{if(E(x,y,cx,cy,.035,.035,0))v=.9});
+    for(let k=0;k<6;k++){if(Math.abs(y-(-.2+k*.09))<.012&&x>-.55&&x<-.3)v=.85}
+    PH[j*N+i]=v;
+  }
+}
+
+/* laboratório */
+{
+  const cvA=$('cvA'),cvB=$('cvB'),sT=$('sT'),note=$('labNote');
+  const TH=[1,1.5,2,2.5,3,4,5,6,8];let mode='2d';
+  document.querySelectorAll('#lab .tab').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('#lab .tab').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw()}));
+  const fmt=s=>s>=60?`${Math.floor(s/60)} min ${String(Math.round(s%60)).padStart(2,'0')} s`:`${Math.round(s)} s`;
+  function draw(){
+    const t=TH[+sT.value],is3=mode==='3d';
+    const gap=is3?0:Math.max(.5,t*.2);
+    const n=Math.ceil(120/(t+gap));
+    let sec,thinBad=false;
+    if(is3){sec=n*256*.01;}else{sec=150*Math.ceil(n/28);thinBad=t<2}
+    /* painel A: cabeça de lado com as fatias */
+    const c=cvA.getContext('2d'),W=cvA.width;c.clearRect(0,0,W,W);c.fillStyle='#0B2545';c.fillRect(0,0,W,W);
+    const top=36,bot=W-36,span=bot-top,px=span/120;
+    c.save();c.beginPath();c.ellipse(W/2,W/2,W*.34,W*.4,0,0,Math.PI*2);c.clip();
+    c.fillStyle='#24416A';c.fillRect(0,0,W,W);
+    if(is3){c.fillStyle='rgba(127,211,208,.55)';c.fillRect(0,top,W,span);c.strokeStyle='rgba(11,37,69,.35)';c.lineWidth=1;for(let k=1;k<n;k++){const y=top+k*t*px;c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}}
+    else{for(let k=0;k<n;k++){const y=top+k*(t+gap)*px;c.fillStyle=thinBad?'rgba(238,108,30,.6)':'rgba(127,211,208,.7)';c.fillRect(0,y,W,Math.max(1,t*px))}}
+    c.restore();
+    c.strokeStyle='#7FD3D0';c.lineWidth=2.5;c.beginPath();c.ellipse(W/2,W/2,W*.34,W*.4,0,0,Math.PI*2);c.stroke();
+    /* painel B: recorte em outra direção */
+    const blk=Math.max(1,Math.round(t/1.25)),gp=Math.round(gap/1.25);
+    const out=new Float32Array(N*N);
+    for(let j0=0;j0<N;j0+=blk+gp){for(let i=0;i<N;i++){let s=0,m=0;for(let j=j0;j<Math.min(N,j0+blk);j++){s+=PH[j*N+i];m++}const v=m?s/m:0;for(let j=j0;j<Math.min(N,j0+blk);j++)out[j*N+i]=v;for(let j=j0+blk;j<Math.min(N,j0+blk+gp);j++)out[j*N+i]=v*.25}}
+    if(thinBad){let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};for(let p=0;p<N*N;p++){out[p]+=(rnd()+rnd()+rnd()-1.5)*.32}}
+    const d=cvB.getContext('2d').createImageData(N,N);for(let p=0;p<N*N;p++){const g=Math.max(0,Math.min(255,Math.round(out[p]*255)));d.data[4*p]=g;d.data[4*p+1]=g;d.data[4*p+2]=g;d.data[4*p+3]=255}cvB.getContext('2d').putImageData(d,0,0);
+    $('tOutS').textContent=(t+'').replace('.',',')+' mm';
+    $('nOut').textContent=n;$('tOut').textContent=fmt(sec);
+    $('rOut').textContent=thinBad?'com chuvisco':(blk<=1&&!gp)?'perfeito':(blk<=2?'bom, com degraus leves':'em degraus');
+    note.textContent=is3?(t<=1.5?'Bloco 3D com fatias finíssimas e coladas: o recorte em outra direção fica tão bom quanto o original. É o padrão para planejar cirurgias.':t<=3?'Bloco 3D mais grosso: mais rápido, mas o recorte em outra direção já mostra pequenos degraus.':'Fatias grossas demais para um bloco 3D: o exame fica curto, mas se perde a grande vantagem do 3D.'):
+      (thinBad?'Fatias 2D muito finas: cada uma recebe pouco sinal e o chuvisco toma conta. E a lista de fatias fica tão longa que o tempo dispara.':t<=3?'Fatias 2D finas: imagem boa no plano original, mas são muitas fatias e o tempo cresce. No recorte, ainda aparecem degraus e espacinhos.':'Fatias 2D grossas: rápido e com bom sinal. Perfeito para olhar no plano em que foi feito, mas o recorte em outra direção sai em degraus.');
+  }
+  sT.addEventListener('input',draw);draw();
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

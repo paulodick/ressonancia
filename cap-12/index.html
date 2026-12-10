@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 12 · Apagando a gordura (ou a água)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: camadas de um joelho, a da gordura se soltando
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#porque">Por que apagar</a>
+      <a href="#stir">STIR</a>
+      <a href="#flair">FLAIR</a>
+      <a href="#fatsat">Fat sat</a>
+      <a href="#dixon">Dixon</a>
+      <a href="#lab">Experimente</a>
+      <a href="#pratica">Na prática</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 12</span><span class="chip chip--teal">Parte 4 · As técnicas</span></div>
+      <h1>Apagando a gordura (ou a água)</h1>
+      <p class="opener__sub">Os truques para sumir com o que brilha demais e revelar o que estava escondido</p>
+      <p class="opener__lead">Na ressonância, às vezes o problema não é falta de sinal. É sinal <strong style="color:#fff">demais</strong> no lugar errado. A gordura brilha forte e esconde um inchaço dentro do osso. A água do cérebro brilha e esconde uma lesão bem ao lado dela. Neste capítulo, você vai conhecer quatro truques para <strong style="color:#fff">apagar uma camada</strong> da imagem, como num editor de fotos.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: camadas de vidro de um joelho, uma dourada se soltando de uma turquesa">
+      <img src="../img/cap12/01-abertura.webp" alt="Duas camadas de vidro de um joelho: uma dourada, da gordura, se soltando de uma turquesa, da água" width="1242" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUE APAGAR ============ -->
+<section class="section" id="porque">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">O problema</span>
+      <h2>Quando o brilho <span class="hl">esconde</span> o que importa</h2>
+      <p>A gordura é campeã de brilho. Ela aparece clara em quase todas as receitas, principalmente no turbo spin eco do capítulo 10. E ela está por toda parte: debaixo da pele, entre os músculos e até <strong>dentro dos ossos</strong>, no tutano.</p>
+      <p>Agora imagine uma pancada no joelho. O osso incha por dentro, e esse inchaço é feito de <strong>água</strong>, que também brilha. Água clara no meio de gordura clara: o inchaço fica <strong>invisível</strong>, como uma mancha branca numa parede branca.</p>
+      <p>A solução é apagar a gordura. Sem ela, o fundo do osso fica escuro e o inchaço salta aos olhos. É como desligar uma camada no editor de fotos para enxergar o que estava embaixo.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap12/02-escondido.webp" alt="Dois painéis de um joelho: no primeiro o osso brilha por igual; no segundo o osso escurece e revela uma mancha turquesa brilhante" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="O mesmo joelho com e sem a gordura: sem ela, o inchaço dentro do osso aparece"></svg>
+        <figcaption>Com a gordura acesa, o inchaço some no meio do brilho. Com a gordura apagada, ele aparece.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STIR ============ -->
+<section class="section bg-cream" id="stir">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Truque 1</span>
+      <h2>STIR: fotografar quando a gordura <span class="or">passa pelo zero</span></h2>
+      <p>Lembra do capítulo 4? Depois de um empurrão, cada tecido volta ao lugar no seu próprio ritmo, e a <strong>gordura volta rápido</strong>. O STIR usa isso de um jeito esperto.</p>
+      <p>Primeiro, o aparelho vira todos os prótons <strong>de cabeça para baixo</strong>. Aí eles começam a voltar. Durante a volta, cada tecido passa por um ponto em que o sinal é <strong>zero</strong>: nem para baixo, nem para cima. A gordura chega a esse ponto primeiro, em cerca de 150 milésimos de segundo.</p>
+      <p>Bem nesse instante, o aparelho tira a foto. A gordura está no zero, então <strong>não brilha</strong>. É como fotografar um corredor no exato momento em que ele cruza a linha: só que aqui, quem cruza some.</p>
+      <p>A vantagem do STIR é que ele é <strong>teimoso</strong>: funciona mesmo perto de metal e em ímãs menos uniformes. O preço é uma imagem com menos sinal e um pouco mais lenta.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap12/03-zero.webp" alt="Duas curvas de luz subindo; a laranja, mais rápida, cruza uma linha central brilhante, marcada por um ponto de luz" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="Curvas de volta da gordura e da água depois da virada; a foto é tirada quando a gordura passa pelo zero"></svg>
+        <figcaption>Depois da virada, a gordura volta mais rápido. A foto sai no instante em que ela passa pelo zero.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLAIR ============ -->
+<section class="section" id="flair">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Truque 2</span>
+      <h2>FLAIR: o mesmo truque, <span class="hl">agora para a água</span></h2>
+      <p>No cérebro, o problema é outro. Ele é banhado por um líquido, o <strong>líquor</strong>, que fica claríssimo nas fotos em T2. E muitas lesões, como as da esclerose múltipla, aparecem justamente <strong>coladas</strong> às cavidades cheias desse líquido. Branco do lado de branco: difícil de ver.</p>
+      <p>O FLAIR repete a ideia do STIR, mas espera muito mais. A água livre do líquor volta ao lugar bem devagar, e passa pelo zero depois de uns <strong>2,5 segundos</strong>. A foto sai nessa hora: o líquor fica <strong>preto</strong>.</p>
+      <p>Já a lesão é água "presa" no tecido, que se comporta de outro jeito e continua clara. Resultado: pontinhos brancos bem destacados num fundo escuro. O FLAIR está em praticamente todo exame de cérebro.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap12/04-flair.webp" alt="Dois cortes do cérebro: no primeiro as cavidades brilham brancas; no segundo elas ficam escuras e aparecem pontinhos claros ao lado" width="932" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig3" role="img" aria-label="Corte do cérebro em T2 e em FLAIR: no FLAIR o líquor fica escuro e as lesões aparecem"></svg>
+        <figcaption>T2 comum: o líquor branco disfarça as lesões. FLAIR: o líquor apaga e elas aparecem.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAT SAT ============ -->
+<section class="section bg-cream" id="fatsat">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Truque 3</span>
+      <h2>Fat sat: um <span class="or">filtro de uma cor só</span></h2>
+      <p>Os prótons da gordura e os da água giram em ritmos <strong>quase iguais</strong>, mas não idênticos. A gordura gira um pouquinho mais devagar. Num aparelho de 1,5 tesla, a diferença é de uns 220 giros por segundo, num total de 64 milhões.</p>
+      <p>O fat sat aproveita essa pequena diferença. Antes de cada foto, o aparelho manda um empurrão de rádio afinado <strong>só na nota da gordura</strong>. Ela é derrubada e embaralhada, e na hora da foto não tem nada para dizer. A água nem percebe.</p>
+      <p>É como um filtro de uma cor só: tira o amarelo e deixa o resto. Funciona muito bem e é rápido, mas exige um <strong>ímã muito uniforme</strong>. Perto de metal ou nas bordas do corpo, a nota muda um pouco, o filtro erra e sobram manchas de gordura acesa.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap12/05-filtro.webp" alt="Dois picos de luz lado a lado, um turquesa e outro laranja; um feixe estreito atinge só o laranja, que se apaga" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig4" role="img" aria-label="As notas da água e da gordura; um empurrão estreito acerta só a nota da gordura"></svg>
+        <figcaption>Água e gordura cantam notas vizinhas. O empurrão do fat sat acerta só a da gordura.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIXON ============ -->
+<section class="section" id="dixon">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Truque 4</span>
+      <h2>Dixon: <span class="hl">separar a gema da clara</span></h2>
+      <p>O último truque não apaga nada na hora. Ele <strong>separa</strong>. Como a gordura gira um pouco mais devagar, ela e a água ficam ora no mesmo passo, ora em passos opostos, como dois relógios que se adiantam um do outro.</p>
+      <p>O Dixon tira duas fotos: uma quando água e gordura estão <strong>juntas</strong> (os sinais se somam) e outra quando estão <strong>opostas</strong> (os sinais se descontam). Com uma conta simples de somar e subtrair, o computador monta uma foto <strong>só de água</strong> e outra <strong>só de gordura</strong>.</p>
+      <p>É como separar a gema da clara depois de quebrar o ovo. E vem de brinde: de um único exame saem quatro imagens. O Dixon funciona bem mesmo onde o fat sat falha, e ainda permite <strong>medir</strong> quanta gordura existe num órgão.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap12/06-separar.webp" alt="Dois painéis de vidro de um corte da barriga se combinam e se separam em um painel turquesa, de água, e um dourado, de gordura" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig5" role="img" aria-label="Dixon: a foto com água e gordura juntas e a foto com elas opostas geram, por soma e subtração, uma foto só de água e outra só de gordura"></svg>
+        <figcaption>Juntas mais opostas dá só água. Juntas menos opostas dá só gordura.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section bg-cream" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Apague você mesmo</h2>
+      <p>Escolha o joelho ou o cérebro e teste os truques. No joelho, existe um inchaço escondido dentro do osso da perna. No cérebro, há pequenas lesões coladas às cavidades de líquido. Descubra qual truque revela cada um.</p>
+    </div>
+    <div class="lab">
+      <div class="tabs" role="group" aria-label="Escolha a região">
+        <button class="tab" data-r="knee" aria-pressed="true">Joelho</button>
+        <button class="tab" data-r="brain" aria-pressed="false">Cérebro</button>
+      </div>
+      <div class="presets" role="group" aria-label="Escolha o truque" id="modes"></div>
+      <div class="lab8" style="grid-template-columns:1fr;max-width:420px">
+        <div class="kpanel"><span class="kpanel__t" id="cvT">A imagem</span><canvas id="cv" width="320" height="320" style="image-rendering:auto" aria-label="Imagem esquemática com o truque escolhido"></canvas></div>
+      </div>
+      <div class="readout readout--3"><div><small>Gordura</small><b id="oF"></b></div><div><small>Líquido</small><b id="oW"></b></div><div><small>O que procuramos</small><b id="oL"></b></div></div>
+      <p class="lab__note" id="labNote" aria-live="polite"></p>
+      <p class="micro">Desenho esquemático, com tons simplificados para mostrar a ideia de cada truque.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NA PRÁTICA ============ -->
+<section class="section" id="pratica">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Na vida real</span>
+      <h2>Truques que mudam o <span class="hl">diagnóstico</span></h2>
+      <p>Quase todo exame de ressonância tem pelo menos uma etapa com gordura ou água apagada. Muitas vezes é ela que mostra o achado principal.</p>
+    </div>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap12/07-edema.webp" alt="Joelho translúcido de vidro com uma pequena área turquesa brilhante dentro do osso" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Na prática: a pancada que não aparecia</h3>
+        <p>Depois de uma torção no futebol, o raio-X pode vir normal. Na ressonância com a gordura apagada, aparece uma mancha clara dentro do osso: é o osso "machucado" por dentro, o chamado edema ósseo. Ele explica a dor e ajuda a definir o repouso.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap12/08-figado.webp" alt="Fígado translúcido de vidro com pequenas gotas douradas de gordura espalhadas" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Na prática: quanta gordura tem o fígado?</h3>
+        <p>O fígado pode acumular gordura sem dar sintomas. Com o Dixon, o aparelho calcula a porcentagem de gordura em cada pedacinho do órgão, sem agulha e sem biópsia. O médico pode repetir a medida depois de meses para ver se a dieta funcionou.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">Os truques em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>~150 ms</b><span>é a espera do STIR até a gordura passar pelo zero, num aparelho de 1,5 tesla.</span></div>
+      <div class="stat"><b>~2,5 s</b><span>é a espera do FLAIR até o líquor do cérebro passar pelo zero.</span></div>
+      <div class="stat"><b>4</b><span>imagens saem de uma única etapa Dixon: juntas, opostas, só água e só gordura.</span></div>
+      <div class="stat"><b>5%</b><span>de gordura no fígado é, em geral, o limite a partir do qual se fala em fígado gorduroso.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap12/09-mitos.webp" alt="Profissional de jaleco, de costas, compara na tela um joelho com a gordura apagada e um cérebro com o líquor escuro" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>Imagens ultrarrápidas</h2>
+      <p>Uma foto inteira em menos de um segundo? Conheça o zigue-zague do EPI, a foto de um tiro só e as antenas que trabalham em equipe para economizar tempo.</p>
+    </div>
+    <a class="pill-next" href="../cap-13/">Capítulo 13 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 12 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const F='font-family="Inter"';
+
+/* textos */
+$('goals').innerHTML=['Por que às vezes é preciso apagar a gordura ou a água','Como o STIR apaga a gordura esperando o momento certo','Como o FLAIR apaga o líquido do cérebro e revela lesões','Como o fat sat usa a "nota" da gordura como filtro','Como o Dixon separa água e gordura em duas fotos','Qual truque a equipe escolhe em cada situação']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['Gordura e líquidos brilham forte e podem esconder inchaços e lesões.','STIR: vira tudo de cabeça para baixo e fotografa quando a gordura passa pelo zero.','FLAIR: o mesmo truque com uma espera longa, que deixa o líquor do cérebro preto.','Fat sat: um empurrão afinado só na nota da gordura a derruba antes da foto.','Dixon: duas fotos, com água e gordura juntas e opostas, viram uma foto só de água e outra só de gordura.','STIR resiste a metal, fat sat é rápido e Dixon ainda mede a gordura de um órgão.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Por que um inchaço dentro do osso pode ficar invisível numa foto comum?','<b>Porque o osso por dentro tem gordura, que brilha.</b> O inchaço é água clara no meio de gordura clara.'],
+ ['2. No FLAIR, o que fica preto?','<b>O líquor</b>, o líquido que banha o cérebro. Assim, as lesões coladas a ele aparecem.'],
+ ['3. Qual truque costuma funcionar melhor perto de um implante de metal: fat sat ou STIR?','<b>STIR.</b> Ele não depende da nota exata da gordura, que muda perto do metal.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"Apagar a gordura apaga também as informações sobre ela."','Apagar a gordura serve para enxergar o resto. Quando a gordura importa, a equipe faz outra etapa sem o truque, ou usa o Dixon, que guarda as duas fotos.'],
+ ['v','"O FLAIR é uma das etapas mais importantes do exame de cérebro."','Ele deixa o líquor preto e destaca lesões coladas a ele. Está em praticamente todo protocolo de cérebro.'],
+ ['m','"O fat sat funciona igual em qualquer lugar do corpo."','Ele depende de um ímã bem uniforme. Perto de metal e nas bordas do corpo, pode falhar e deixar manchas de gordura.'],
+ ['v','"A ressonância pode medir a porcentagem de gordura do fígado sem agulha."','Com o Dixon, o aparelho calcula a gordura de cada pedacinho do órgão.'],
+ ['m','"STIR pode ser usado depois da injeção de contraste."','O contraste faz os tecidos voltarem mais rápido, como a gordura. O STIR apagaria justamente o que o contraste acendeu. Depois do contraste, a equipe prefere fat sat ou Dixon.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* desenho esquemático: joelho e cérebro */
+const G=v=>{const g=Math.round(Math.max(0,Math.min(1,v))*255);return `rgb(${g},${g},${g})`};
+function knee(c,S,t){
+  /* t: {fat,marrow,muscle,fluid,cart,edema} em 0..1 */
+  c.save();c.scale(S/320,S/320);
+  c.fillStyle='#000';c.fillRect(0,0,320,320);
+  const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+  rr(70,-20,180,360,70);c.fillStyle=G(t.fat);c.fill();
+  rr(92,-20,136,360,52);c.fillStyle=G(t.muscle);c.fill();
+  /* fêmur */
+  c.beginPath();c.moveTo(122,-10);c.lineTo(198,-10);c.lineTo(204,120);c.quadraticCurveTo(214,150,190,158);c.quadraticCurveTo(160,166,130,158);c.quadraticCurveTo(106,150,116,120);c.closePath();
+  c.fillStyle=G(.04);c.fill();c.save();c.translate(160,80);c.scale(.88,.94);c.translate(-160,-80);c.fillStyle=G(t.marrow);c.fill();c.restore();
+  /* cartilagem */
+  c.beginPath();c.ellipse(160,162,44,6,0,0,Math.PI*2);c.fillStyle=G(t.cart);c.fill();
+  /* líquido */
+  c.beginPath();c.ellipse(212,128,12,30,-.2,0,Math.PI*2);c.fillStyle=G(t.fluid);c.fill();
+  c.beginPath();c.ellipse(120,175,10,6,0,0,Math.PI*2);c.fill();
+  /* patela */
+  c.beginPath();c.ellipse(232,120,12,26,-.15,0,Math.PI*2);c.fillStyle=G(.04);c.fill();c.beginPath();c.ellipse(232,120,9,22,-.15,0,Math.PI*2);c.fillStyle=G(t.marrow);c.fill();
+  /* tíbia */
+  c.beginPath();c.moveTo(114,182);c.quadraticCurveTo(160,170,206,182);c.lineTo(196,240);c.lineTo(192,340);c.lineTo(128,340);c.lineTo(124,240);c.closePath();c.fillStyle=G(.04);c.fill();
+  c.beginPath();c.moveTo(120,188);c.quadraticCurveTo(160,178,200,188);c.lineTo(190,240);c.lineTo(186,340);c.lineTo(134,340);c.lineTo(130,240);c.closePath();c.fillStyle=G(t.marrow);c.fill();
+  /* edema */
+  const gr=c.createRadialGradient(150,205,2,150,205,26);gr.addColorStop(0,G(t.edema));gr.addColorStop(.6,G((t.edema*.7+t.marrow*.3)));gr.addColorStop(1,G(t.marrow));
+  c.beginPath();c.ellipse(150,206,28,18,0,0,Math.PI*2);c.fillStyle=gr;c.fill();
+  c.restore();
+}
+function brain(c,S,t){
+  /* t: {scalp,gm,wm,csf,les} */
+  c.save();c.scale(S/320,S/320);c.fillStyle='#000';c.fillRect(0,0,320,320);
+  const el=(x,y,a,b,v,r=0)=>{c.beginPath();c.ellipse(x,y,a,b,r,0,Math.PI*2);c.fillStyle=G(v);c.fill()};
+  el(160,160,122,148,t.scalp);el(160,160,112,138,.05);el(160,160,104,130,t.csf*.8+.1);el(160,160,98,124,t.gm);el(160,162,78,102,t.wm);
+  el(140,150,12,40,t.csf,.3);el(180,150,12,40,t.csf,-.3);
+  c.fillStyle=G(t.csf);c.fillRect(157,40,6,36);
+  [[124,118,7,5],[198,128,6,8],[128,188,6,5],[192,182,8,5],[118,152,5,4]].forEach(([x,y,a,b])=>el(x,y,a,b,t.les));
+  c.restore();
+}
+
+/* figura 1 */
+{
+  const s=$('fig1');
+  s.innerHTML=`<foreignObject x="20" y="20" width="220" height="220"><canvas xmlns="http://www.w3.org/1999/xhtml" id="f1a" width="220" height="220" style="width:220px;height:220px;border-radius:14px"></canvas></foreignObject>
+  <foreignObject x="280" y="20" width="220" height="220"><canvas xmlns="http://www.w3.org/1999/xhtml" id="f1b" width="220" height="220" style="width:220px;height:220px;border-radius:14px"></canvas></foreignObject>
+  <text x="130" y="268" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">gordura acesa</text><text x="130" y="286" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">o inchaço se esconde</text>
+  <text x="390" y="268" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#D75B10">gordura apagada</text><text x="390" y="286" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">o inchaço aparece</text>`;
+  knee($('f1a').getContext('2d'),220,{fat:.85,marrow:.8,muscle:.25,fluid:.95,cart:.45,edema:.83});
+  knee($('f1b').getContext('2d'),220,{fat:.08,marrow:.1,muscle:.22,fluid:.95,cart:.45,edema:.85});
+}
+
+/* figura 2: curvas STIR */
+{
+  const x0=110,x1=490,yz=150,A=105;let g=`<line x1="${x0}" y1="${yz}" x2="${x1}" y2="${yz}" stroke="#0B2545" stroke-width="2"/><line x1="${x0}" y1="30" x2="${x0}" y2="270" stroke="#C9D3DE" stroke-width="2"/>`;
+  g+=`<text x="${x0-8}" y="${yz-A+4}" text-anchor="end" ${F} font-size="11" fill="#5B6C80">em pé</text><text x="${x0-8}" y="${yz+4}" text-anchor="end" ${F} font-size="11" font-weight="800" fill="#0B2545">zero</text><text x="${x0-8}" y="${yz+A+4}" text-anchor="end" ${F} font-size="11" fill="#5B6C80">de ponta-cabeça</text>`;
+  const curve=(T,col)=>{let d='';for(let i=0;i<=100;i++){const t=i/100*2000,x=x0+(x1-x0)*i/100,y=yz-A*(1-2*Math.exp(-t/T));d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`};
+  g+=curve(260,'#EE6C1E')+curve(900,'#0E7C7B');
+  const tz=260*Math.log(2),xz=x0+(x1-x0)*tz/2000;
+  g+=`<line x1="${xz}" y1="40" x2="${xz}" y2="260" stroke="#D75B10" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${xz}" cy="${yz}" r="8" fill="#fff" stroke="#D75B10" stroke-width="3"/>`;
+  g+=`<text x="${xz+10}" y="48" ${F} font-size="12" font-weight="800" fill="#D75B10">foto agora!</text>`;
+  g+=`<text x="300" y="34" ${F} font-size="12" font-weight="800" fill="#D75B10">gordura</text><text x="340" y="128" ${F} font-size="12" font-weight="800" fill="#0E7C7B">água</text>`;
+  g+=`<text x="${(x0+x1)/2}" y="292" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">tempo depois da virada</text>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3: T2 x FLAIR */
+{
+  $('fig3').innerHTML=`<foreignObject x="20" y="20" width="220" height="220"><canvas xmlns="http://www.w3.org/1999/xhtml" id="f3a" width="220" height="220" style="width:220px;height:220px;border-radius:14px"></canvas></foreignObject>
+  <foreignObject x="280" y="20" width="220" height="220"><canvas xmlns="http://www.w3.org/1999/xhtml" id="f3b" width="220" height="220" style="width:220px;height:220px;border-radius:14px"></canvas></foreignObject>
+  <text x="130" y="268" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">T2 comum</text><text x="130" y="286" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">líquor branco</text>
+  <text x="390" y="268" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#D75B10">FLAIR</text><text x="390" y="286" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">líquor preto, lesões à vista</text>`;
+  brain($('f3a').getContext('2d'),220,{scalp:.75,gm:.55,wm:.38,csf:1,les:.92});
+  brain($('f3b').getContext('2d'),220,{scalp:.6,gm:.5,wm:.33,csf:.04,les:.95});
+}
+
+/* figura 4: notas */
+{
+  let g=`<line x1="40" y1="230" x2="490" y2="230" stroke="#C9D3DE" stroke-width="2"/>`;
+  const pk=(x,h,w,col)=>{let d=`M${x-4*w} 230`;for(let i=-40;i<=40;i++){const xx=x+i*w/10,y=230-h/(1+(i/10)**2);d+=` L${xx.toFixed(1)} ${y.toFixed(1)}`}return `<path d="${d} L${x+4*w} 230Z" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="3"/>`};
+  g+=pk(330,170,9,'#0E7C7B')+pk(190,90,10,'#EE6C1E');
+  g+=`<rect x="160" y="40" width="60" height="190" rx="8" fill="#EE6C1E" fill-opacity=".12" stroke="#D75B10" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g+=`<text x="190" y="30" text-anchor="middle" ${F} font-size="12" font-weight="800" fill="#D75B10">empurrão só aqui</text>`;
+  g+=`<text x="190" y="256" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#D75B10">gordura</text><text x="330" y="256" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0E7C7B">água</text>`;
+  g+=`<text x="265" y="286" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">ritmo de giro (a "nota" de cada um)</text>`;
+  $('fig4').innerHTML=g;
+}
+
+/* figura 5: Dixon */
+{
+  const sq=(x,y,top,bot,lbl,sub,col)=>`<rect x="${x}" y="${y}" width="84" height="84" rx="12" fill="#0B2545"/><rect x="${x+12}" y="${y+12}" width="60" height="28" rx="6" fill="${top}"/><rect x="${x+12}" y="${y+46}" width="60" height="26" rx="6" fill="${bot}"/><text x="${x+42}" y="${y+104}" text-anchor="middle" ${F} font-size="12" font-weight="800" fill="${col}">${lbl}</text><text x="${x+42}" y="${y+120}" text-anchor="middle" ${F} font-size="11" fill="#5B6C80">${sub}</text>`;
+  const W='#7FD3D0',Fa='#F2C46B',D='#24416A',M='#9FCFB0';
+  let g=sq(30,30,M,M,'juntas','água + gordura','#0B2545')+sq(30,166,'#3F8F8A','#8A6A3A','opostas','água − gordura','#0B2545');
+  g+=`<path d="M128 80 L210 80" stroke="#0E7C7B" stroke-width="2.5"/><path d="M128 210 L210 210" stroke="#D75B10" stroke-width="2.5"/>`;
+  g+=`<circle cx="236" cy="80" r="20" fill="#0E7C7B"/><text x="236" y="87" text-anchor="middle" ${F} font-size="22" font-weight="800" fill="#fff">+</text><circle cx="236" cy="210" r="20" fill="#D75B10"/><text x="236" y="217" text-anchor="middle" ${F} font-size="22" font-weight="800" fill="#fff">−</text>`;
+  g+=`<path d="M256 80 L330 80" stroke="#0E7C7B" stroke-width="2.5"/><path d="M256 210 L330 210" stroke="#D75B10" stroke-width="2.5"/>`;
+  g+=sq(340,30,W,D,'só água','','#0E7C7B')+sq(340,166,D,Fa,'só gordura','','#D75B10');
+  $('fig5').innerHTML=g;
+}
+
+/* laboratório */
+{
+  const cv=$('cv'),ctx=cv.getContext('2d'),note=$('labNote'),box=$('modes');
+  const M={
+   knee:[
+    ['t2','Foto comum (T2)',{fat:.85,marrow:.8,muscle:.25,fluid:.95,cart:.45,edema:.83},['acesa','claro','escondido'],'A gordura do osso brilha tanto quanto o inchaço. Procure a mancha na parte de baixo do joelho: difícil, não é?'],
+    ['stir','STIR',{fat:.05,marrow:.07,muscle:.18,fluid:1,cart:.32,edema:.9},['apagada','claríssimo','visível'],'STIR: a gordura passou pelo zero na hora da foto. O inchaço salta aos olhos. A imagem toda fica um pouco mais escura e granulada.'],
+    ['fs','Fat sat',{fat:.08,marrow:.1,muscle:.22,fluid:.95,cart:.45,edema:.85},['apagada','claro','visível'],'Fat sat: o filtro de uma cor só tirou a gordura. Imagem limpa e nítida, com o inchaço bem visível.'],
+    ['dw','Dixon: só água',{fat:.06,marrow:.09,muscle:.24,fluid:.95,cart:.42,edema:.85},['apagada','claro','visível'],'Dixon, foto só de água: a gordura foi separada com uma conta. Resultado parecido com o fat sat, e funciona até onde ele falharia.'],
+    ['df','Dixon: só gordura',{fat:.9,marrow:.85,muscle:.07,fluid:.03,cart:.05,edema:.45},['acesa','escuro','mancha escura'],'Dixon, foto só de gordura: agora o líquido some. O inchaço aparece como um "buraco" escuro, porque ali a água tomou o lugar da gordura.']],
+   brain:[
+    ['t2','Foto comum (T2)',{scalp:.75,gm:.55,wm:.38,csf:1,les:.92},['acesa','claríssimo','escondidas'],'O líquor branco ocupa as cavidades e as lesões ao lado dele se confundem. Conte quantas você acha.'],
+    ['flair','FLAIR',{scalp:.6,gm:.5,wm:.33,csf:.04,les:.95},['acesa','preto','visíveis'],'FLAIR: o líquor passou pelo zero e ficou preto. Agora as cinco lesões aparecem como pontinhos brancos.'],
+    ['ffs','FLAIR com fat sat',{scalp:.12,gm:.5,wm:.33,csf:.04,les:.95},['apagada','preto','visíveis'],'Os truques podem ser combinados: FLAIR para a água livre e fat sat para a gordura do couro cabeludo.']]
+  };
+  let reg='knee',mode=0;
+  function buttons(){box.innerHTML=M[reg].map((m,i)=>`<button class="btn ${i===mode?'btn--3':'btn--ghost'}" data-i="${i}" aria-pressed="${i===mode}">${m[1]}</button>`).join('');
+    box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{mode=+b.dataset.i;buttons();draw()}))}
+  function draw(){
+    const m=M[reg][mode];(reg==='knee'?knee:brain)(ctx,cv.width,m[2]);
+    if(m[0]==='stir'){const d=ctx.getImageData(0,0,cv.width,cv.height);let s=3;for(let p=0;p<d.data.length;p+=4){s=(s*16807)%2147483647;const n=(s/2147483647-.5)*26;for(let k=0;k<3;k++)d.data[p+k]=Math.max(0,Math.min(255,d.data[p+k]+n))}ctx.putImageData(d,0,0)}
+    $('cvT').textContent=(reg==='knee'?'Joelho visto de lado · ':'Cérebro visto de cima · ')+m[1];
+    $('oF').textContent=m[3][0];$('oW').textContent=m[3][1];$('oL').textContent=(reg==='knee'?'inchaço: ':'lesões: ')+m[3][2];
+    note.textContent=m[4];
+  }
+  document.querySelectorAll('#lab .tab').forEach(b=>b.addEventListener('click',()=>{reg=b.dataset.r;mode=0;document.querySelectorAll('#lab .tab').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));buttons();draw()}));
+  buttons();draw();
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

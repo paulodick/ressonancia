@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 16 · Vasos sem agulha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: árvore de artérias iluminada
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#tof">Sangue fresco</a>
+      <a href="#fase">O radar</a>
+      <a href="#ce">Com contraste</a>
+      <a href="#mip">A árvore 3D</a>
+      <a href="#lab">Experimente</a>
+      <a href="#pratica">Na prática</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 16</span><span class="chip chip--teal">Parte 4 · As técnicas</span></div>
+      <h1>Vasos sem agulha</h1>
+      <p class="opener__sub">Como a ressonância desenha as artérias, às vezes sem nenhuma injeção</p>
+      <p class="opener__lead">Por muito tempo, para ver uma artéria por dentro era preciso passar um cateter e injetar contraste lá dentro. A ressonância encontrou atalhos. Um deles usa o fato de que o sangue <strong style="color:#fff">não para de chegar</strong>. Outro mede a <strong style="color:#fff">velocidade</strong> do sangue como um radar. E quando a injeção é usada, basta uma veia do braço.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: árvore de artérias do cérebro brilhando como estradas iluminadas à noite">
+      <img src="../img/cap16/01-abertura.webp" alt="Árvore de artérias do cérebro brilhando em turquesa, como estradas iluminadas vistas do alto à noite" width="1242" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOF ============ -->
+<section class="section" id="tof">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Sem injeção</span>
+      <h2>O sangue <span class="hl">fresco</span> brilha sozinho</h2>
+      <p>Imagine que o aparelho dá empurrões numa fatia do corpo, um atrás do outro, muito depressa. Os prótons dos tecidos parados recebem empurrão após empurrão e não têm tempo de se recuperar. Ficam <strong>cansados</strong> e dão pouco sinal. A fatia fica escura.</p>
+      <p>Mas o sangue não fica parado. A cada instante, sangue novo entra na fatia vindo de fora. Esses prótons <strong>nunca receberam empurrão</strong>, chegam descansados e respondem com força. Resultado: as artérias <strong>brilham</strong> sobre um fundo apagado.</p>
+      <p>É como olhar um rio: a água que está ali agora é sempre nova, vinda lá de cima. Essa receita se chama <strong>TOF</strong>, "tempo de voo" em inglês, e é muito usada para ver as artérias do cérebro sem nenhuma picada.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap16/02-fresco.webp" alt="Fatia de vidro escura atravessada por um vaso onde entra sangue novo e luminoso" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="Tecido parado cansado e escuro; sangue novo entrando na fatia e brilhando"></svg>
+        <figcaption>Tecido parado: cansado de tantos empurrões. Sangue que acabou de chegar: descansado e brilhante.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTRASTE DE FASE ============ -->
+<section class="section bg-cream" id="fase">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">O radar de velocidade</span>
+      <h2>Contraste de fase: <span class="or">quanto mais rápido, mais gira</span></h2>
+      <p>Lembra dos dois gradientes opostos da difusão, no capítulo 14? Quem fica parado sai sem marca. Quem se move sai com uma pequena <strong>diferença no giro</strong>, que os físicos chamam de fase.</p>
+      <p>No contraste de fase, essa diferença é usada como um <strong>radar de velocidade</strong>. Quanto mais rápido o sangue passa, maior o giro extra. E o sentido também aparece: o sangue que sobe gira para um lado, o que desce gira para o outro.</p>
+      <p>Assim, além de ver o vaso, o aparelho <strong>mede</strong> a velocidade do sangue e quanto sangue passa por segundo. É muito útil no coração, para avaliar válvulas, e até para ver o líquido do cérebro circulando.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap16/03-radar.webp" alt="Vaso de vidro com partículas de sangue, cada uma com um pequeno ponteiro girado conforme sua velocidade" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="Ponteiros de fase: parado não gira, devagar gira pouco, rápido gira muito, sentido oposto gira para o outro lado"></svg>
+        <figcaption>O giro extra conta a velocidade e o sentido do sangue.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COM CONTRASTE ============ -->
+<section class="section" id="ce">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Com uma ajudinha</span>
+      <h2>Angio com contraste: <span class="hl">a cidade acesa</span></h2>
+      <p>Para áreas grandes, como a aorta, as artérias do pescoço ou das pernas, o jeito mais rápido é usar o contraste do capítulo 15. Ele é injetado na veia do braço, passa pelo coração e enche as artérias.</p>
+      <p>O segredo é o <strong>horário</strong>. O aparelho fotografa no exato momento em que o contraste está nas artérias e ainda não chegou às veias. Dá certo com fotos 3D rápidas do capítulo 11, feitas em poucos segundos.</p>
+      <p>A imagem parece um <strong>mapa de estradas iluminado à noite</strong>, visto de um avião: as grandes avenidas e as ruas menores acendem juntas, e dá para ver estreitamentos, desvios e dilatações.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap16/04-cidade.webp" alt="Corpo translúcido com a aorta e as artérias das pernas acesas em turquesa, como avenidas iluminadas" width="932" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig3" role="img" aria-label="Linha do tempo: o contraste chega às artérias antes das veias; a foto é tirada na janela das artérias"></svg>
+        <figcaption>A foto sai na janela em que só as artérias estão cheias de contraste.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MIP ============ -->
+<section class="section bg-cream" id="mip">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Juntando as fatias</span>
+      <h2>A árvore em <span class="or">3D</span></h2>
+      <p>Cada fatia de uma angio mostra só pedacinhos dos vasos, como pontos e traços. Para ver o caminho inteiro, o computador faz uma montagem esperta: olha a pilha de fatias de um lado e, em cada linha de visão, guarda <strong>só o ponto mais brilhante</strong>.</p>
+      <p>Como os vasos são o que mais brilha, o resultado é uma <strong>árvore de vasos</strong> completa, que pode ser girada na tela. Essa montagem se chama <strong>MIP</strong>, sigla em inglês para "projeção de intensidade máxima".</p>
+      <p>O médico gira a árvore em todas as direções para encontrar um pequeno balão na parede de uma artéria (um aneurisma) ou um trecho estreitado.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap16/05-arvore.webp" alt="Pilha de fatias de vidro com pontos brilhantes que se projetam numa árvore de vasos completa" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig4" role="img" aria-label="Pilha de fatias com pedaços de vasos projetada numa árvore de vasos completa"></svg>
+        <figcaption>De cada linha de visão fica só o ponto mais brilhante: surge a árvore de vasos.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Acelere o sangue</h2>
+      <p>Mude a velocidade do sangue que atravessa a fatia. À esquerda, a fatia vista de lado: o sangue descansado, que acabou de entrar, aparece em turquesa; o cansado, em cinza. À direita, como o vaso aparece na foto.</p>
+    </div>
+    <div class="lab">
+      <div class="lab8">
+        <div class="kpanel"><span class="kpanel__t">A fatia vista de lado</span><canvas id="cvS" width="300" height="300" style="image-rendering:auto" aria-label="Fatia vista de lado com o vaso atravessando"></canvas></div>
+        <div class="kpanel"><span class="kpanel__t">O vaso na foto</span><canvas id="cvI" width="300" height="300" style="image-rendering:auto" aria-label="Corte com o vaso e o tecido ao redor"></canvas></div>
+      </div>
+      <div class="ctrl">
+        <label for="sV">Velocidade do sangue <output id="vOut"></output></label>
+        <input class="slider" id="sV" type="range" min="0" max="6" step="1" value="3">
+      </div>
+      <div class="readout readout--3"><div><small>Sangue descansado na fatia</small><b id="fOut"></b></div><div><small>Brilho do vaso</small><b id="bOut"></b></div><div><small>Tecido parado</small><b>escuro</b></div></div>
+      <p class="lab__note" id="labNote" aria-live="polite"></p>
+      <p class="micro">Simulação ilustrativa: fatia de 3 cm e empurrões a cada 25 milésimos de segundo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NA PRÁTICA ============ -->
+<section class="section bg-cream" id="pratica">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Na vida real</span>
+      <h2>Vasos vistos <span class="hl">por fora</span></h2>
+      <p>A angio por ressonância evita cateteres e, muitas vezes, qualquer injeção. Ela é usada para procurar aneurismas, estreitamentos nas artérias do pescoço, dos rins e das pernas, e para acompanhar problemas já conhecidos ao longo dos anos.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:720px"><img class="pic" src="../img/cap16/08-pescoco.webp" alt="Paciente deitado com uma bobina de cabeça e pescoço, tranquilo, enquanto uma árvore de artérias aparece flutuando acima" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap16/06-aneurisma.webp" alt="Artérias do cérebro de vidro com um pequeno balão arredondado destacado em laranja numa das ramificações" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>Na prática: procurar sem picar</h3>
+        <p>Pessoas com casos de aneurisma cerebral na família às vezes fazem um rastreio com TOF. São alguns minutos, sem agulha e sem contraste, e o exame pode ser repetido ao longo dos anos com segurança.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap16/07-valvula.webp" alt="Coração de vidro com uma válvula em destaque e um fluxo de sangue colorido passando por ela" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Na prática: medindo cada batida</h3>
+        <p>No exame do coração, o contraste de fase mede quanto sangue sai a cada batida e se uma válvula está deixando o sangue voltar. São números exatos, que ajudam a decidir o melhor momento de uma cirurgia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">Os vasos em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>0</b><span>agulhas são necessárias numa angio TOF do cérebro.</span></div>
+      <div class="stat"><b>~1 m/s</b><span>é a velocidade do sangue na aorta a cada batida, e o contraste de fase consegue medir.</span></div>
+      <div class="stat"><b>~70 mL</b><span>de sangue saem do coração a cada batida num adulto em repouso.</span></div>
+      <div class="stat"><b>~20 s</b><span>basta para uma angio com contraste da aorta, numa única prendida de fôlego.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap16/09-mitos.webp" alt="Profissional de jaleco, de costas, gira na tela uma árvore 3D de artérias do cérebro" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>O cérebro pensando e a química do corpo</h2>
+      <p>Mexa a mão e uma parte do cérebro acende. Veja como a ressonância flagra o cérebro trabalhando e como ela lê a "impressão digital" química de um pedacinho do corpo.</p>
+    </div>
+    <a class="pill-next" href="../cap-17/">Capítulo 17 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 16 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const F='font-family="Inter"';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* textos */
+$('goals').innerHTML=['Por que o sangue que chega brilha sozinho no TOF','Como o contraste de fase mede a velocidade do sangue','Como funciona a angio com contraste e por que o horário importa','Como o computador monta a árvore de vasos em 3D','Para que serve cada tipo de angio','Quando a angio por ressonância evita cateteres e injeções']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['No TOF, os tecidos parados ficam cansados de tantos empurrões e escurecem.','O sangue que acabou de chegar está descansado e brilha: as artérias aparecem sem injeção.','No contraste de fase, o giro extra dos prótons mede a velocidade e o sentido do sangue.','Na angio com contraste, a foto sai quando o contraste está só nas artérias.','O MIP junta as fatias guardando o ponto mais brilhante e forma a árvore de vasos em 3D.','Assim a ressonância procura aneurismas e estreitamentos e mede o fluxo no coração.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. No TOF, por que o sangue brilha mais que o tecido parado?','<b>Porque é sangue novo, que ainda não recebeu empurrões</b> e chega descansado na fatia.'],
+ ['2. O que o contraste de fase consegue medir?','<b>A velocidade e o sentido do sangue</b>, e daí quanto sangue passa por segundo.'],
+ ['3. O que é preciso acertar numa angio com contraste?','<b>O horário da foto:</b> com o contraste nas artérias e antes que ele chegue às veias.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"Para ver as artérias é sempre preciso um cateter."','A ressonância vê as artérias por fora, muitas vezes sem nenhuma injeção.'],
+ ['v','"O TOF do cérebro é feito sem contraste."','Ele usa só o sangue que chega, descansado, na fatia.'],
+ ['m','"Sangue mais lento brilha mais no TOF."','É o contrário: sangue muito lento fica tempo demais na fatia, se cansa e perde brilho.'],
+ ['v','"A ressonância consegue medir quanto sangue sai do coração a cada batida."','O contraste de fase mede a velocidade do sangue em cada pontinho e soma tudo.'],
+ ['m','"A árvore de vasos 3D é um desenho feito à mão."','É uma montagem automática das fatias, feita pelo computador a partir das próprias imagens.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* figura 1 */
+{
+  let g=`<rect x="40" y="90" width="440" height="110" rx="10" fill="#5B6C80" fill-opacity=".35" stroke="#0B2545" stroke-width="2"/>`;
+  g+=`<text x="60" y="80" ${F} font-size="12.5" font-weight="800" fill="#0B2545">fatia recebendo empurrões</text>`;
+  for(let k=0;k<14;k++){const x=70+k*30;g+=`<circle cx="${x}" cy="${k%2?120:170}" r="6" fill="#8796A8"/>`}
+  g+=`<rect x="235" y="20" width="50" height="260" rx="25" fill="#E8F2F6" stroke="#0E7C7B" stroke-width="2.5"/>`;
+  for(let k=0;k<9;k++){const y=255-k*28,inS=y>90&&y<200;const fresh=y>150||!inS;g+=`<circle cx="260" cy="${y}" r="8" fill="${inS?(fresh?'#7FD3D0':'#9AA8B6'):'#7FD3D0'}" stroke="${inS&&fresh?'#0E7C7B':'none'}" stroke-width="2"/>`}
+  g+=`<path d="M300 270 V40" stroke="#0E7C7B" stroke-width="2.5"/><path d="M293 50 L300 38 L307 50" fill="none" stroke="#0E7C7B" stroke-width="2.5"/>`;
+  g+=`<text x="318" y="250" ${F} font-size="12.5" font-weight="800" fill="#0E7C7B">sangue novo chegando</text><text x="318" y="230" ${F} font-size="12" fill="#5B6C80">descansado: brilha</text><text x="60" y="222" ${F} font-size="12" fill="#5B6C80">tecido parado: escuro</text>`;
+  $('fig1').innerHTML=g;
+}
+
+/* figura 2 */
+{
+  let g='';
+  const items=[['parado',0,'#8796A8'],['devagar',35,'#3FAFAE'],['rápido',110,'#0E7C7B'],['no sentido oposto',-80,'#EE6C1E']];
+  items.forEach(([l,a,c],i)=>{const cx=70+i*125,cy=130,r=42,rad=(a-90)*Math.PI/180;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#E8F2F6" stroke="#C9D3DE" stroke-width="2"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+6}" stroke="#C9D3DE" stroke-width="2" stroke-dasharray="3 3"/>`;
+    g+=`<line x1="${cx}" y1="${cy}" x2="${(cx+(r-6)*Math.cos(rad)).toFixed(1)}" y2="${(cy+(r-6)*Math.sin(rad)).toFixed(1)}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5" fill="${c}"/>`;
+    if(a){const s=a>0?1:0,ex=cx+(r+10)*Math.cos(rad),ey=cy+(r+10)*Math.sin(rad);g+=`<path d="M${cx} ${cy-r-10} A${r+10} ${r+10} 0 0 ${s} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${c}" stroke-width="2"/>`}
+    g+=`<text x="${cx}" y="212" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="${c==='#8796A8'?'#0B2545':c}">${l}</text>`});
+  g+=`<text x="260" y="262" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">o ponteiro tracejado é a posição de quem não se mexeu</text>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3 */
+{
+  const x0=40,x1=490,y0=230;let g=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="#C9D3DE" stroke-width="2"/>`;
+  const bump=(t0,w,h,col,lbl)=>{let d='';for(let i=0;i<=100;i++){const t=i/100*40,x=x0+(x1-x0)*i/100,y=y0-h*Math.exp(-(((t-t0)/w)**2));d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="4"/>`};
+  g+=bump(14,4,150,'#EE6C1E')+bump(24,6,110,'#3B6FA0');
+  const xa=x0+(x1-x0)*11/40,xb=x0+(x1-x0)*17/40;
+  g+=`<rect x="${xa}" y="40" width="${xb-xa}" height="${y0-40}" fill="#0E7C7B" fill-opacity=".12" stroke="#0E7C7B" stroke-width="2" stroke-dasharray="5 4"/><text x="${(xa+xb)/2}" y="32" text-anchor="middle" ${F} font-size="12" font-weight="800" fill="#0E7C7B">foto aqui</text>`;
+  g+=`<text x="${xa-10}" y="120" text-anchor="end" ${F} font-size="12.5" font-weight="800" fill="#D75B10">artérias</text><text x="${x0+(x1-x0)*30/40}" y="140" ${F} font-size="12.5" font-weight="800" fill="#3B6FA0">veias</text>`;
+  g+=`<text x="${(x0+x1)/2}" y="262" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">segundos depois da injeção (ilustrativo)</text>`;
+  $('fig3').innerHTML=g;
+}
+
+/* figura 4 */
+{
+  let g='';
+  const tree=[[0,0,0,-60],[0,-60,-40,-100],[0,-60,40,-110],[-40,-100,-70,-130],[-40,-100,-20,-140],[40,-110,70,-140],[40,-110,30,-150]];
+  for(let k=0;k<6;k++){const y=50+k*30;g+=`<path d="M40 ${y+20} L150 ${y} L230 ${y+10} L120 ${y+30}Z" fill="#7FD3D0" fill-opacity=".18" stroke="#0E7C7B" stroke-width="1.2"/>`;
+    for(let j=0;j<3;j++)g+=`<circle cx="${100+((k*37+j*41)%90)}" cy="${y+12+((k+j)%3)*4}" r="3.5" fill="#EE6C1E"/>`}
+  g+=`<path d="M245 150 H300" stroke="#C9D3DE" stroke-width="2.5"/><path d="M292 143 L302 150 L292 157" fill="none" stroke="#C9D3DE" stroke-width="2.5"/>`;
+  g+=`<rect x="320" y="30" width="180" height="220" rx="14" fill="#0B2545"/>`;
+  tree.forEach(([a,b,c,d])=>g+=`<line x1="${410+a}" y1="${230+b}" x2="${410+c}" y2="${230+d}" stroke="#7FD3D0" stroke-width="5" stroke-linecap="round"/>`);
+  g+=`<circle cx="450" cy="120" r="8" fill="#EE6C1E" fill-opacity=".9"/>`;
+  g+=`<text x="135" y="270" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0B2545">fatias com pedacinhos</text><text x="410" y="278" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0E7C7B">árvore completa</text>`;
+  $('fig4').innerHTML=g;
+}
+
+/* laboratório */
+{
+  const cvS=$('cvS'),cvI=$('cvI'),sV=$('sV'),note=$('labNote');
+  const V=[0,2,5,10,20,40,80];/* cm/s */
+  let ph=0;
+  function frac(v){/* fração de sangue descansado na fatia de 3 cm, TR 25 ms, ~5 empurrões para cansar */return Math.min(1,v*0.025*5/3)}
+  function draw(){
+    const v=V[+sV.value],f=frac(v);
+    const c=cvS.getContext('2d');c.fillStyle='#0B2545';c.fillRect(0,0,300,300);
+    c.fillStyle='#2E3E52';c.fillRect(0,95,300,110);c.strokeStyle='#7FD3D0';c.lineWidth=1.5;c.strokeRect(0.5,95,299,110);
+    c.fillStyle='#1B2C42';c.fillRect(125,0,50,300);
+    /* sangue: abaixo descansado, dentro da fatia: parte de baixo descansada */
+    const yBot=205,yTop=95,fy=yBot-(yBot-yTop)*f;
+    c.fillStyle='#7FD3D0';c.fillRect(125,yBot,50,95);c.fillRect(125,fy,50,yBot-fy);
+    c.fillStyle='#6E7C8C';c.fillRect(125,yTop,50,fy-yTop);
+    c.fillStyle='rgba(127,211,208,.35)';c.fillRect(125,0,50,yTop);
+    if(v>0){c.fillStyle='rgba(255,255,255,.75)';for(let k=0;k<8;k++){const y=((300-(k*40+ph*Math.min(6,v/8+1)))%300+300)%300;c.beginPath();c.arc(150,y,3,0,Math.PI*2);c.fill()}}
+    c.fillStyle='#7FD3D0';c.font='700 12px Inter,sans-serif';c.textAlign='left';c.fillText('fatia',8,90);c.fillText('sangue entra',182,290);
+    const d=cvI.getContext('2d');d.fillStyle='#000';d.fillRect(0,0,300,300);
+    d.fillStyle='#3A3A3A';d.beginPath();d.ellipse(150,150,120,120,0,0,Math.PI*2);d.fill();
+    const b=Math.round(58+197*f);d.fillStyle=`rgb(${b},${b},${b})`;d.beginPath();d.arc(150,150,28,0,Math.PI*2);d.fill();
+    $('vOut').textContent=v===0?'parado':v+' cm/s';
+    $('fOut').textContent=Math.round(f*100)+'%';
+    $('bOut').textContent=f<.15?'apagado':f<.5?'fraco':f<.95?'bom':'máximo';
+    note.textContent=v===0?'Sangue parado é igual a tecido parado: também se cansa e o vaso some. Por isso um vaso entupido não aparece no TOF.':
+      f<.5?'Sangue lento: só uma parte da fatia recebe sangue novo a tempo. O vaso aparece, mas fraco, como acontece em veias e artérias pequenas.':
+      f<1?'Fluxo bom: quase toda a fatia é renovada antes de o sangue se cansar. O vaso brilha bem sobre o fundo escuro.':
+      'Fluxo rápido, como numa grande artéria: a fatia é toda renovada a cada instante e o vaso brilha no máximo.';
+  }
+  sV.addEventListener('input',draw);draw();
+  if(!reduce){let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cvS);(function loop(){if(vis){ph+=2;draw()}requestAnimationFrame(loop)})()}
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

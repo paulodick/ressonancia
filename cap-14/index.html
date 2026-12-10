@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 14 · Difusão: o movimento da água</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: água livre e água presa entre células
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#vaivem">O vaivém</a>
+      <a href="#medir">Como medir</a>
+      <a href="#avc">O AVC</a>
+      <a href="#adc">O mapa ADC</a>
+      <a href="#lab">Experimente</a>
+      <a href="#pratica">Na prática</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 14</span><span class="chip chip--teal">Parte 4 · As técnicas</span></div>
+      <h1>Difusão: o movimento da água</h1>
+      <p class="opener__sub">Como a ressonância enxerga a água presa e por que isso revela um AVC em minutos</p>
+      <p class="opener__lead">Até aqui, a ressonância fotografou onde a água está. Agora ela vai fazer algo mais surpreendente: medir se a água está <strong style="color:#fff">livre para passear</strong> ou <strong style="color:#fff">presa</strong> entre as células. Essa diferença, invisível em qualquer outro exame, é uma das descobertas mais úteis da medicina moderna.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: gotas de água livres de um lado e presas entre células do outro">
+      <img src="../img/cap14/01-abertura.webp" alt="Pequenas esferas de água deixando rastros longos num espaço aberto e rastros curtos entre células apertadas" width="1242" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O VAIVÉM ============ -->
+<section class="section" id="vaivem">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">A água nunca para</span>
+      <h2>Um vaivém <span class="hl">sem fim</span></h2>
+      <p>Pingue uma gota de tinta num copo d'água parada. Sem ninguém mexer, ela se espalha sozinha. Isso acontece porque as moléculas de água estão sempre se sacudindo e trombando umas nas outras, em todas as direções. Esse passeio sem rumo se chama <strong>difusão</strong>.</p>
+      <p>No corpo acontece o mesmo, mas com obstáculos. Entre as células, a água esbarra em paredes o tempo todo. Num tecido com espaço de sobra, ela passeia longe. Num tecido <strong>apertado</strong>, cheio de células grudadas, ela quase não sai do lugar.</p>
+      <p>É como andar numa praça vazia ou no meio de um show lotado: na praça, você vai longe em poucos segundos; no show, fica preso onde está.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap14/02-vaivem.webp" alt="À esquerda, esferas de água com rastros longos e livres; à direita, esferas com rastros curtos entre células apertadas" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="Caminho de uma molécula de água em espaço livre e entre células apertadas"></svg>
+        <figcaption>No mesmo tempo, a água livre vai longe. A água presa entre células fica perto de onde começou.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO MEDIR ============ -->
+<section class="section bg-cream" id="medir">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">O truque</span>
+      <h2>Como a ressonância <span class="or">percebe quem andou</span></h2>
+      <p>O aparelho usa dois gradientes fortes, iguais e opostos, com um pequeno intervalo entre eles. O primeiro dá a cada próton um "carimbo" que depende de onde ele está. O segundo tenta <strong>desfazer o carimbo</strong>.</p>
+      <p>Para quem ficou parado, o segundo gradiente desfaz tudo direitinho, e o sinal continua forte. Mas quem <strong>andou</strong> no intervalo está num lugar diferente, e o carimbo não se desfaz por completo. O grupo fica desafinado e o sinal <strong>cai</strong>.</p>
+      <p>Resultado: na imagem de difusão, a água que passeia apaga, e a água presa continua <strong>brilhando</strong>. O que é brilhante numa imagem de difusão chama a atenção do médico. A força desse teste tem um nome: o <strong>valor b</strong>. Quanto maior, mais o teste "pune" quem se mexe.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap14/03-carimbo.webp" alt="Dois pulsos de gradiente opostos; esferas paradas continuam brilhando e esferas que se deslocaram perdem o brilho" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="Dois gradientes opostos: o sinal da água parada fica, o da água que andou cai"></svg>
+        <figcaption>Quem ficou parado mantém o sinal. Quem andou entre os dois gradientes perde.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVC ============ -->
+<section class="section" id="avc">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">A grande estrela</span>
+      <h2>O AVC aparece <span class="hl">em minutos</span></h2>
+      <p>Num AVC por entupimento, um pedaço do cérebro fica sem sangue. Sem energia, as células param de bombear água para fora e <strong>incham</strong>. Os espaços entre elas ficam apertados, e a água passa a ficar presa.</p>
+      <p>Na imagem de difusão, essa região <strong>acende</strong>, e isso acontece poucos minutos depois do início do AVC. A tomografia e as outras etapas da ressonância podem levar horas para mostrar alguma coisa.</p>
+      <p>Por isso a difusão virou peça central no atendimento do AVC. Ela mostra onde está o problema, qual o tamanho dele e ajuda a equipe a decidir rápido o tratamento. No AVC, cada minuto conta.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap14/04-avc.webp" alt="Corte estilizado do cérebro em tons de cinza com uma área bem delimitada brilhando em um dos lados" width="932" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig3" role="img" aria-label="Linha do tempo: a difusão mostra o AVC em minutos, outras imagens só depois de horas"></svg>
+        <figcaption>A difusão acende o AVC muito antes das outras imagens.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADC ============ -->
+<section class="section bg-cream" id="adc">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">A prova dos nove</span>
+      <h2>O mapa ADC: <span class="or">a confirmação</span></h2>
+      <p>Tem uma pegadinha. A imagem de difusão também carrega um pouco do contraste T2 do capítulo 4. Então um tecido pode brilhar só porque tem muita água, não porque ela está presa.</p>
+      <p>Para tirar a dúvida, o aparelho faz o teste com duas forças diferentes e calcula, em cada pontinho, <strong>quanto a água se move</strong> de verdade. O resultado é o <strong>mapa ADC</strong>, sigla em inglês para "coeficiente de difusão aparente".</p>
+      <p>No mapa ADC, a lógica é invertida: água presa fica <strong>escura</strong>. A regra de ouro é simples: <strong>brilha na difusão e escurece no ADC</strong>? Então a água está mesmo presa.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap14/05-adc.webp" alt="Dois painéis do mesmo cérebro: no primeiro uma área brilha, no segundo a mesma área aparece escura" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig4" role="img" aria-label="A mesma lesão brilhante na difusão e escura no mapa ADC"></svg>
+        <figcaption>Brilha na difusão, escurece no ADC: água realmente presa.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Aperte as células</h2>
+      <p>Use o controle para deixar o tecido mais vazio ou mais apertado. Veja as moléculas de água (os pontinhos turquesa) passearem e repare no que acontece com o brilho na difusão e no mapa ADC.</p>
+    </div>
+    <div class="lab">
+      <div class="lab8">
+        <div class="kpanel"><span class="kpanel__t">O tecido por dentro</span><canvas id="cvT" width="300" height="300" style="image-rendering:auto" aria-label="Células e moléculas de água se movendo"></canvas></div>
+        <div class="kpanel"><span class="kpanel__t">O que o aparelho mostra</span><canvas id="cvM" width="300" height="300" style="image-rendering:auto" aria-label="Brilho na difusão e no mapa ADC"></canvas></div>
+      </div>
+      <div class="ctrl">
+        <label for="sD">Quantas células <output id="dOut"></output></label>
+        <input class="slider" id="sD" type="range" min="0" max="4" step="1" value="1">
+      </div>
+      <div class="readout readout--3"><div><small>A água</small><b id="wOut"></b></div><div><small>Difusão</small><b id="bOut"></b></div><div><small>Mapa ADC</small><b id="aOut"></b></div></div>
+      <p class="lab__note" id="labNote" aria-live="polite"></p>
+      <p class="micro">Simulação ilustrativa: moléculas de água fazendo passeios aleatórios entre células desenhadas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NA PRÁTICA ============ -->
+<section class="section bg-cream" id="pratica">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Na vida real</span>
+      <h2>Muito além do <span class="hl">AVC</span></h2>
+      <p>A difusão nasceu no cérebro, mas hoje aparece no corpo todo. Tumores com muitas células apertadas, abscessos cheios de pus grosso e até alguns tipos de inflamação acendem na difusão. Ela é feita com o EPI do capítulo 13, em poucos minutos.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:720px"><img class="pic" src="../img/cap14/08-urgencia.webp" alt="Paciente sendo posicionado com bobina de cabeça enquanto profissionais atentos preparam o exame" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap14/06-relogio.webp" alt="Cérebro translúcido com uma pequena área brilhante, envolto por um anel de relógio laranja" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Na prática: corrida contra o relógio</h3>
+        <p>Em muitos hospitais, quem chega com sinais de AVC faz uma ressonância rápida, de poucos minutos, com difusão logo no começo. Se você acompanhar alguém nessa situação, a pressa da equipe tem motivo: quanto antes o tratamento, mais cérebro se salva.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap14/07-fios.webp" alt="Cérebro translúcido com feixes de fibras coloridas e luminosas percorrendo seu interior" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M3 12c4-8 14-8 18 0M3 12c4 8 14 8 18 0M8 12h8"/></svg>Na prática: os fios do cérebro</h3>
+        <p>Dentro dos "fios" do cérebro, a água anda mais fácil ao longo deles do que de lado. Medindo a difusão em muitas direções, o computador desenha esses caminhos em cores: é a tractografia, que ajuda o cirurgião a desviar das vias importantes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">A difusão em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>minutos</b><span>depois do início do AVC, a difusão já pode mostrar a área atingida.</span></div>
+      <div class="stat"><b>~1 min</b><span>é quanto dura, em geral, a etapa de difusão do cérebro.</span></div>
+      <div class="stat"><b>~0,01 mm</b><span>é o vaivém típico de uma molécula de água durante o teste: menos que a espessura de um fio de cabelo.</span></div>
+      <div class="stat"><b>~1,9 mi</b><span>de neurônios podem se perder a cada minuto num AVC grave sem tratamento.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap14/09-mitos.webp" alt="Profissional de jaleco, de costas, compara na tela uma imagem de difusão com uma área brilhante e o mapa ADC" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>Contraste e perfusão</h2>
+      <p>O que faz o contraste injetado na veia, por que ele acende algumas regiões e como o aparelho acompanha a chegada do sangue segundo a segundo.</p>
+    </div>
+    <a class="pill-next" href="../cap-15/">Capítulo 15 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 14 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const F='font-family="Inter"';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* textos */
+$('goals').innerHTML=['O que é a difusão da água e por que ela muda entre tecidos','Como dois gradientes opostos revelam quem se moveu','Por que a água presa brilha na imagem de difusão','Por que a difusão mostra o AVC em minutos','Para que serve o mapa ADC','Onde mais a difusão é usada no corpo']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['A água do corpo vive num vaivém sem rumo: é a difusão.','Entre células apertadas, ela fica presa; em espaços livres, vai longe.','Dois gradientes opostos apagam o sinal de quem andou e mantêm o de quem ficou parado.','Na imagem de difusão, a água presa brilha.','No AVC, as células incham e a área acende em poucos minutos.','O mapa ADC confirma: brilha na difusão e escurece no ADC é água realmente presa.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Na imagem de difusão, a água presa aparece clara ou escura?','<b>Clara.</b> Ela não se move entre os dois gradientes e mantém o sinal.'],
+ ['2. Por que o AVC deixa a água presa?','<b>Porque as células sem energia incham</b> e os espaços entre elas ficam apertados.'],
+ ['3. Uma área brilha na difusão e também brilha no ADC. A água está presa?','<b>Provavelmente não.</b> O brilho vem do contraste T2. Água presa de verdade escurece no ADC.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"Para ver difusão, é preciso injetar algum contraste."','A difusão usa só a própria água do corpo. Nenhuma injeção é necessária.'],
+ ['v','"A difusão pode mostrar um AVC antes da tomografia."','Ela acende a área atingida em minutos, enquanto outras imagens podem levar horas.'],
+ ['m','"Tudo que brilha na difusão é AVC."','Tumores, abscessos e outras condições também podem brilhar. O médico junta a difusão com o resto do exame e com a história do paciente.'],
+ ['v','"A difusão consegue desenhar os caminhos das fibras do cérebro."','Medindo em muitas direções, o computador reconstrói os feixes de fibras: é a tractografia.'],
+ ['m','"Água presa no mapa ADC aparece clara."','No ADC é o contrário: quanto menos a água se move, mais escuro fica.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* passeio aleatório com semente */
+let sd=5;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+
+/* figura 1 */
+{
+  let g=`<rect x="20" y="20" width="230" height="230" rx="16" fill="#E8F2F6"/><rect x="270" y="20" width="230" height="230" rx="16" fill="#E8F2F6"/>`;
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++)g+=`<circle cx="${292+c*46}" cy="${42+r*46}" r="20" fill="#F4C9AE" stroke="#D7702C" stroke-width="1.5"/>`;
+  let x=70,y=200,d=`M${x} ${y}`;for(let k=0;k<40;k++){x+=(rnd()-.5)*50+3.5;y+=(rnd()-.5)*50-3.5;x=Math.max(30,Math.min(240,x));y=Math.max(30,Math.min(240,y));d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}
+  g+=`<path d="${d}" fill="none" stroke="#0E7C7B" stroke-width="2" stroke-linejoin="round"/><circle cx="70" cy="200" r="5" fill="#0B2545"/><circle cx="${x}" cy="${y}" r="6" fill="#0E7C7B"/>`;
+  x=361;y=111;d=`M${x} ${y}`;for(let k=0;k<60;k++){let nx=x+(rnd()-.5)*8,ny=y+(rnd()-.5)*8;if(Math.hypot(nx-361,ny-111)<9){x=nx;y=ny}d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}
+  g+=`<path d="${d}" fill="none" stroke="#0E7C7B" stroke-width="2" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="6" fill="#0E7C7B"/>`;
+  g+=`<text x="135" y="276" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">espaço livre: vai longe</text><text x="385" y="276" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#D75B10">células apertadas: fica presa</text>`;
+  $('fig1').innerHTML=g;
+}
+
+/* figura 2 */
+{
+  let g=`<line x1="30" y1="90" x2="490" y2="90" stroke="#C9D3DE" stroke-width="2"/>`;
+  g+=`<rect x="80" y="40" width="70" height="50" rx="6" fill="#0E7C7B" fill-opacity=".25" stroke="#0E7C7B" stroke-width="2.5"/><rect x="300" y="90" width="70" height="50" rx="6" fill="#EE6C1E" fill-opacity=".2" stroke="#D75B10" stroke-width="2.5"/>`;
+  g+=`<text x="115" y="30" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#0E7C7B">carimbo</text><text x="335" y="160" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#D75B10">desfaz</text><text x="225" y="80" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">intervalo</text>`;
+  g+=`<circle cx="120" cy="220" r="14" fill="#7FD3D0"/><path d="M146 220 H354" stroke="#C9D3DE" stroke-width="2" stroke-dasharray="4 5"/><circle cx="380" cy="220" r="14" fill="#7FD3D0"/><text x="440" y="225" ${F} font-size="12.5" font-weight="800" fill="#0E7C7B">sinal fica</text><text x="120" y="252" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">parada</text>`;
+  g+=`<circle cx="120" cy="272" r="10" fill="#7FD3D0" opacity=".9"/><path d="M134 272 C200 250 260 292 330 272" stroke="#D75B10" stroke-width="2" fill="none"/><circle cx="380" cy="272" r="10" fill="#7FD3D0" opacity=".25"/><text x="440" y="277" ${F} font-size="12.5" font-weight="800" fill="#D75B10">sinal cai</text><text x="230" y="296" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">andou no intervalo</text>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3 */
+{
+  let g=`<line x1="40" y1="200" x2="490" y2="200" stroke="#0B2545" stroke-width="2.5"/>`;
+  [['0','início'],['30 min',''],['3 h',''],['6 h',''],['24 h','']].forEach(([t,l],i)=>{const x=50+i*108;g+=`<line x1="${x}" y1="194" x2="${x}" y2="206" stroke="#0B2545" stroke-width="2"/><text x="${x}" y="226" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#5B6C80">${t}</text>`});
+  g+=`<rect x="58" y="120" width="432" height="26" rx="13" fill="#0E7C7B"/><text x="74" y="138" ${F} font-size="12.5" font-weight="800" fill="#fff">difusão: já acende</text>`;
+  g+=`<rect x="300" y="160" width="190" height="26" rx="13" fill="#EE6C1E" fill-opacity=".85"/><text x="314" y="178" ${F} font-size="12.5" font-weight="800" fill="#fff">outras imagens</text>`;
+  g+=`<text x="265" y="268" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">tempo depois do início do AVC (ilustrativo)</text>`;
+  $('fig3').innerHTML=g;
+}
+
+/* figura 4 */
+{
+  const br=(cx,lv,lbl,sub,col)=>`<ellipse cx="${cx}" cy="125" rx="92" ry="105" fill="#0B2545"/><ellipse cx="${cx}" cy="125" rx="80" ry="94" fill="${lv[0]}"/><ellipse cx="${cx-40}" cy="110" rx="26" ry="34" fill="${lv[1]}"/><text x="${cx}" y="262" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="${col}">${lbl}</text><text x="${cx}" y="280" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">${sub}</text>`;
+  $('fig4').innerHTML=br(140,['#6F849A','#F2F6F9'],'difusão','a área brilha','#0B2545')+br(380,['#A9B9C8','#1B2533'],'mapa ADC','a mesma área escurece','#D75B10');
+}
+
+/* laboratório */
+{
+  const cvT=$('cvT'),cvM=$('cvM'),sD=$('sD'),note=$('labNote');
+  const D=[[0,'nenhuma'],[9,'poucas'],[16,'normal'],[30,'muitas'],[48,'apertadíssimas']];
+  let cells=[],mol=[];
+  function setup(){
+    const n=D[+sD.value][0];cells=[];sd=17;
+    const k=Math.ceil(Math.sqrt(n||1)),step=300/k,r=n?step*(.30+.17*(+sD.value)/4):0;
+    for(let i=0;i<n;i++){const cx=(i%k+.5)*step+(rnd()-.5)*step*.12,cy=(Math.floor(i/k)+.5)*step+(rnd()-.5)*step*.12;cells.push([cx,cy,r])}
+    mol=[];let tries=0;while(mol.length<26&&tries<5000){tries++;const x=10+rnd()*280,y=10+rnd()*280;if(!inside(x,y))mol.push({x,y,x0:x,y0:y,tr:[[x,y]]})}
+  }
+  const inside=(x,y)=>cells.some(([cx,cy,r])=>Math.hypot(x-cx,y-cy)<r+3);
+  function step(){
+    for(const m of mol){for(let s=0;s<3;s++){const nx=m.x+(rnd()-.5)*9,ny=m.y+(rnd()-.5)*9;if(nx>4&&nx<296&&ny>4&&ny<296&&!inside(nx,ny)){m.x=nx;m.y=ny}}m.tr.push([m.x,m.y]);if(m.tr.length>40)m.tr.shift()}
+  }
+  function drawT(){
+    const c=cvT.getContext('2d');c.fillStyle='#0B2545';c.fillRect(0,0,300,300);
+    for(const [cx,cy,r] of cells){c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle='rgba(238,108,30,.28)';c.fill();c.strokeStyle='rgba(242,168,119,.8)';c.lineWidth=1.5;c.stroke()}
+    for(const m of mol){c.beginPath();m.tr.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle='rgba(127,211,208,.45)';c.lineWidth=1.5;c.stroke();c.beginPath();c.arc(m.x,m.y,3.5,0,Math.PI*2);c.fillStyle='#7FD3D0';c.fill()}
+  }
+  function drawM(){
+    const lvl=+sD.value,dwi=[.18,.3,.45,.75,.95][lvl],adc=[.95,.8,.6,.32,.15][lvl];
+    const c=cvM.getContext('2d');c.fillStyle='#0B2545';c.fillRect(0,0,300,300);
+    const g=v=>{const k=Math.round(v*255);return `rgb(${k},${k},${k})`};
+    [[75,'Difusão',dwi],[225,'ADC',adc]].forEach(([x,l,v])=>{c.fillStyle=g(v);c.beginPath();c.roundRect(x-58,60,116,160,16);c.fill();c.fillStyle='#7FD3D0';c.font='700 15px Inter,sans-serif';c.textAlign='center';c.fillText(l,x,250)});
+    $('dOut').textContent=D[lvl][1];
+    $('wOut').textContent=lvl<=1?'livre':lvl===2?'normal':'presa';
+    $('bOut').textContent=lvl>=3?'brilha':lvl===2?'cinza':'escura';
+    $('aOut').textContent=lvl>=3?'escuro':lvl===2?'cinza':'claro';
+    note.textContent=lvl===0?'Só líquido, como dentro de um cisto ou das cavidades do cérebro: a água corre solta. Difusão escura, ADC bem claro.':
+      lvl===1?'Poucas células: a água ainda passeia bastante. É o que acontece num tecido inchado de líquido.':
+      lvl===2?'Tecido normal: a água passeia, mas esbarra nas células. Tons médios nas duas imagens.':
+      lvl===3?'Células apertadas, como num AVC recente ou num tumor com muitas células: a água fica presa. Brilha na difusão, escurece no ADC.':
+      'Apertadíssimo: as moléculas quase não saem do lugar. O brilho na difusão é máximo e o ADC fica bem escuro.';
+  }
+  function reset(){setup();for(let k=0;k<30;k++)step();drawT();drawM()}
+  sD.addEventListener('input',reset);reset();
+  if(!reduce){let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cvT);(function loop(){if(vis){step();drawT()}setTimeout(()=>requestAnimationFrame(loop),60)})()}
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

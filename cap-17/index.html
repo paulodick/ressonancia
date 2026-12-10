@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 17 · O cérebro pensando e a química do corpo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: cérebro com uma região acesa e um prisma
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#bold">O sinal do sangue</a>
+      <a href="#mapa">O mapa</a>
+      <a href="#lab">Experimente</a>
+      <a href="#espectro">Espectroscopia</a>
+      <a href="#pratica">Na prática</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 17</span><span class="chip chip--teal">Parte 4 · As técnicas</span></div>
+      <h1>O cérebro pensando e a química do corpo</h1>
+      <p class="opener__sub">Como a ressonância flagra uma área do cérebro trabalhando e lê as substâncias de um pedacinho do corpo</p>
+      <p class="opener__lead">Até aqui, a ressonância mostrou <strong style="color:#fff">como</strong> o corpo é. Neste capítulo ela vai mais longe: mostra o cérebro <strong style="color:#fff">em ação</strong>, acendendo a área que mexe a mão ou que entende a fala. E, num truque diferente, troca a imagem por um gráfico que revela <strong style="color:#fff">de que substâncias</strong> um pedacinho de tecido é feito.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: cérebro de vidro com uma região acesa e um prisma separando a luz em picos">
+      <img src="../img/cap17/01-abertura.webp" alt="Cérebro de vidro com uma pequena região acesa em laranja, ao lado de um prisma que separa a luz em picos coloridos" width="1242" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOLD ============ -->
+<section class="section" id="bold">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">O bairro que acende as luzes</span>
+      <h2>Quem trabalha <span class="hl">ganha mais sangue</span></h2>
+      <p>Quando uma área do cérebro começa a trabalhar, ela pede mais energia. O corpo responde mandando mais sangue para lá, e manda até <strong>mais do que o necessário</strong>. Fica sobrando sangue cheio de oxigênio naquela região.</p>
+      <p>Aí entra um detalhe curioso. O sangue que <strong>já entregou</strong> o oxigênio atrapalha um pouquinho o ímã ao redor, como os "desafinos" do capítulo 11, e apaga o sinal. O sangue <strong>cheio de oxigênio</strong> não atrapalha. Então, quando chega sangue oxigenado em excesso, o sinal daquela área <strong>sobe um pouquinho</strong>, cerca de 1 a 2%.</p>
+      <p>É como um bairro que acende as luzes quando acorda: olhando a cidade do alto, dá para saber onde as pessoas estão em atividade. Essa técnica se chama <strong>ressonância funcional</strong>, ou fMRI.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap17/02-bairro.webp" alt="Cérebro de vidro visto de lado como uma cidade à noite, com um único bairro acendendo as luzes" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="Em repouso, sangue com e sem oxigênio misturados; em atividade, sobra sangue oxigenado e o sinal sobe"></svg>
+        <figcaption>Em atividade, sobra sangue oxigenado. Ele atrapalha menos o ímã, e o sinal sobe um pouquinho.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O MAPA ============ -->
+<section class="section bg-cream" id="mapa">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Liga, desliga</span>
+      <h2>Como nasce o <span class="or">mapa colorido</span></h2>
+      <p>Uma mudança de 1% é pequena demais para enxergar a olho. Por isso o exame é feito como um jogo de liga e desliga. A pessoa recebe instruções: <strong>"mexa os dedos"</strong> por 20 segundos, <strong>"descanse"</strong> por 20 segundos, e assim várias vezes.</p>
+      <p>Enquanto isso, o aparelho tira uma foto do cérebro inteiro a cada 2 segundos com o EPI do capítulo 13. São centenas de fotos. O computador procura os pontinhos cujo sinal <strong>sobe e desce no mesmo ritmo</strong> da tarefa.</p>
+      <p>Esses pontinhos são pintados em cores quentes sobre uma imagem do cérebro. Repare num detalhe: o sangue demora uns <strong>5 segundos</strong> para responder. A ressonância funcional enxerga o "efeito" do trabalho no sangue, e não os sinais elétricos dos neurônios.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap17/03-liga-desliga.webp" alt="Linha do tempo com blocos alternados de atividade e descanso e uma onda suave acompanhando os blocos" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="Blocos de tarefa e descanso e a curva de sinal que acompanha os blocos com atraso"></svg>
+        <figcaption>O sinal acompanha a tarefa, com alguns segundos de atraso.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Qual área acende?</h2>
+      <p>Escolha uma tarefa e veja qual região do cérebro esquemático acende. No gráfico, o sinal daquela região ao longo do exame, com blocos de tarefa e descanso.</p>
+    </div>
+    <div class="lab">
+      <div class="presets" role="group" aria-label="Escolha a tarefa" id="tasks"></div>
+      <div class="lab__grid">
+        <div class="chart"><svg id="chart" viewBox="0 0 520 300" preserveAspectRatio="none" aria-label="Sinal da região ao longo do exame"></svg></div>
+        <div class="kpanel"><span class="kpanel__t">Cérebro visto de lado (lado esquerdo)</span><svg id="brain" viewBox="0 0 320 240" style="width:100%;display:block;background:#0B2545;border-radius:12px" aria-label="Cérebro esquemático com a região ativa"></svg></div>
+      </div>
+      <div class="readout readout--3"><div><small>Região</small><b id="rOut"></b></div><div><small>Aumento do sinal</small><b id="sOut"></b></div><div><small>Atraso do sangue</small><b>~5 s</b></div></div>
+      <p class="lab__note" id="labNote" aria-live="polite"></p>
+      <p class="micro">Desenho esquemático. Na vida real, várias áreas trabalham juntas em cada tarefa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESPECTROSCOPIA ============ -->
+<section class="section bg-cream" id="espectro">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">A impressão digital química</span>
+      <h2>Espectroscopia: <span class="hl">um gráfico no lugar da foto</span></h2>
+      <p>No capítulo 12, você viu que a água e a gordura "cantam" em notas um pouquinho diferentes. Outras substâncias do corpo também têm a sua nota. Elas são muito menos abundantes que a água, mas, se o aparelho apagar a água e escutar com atenção, elas aparecem.</p>
+      <p>Na <strong>espectroscopia</strong>, o aparelho escolhe um cubinho de tecido e, em vez de uma imagem, mostra um <strong>gráfico com picos</strong>. Cada pico é uma substância; a altura conta quanto dela existe. É como um prisma, que separa a luz branca em cores.</p>
+      <p>No cérebro, alguns picos são famosos: um marca os <strong>neurônios saudáveis</strong>, outro as <strong>membranas das células</strong>, que crescem em tumores, e outro aparece quando falta oxigênio. Juntos, formam uma impressão digital química do tecido.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap17/04-prisma.webp" alt="Um cubo de vidro tirado do cérebro passa por um prisma e se abre em picos de luz de alturas diferentes" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig3" role="img" aria-label="Espectro do cérebro saudável e de um tumor: o pico dos neurônios cai e o das membranas sobe"></svg>
+        <figcaption>Cérebro saudável e tumor: o pico dos neurônios cai e o das membranas cresce.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NA PRÁTICA ============ -->
+<section class="section" id="pratica">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Na vida real</span>
+      <h2>Do laboratório para o <span class="hl">hospital</span></h2>
+      <p>A ressonância funcional nasceu na pesquisa e hoje ajuda a estudar memória, emoções e linguagem. No hospital, ela e a espectroscopia têm usos bem concretos, quase sempre ao lado de outras etapas do exame.</p>
+    </div>
+    <figure class="picfig reveal" style="max-width:720px"><img class="pic" src="../img/cap17/07-tarefa.webp" alt="Paciente dentro do aparelho olhando por um espelho para uma tela com instruções simples, mexendo os dedos de uma mão" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap17/05-cirurgia.webp" alt="Cérebro de vidro com uma lesão e, bem perto dela, duas áreas acesas marcando a mão e a fala" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 22h6"/></svg>Na prática: o mapa antes da cirurgia</h3>
+        <p>Antes de operar uma lesão perto de áreas importantes, o paciente faz tarefas simples dentro do aparelho: mexer a mão, dizer palavras em pensamento. O mapa mostra onde ficam essas funções, e o cirurgião planeja um caminho que as preserve.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap17/06-picos.webp" alt="Pequeno cubo de vidro sobre uma lesão no cérebro, com um gráfico de picos luminosos acima" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M3 20h18M6 20V10M10 20V4M14 20v-8M18 20v-5"/></svg>Na prática: a química de uma lesão</h3>
+        <p>Quando a imagem deixa dúvida, a espectroscopia ajuda a diferenciar um tumor de uma inflamação ou de uma área que sofreu com a radioterapia. É um dado a mais, que o médico soma ao restante do exame.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">O cérebro em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>1 a 2%</b><span>é o quanto o sinal sobe numa área do cérebro em atividade.</span></div>
+      <div class="stat"><b>~5 s</b><span>é o atraso entre o início da tarefa e o pico da resposta do sangue.</span></div>
+      <div class="stat"><b>~2 s</b><span>é o tempo para fotografar o cérebro inteiro, uma vez, durante a fMRI.</span></div>
+      <div class="stat"><b>1992</b><span>foi o ano dos primeiros mapas de fMRI do cérebro humano.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap17/08-mitos.webp" alt="Profissional de jaleco, de costas, observa na tela um cérebro com áreas coloridas e um gráfico de picos" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>Por dentro do aparelho</h2>
+      <p>O ímã que nunca desliga, o hélio mais frio que o espaço, as bobinas que fazem o barulho e a sala blindada. Vamos abrir o aparelho camada por camada.</p>
+    </div>
+    <a class="pill-next" href="../cap-18/">Capítulo 18 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 17 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const F='font-family="Inter"';
+
+/* textos */
+$('goals').innerHTML=['Por que uma área do cérebro em atividade recebe mais sangue','Como o sangue oxigenado faz o sinal subir um pouquinho','Como o exame de liga e desliga gera o mapa colorido','O que a fMRI mostra e o que ela não mostra','O que é a espectroscopia e como ler seus picos','Como essas técnicas ajudam antes de uma cirurgia e em lesões duvidosas']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['Área do cérebro em atividade recebe mais sangue oxigenado do que precisa.','O sangue sem oxigênio atrapalha o ímã; com sobra de oxigênio, o sinal sobe 1 a 2%.','Na fMRI, tarefas de liga e desliga e centenas de fotos revelam as áreas que acompanham o ritmo.','A fMRI enxerga a resposta do sangue, com uns 5 segundos de atraso.','A espectroscopia troca a foto por um gráfico de picos: cada pico é uma substância.','Essas técnicas ajudam a planejar cirurgias e a entender lesões duvidosas.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Por que o sinal sobe numa área do cérebro que está trabalhando?','<b>Porque chega sangue oxigenado em excesso</b>, que atrapalha menos o ímã do que o sangue sem oxigênio.'],
+ ['2. Por que o exame de fMRI alterna tarefa e descanso?','<b>Porque a mudança é pequena</b>: comparando os dois momentos muitas vezes, o computador acha as áreas que acompanham o ritmo.'],
+ ['3. Na espectroscopia, o que significa cada pico do gráfico?','<b>Uma substância diferente.</b> A altura mostra quanto dela existe no cubinho de tecido.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"A ressonância funcional consegue ler pensamentos."','Ela mostra quais regiões recebem mais sangue durante uma tarefa. Não revela o conteúdo do que a pessoa pensa.'],
+ ['v','"A fMRI mede o sangue, e não a eletricidade dos neurônios."','Ela vê a resposta do fluxo de sangue, que chega alguns segundos depois da atividade elétrica.'],
+ ['m','"Só uma área do cérebro trabalha em cada tarefa."','Mesmo mexer um dedo envolve várias áreas ao mesmo tempo. Os mapas destacam as que mais mudam.'],
+ ['v','"Para a espectroscopia, o aparelho precisa apagar o sinal da água."','A água é milhares de vezes mais abundante que as outras substâncias e esconderia os picos delas.'],
+ ['m','"A fMRI usa um contraste injetado para acender o cérebro."','Ela usa o próprio sangue do corpo como contraste. Nenhuma injeção é necessária.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* figura 1 */
+{
+  let g='';
+  const box=(x,title,ox,dx,sig)=>{let s=`<rect x="${x}" y="40" width="200" height="150" rx="14" fill="#E8F2F6"/><path d="M${x+10} 115 C${x+60} 60 ${x+140} 170 ${x+190} 115" stroke="#F4C9AE" stroke-width="34" fill="none" stroke-linecap="round"/>`;
+    for(let k=0;k<ox;k++)s+=`<circle cx="${x+20+((k*37)%170)}" cy="${102+((k*23)%26)}" r="7" fill="#E5483B"/>`;
+    for(let k=0;k<dx;k++)s+=`<circle cx="${x+30+((k*53)%160)}" cy="${108+((k*17)%20)}" r="7" fill="#5B4A8A"/>`;
+    s+=`<text x="${x+100}" y="30" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">${title}</text><rect x="${x+30}" y="210" width="140" height="14" rx="7" fill="#24416A"/><rect x="${x+30}" y="210" width="${sig}" height="14" rx="7" fill="#7FD3D0"/>`;return s};
+  g+=box(30,'em repouso',5,4,96)+box(290,'em atividade',11,1,112);
+  g+=`<text x="130" y="248" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">sinal</text><text x="390" y="248" text-anchor="middle" ${F} font-size="12" font-weight="800" fill="#0E7C7B">sinal um pouco maior</text>`;
+  g+=`<circle cx="160" cy="278" r="7" fill="#E5483B"/><text x="172" y="283" ${F} font-size="12" fill="#5B6C80">com oxigênio</text><circle cx="290" cy="278" r="7" fill="#5B4A8A"/><text x="302" y="283" ${F} font-size="12" fill="#5B6C80">sem oxigênio</text>`;
+  $('fig1').innerHTML=g;
+}
+
+/* resposta do sangue */
+const hrf=t=>t<0?0:Math.pow(t/5,3)*Math.exp(3*(1-t/5));
+function bold(t,period=40,on=20){let s=0;for(let k=0;k<6;k++){const t0=k*period;for(let u=0;u<on;u+=1){s+=hrf(t-(t0+u))}}return s};
+const BMAX=(()=>{let m=0;for(let t=0;t<200;t++)m=Math.max(m,bold(t));return m})();
+
+/* figura 2 */
+{
+  const x0=30,x1=500,T=160;let g='';
+  for(let k=0;k<4;k++){const xa=x0+(x1-x0)*(k*40)/T,xb=x0+(x1-x0)*(k*40+20)/T;g+=`<rect x="${xa}" y="40" width="${xb-xa}" height="180" fill="#EE6C1E" fill-opacity=".12"/><text x="${(xa+xb)/2}" y="32" text-anchor="middle" ${F} font-size="11.5" font-weight="800" fill="#D75B10">tarefa</text>`;
+    const xc=x0+(x1-x0)*(k*40+30)/T;g+=`<text x="${xc}" y="32" text-anchor="middle" ${F} font-size="11.5" font-weight="700" fill="#5B6C80">descanso</text>`}
+  let d='';for(let i=0;i<=T;i++){const x=x0+(x1-x0)*i/T,y=200-130*bold(i)/BMAX;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  g+=`<path d="${d}" fill="none" stroke="#0E7C7B" stroke-width="4"/><line x1="${x0}" y1="220" x2="${x1}" y2="220" stroke="#C9D3DE" stroke-width="2"/>`;
+  g+=`<text x="${(x0+x1)/2}" y="252" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">tempo de exame (segundos)</text>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3: espectros */
+{
+  const x0=40,x1=490;let g=`<line x1="${x0}" y1="250" x2="${x1}" y2="250" stroke="#C9D3DE" stroke-width="2"/>`;
+  const pk=[[.18,'neurônios'],[.40,'energia'],[.58,'membranas'],[.86,'falta de ar']];
+  const spec=(h,col,dy)=>{let d='';for(let i=0;i<=300;i++){const u=i/300;let y=0;pk.forEach(([p],k)=>{y+=h[k]*Math.exp(-(((u-p)/.012)**2))});const x=x0+(x1-x0)*u;d+=(i?'L':'M')+x.toFixed(1)+' '+(250-dy-y).toFixed(1)}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="3"/>`};
+  g+=spec([150,95,80,0],'#0E7C7B',0)+spec([55,70,170,40],'#EE6C1E',0);
+  pk.forEach(([p,l])=>{const x=x0+(x1-x0)*p;g+=`<text x="${x}" y="274" text-anchor="middle" ${F} font-size="11.5" font-weight="700" fill="#5B6C80">${l}</text>`});
+  g+=`<rect x="330" y="30" width="14" height="14" rx="3" fill="#0E7C7B"/><text x="350" y="42" ${F} font-size="12" font-weight="800" fill="#0E7C7B">cérebro saudável</text><rect x="330" y="54" width="14" height="14" rx="3" fill="#EE6C1E"/><text x="350" y="66" ${F} font-size="12" font-weight="800" fill="#D75B10">tumor</text>`;
+  $('fig3').innerHTML=g;
+}
+
+/* laboratório */
+{
+  const T=[
+    ['mao','Mexer a mão direita','faixa do movimento, lado esquerdo',[150,60,22,50,-.35],2.0,'Mexer a mão direita acende a faixa do movimento no lado esquerdo do cérebro. Cada lado do cérebro comanda o lado oposto do corpo.'],
+    ['ver','Olhar imagens','nuca (visão)',[268,120,26,34,0],2.0,'Olhar imagens acende a parte de trás do cérebro, na nuca. É lá que fica a central da visão.'],
+    ['ouvir','Ouvir música','lateral (audição)',[176,132,34,16,-.15],1.5,'Ouvir música acende uma faixa na lateral do cérebro, acima da orelha.'],
+    ['falar','Pensar em palavras','frente (fala)',[94,112,22,18,.2],1.2,'Dizer palavras em pensamento acende uma área na frente e na lateral do lado esquerdo, ligada à fala. Ela é muito importante no planejamento de cirurgias.']];
+  let cur=0;
+  const box=$('tasks');
+  function buttons(){box.innerHTML=T.map((t,i)=>`<button class="btn ${i===cur?'btn--3':'btn--ghost'}" data-i="${i}" aria-pressed="${i===cur}">${t[1]}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;buttons();draw()}))}
+  function draw(){
+    const t=T[cur],[cx,cy,rx,ry,rot]=t[3];
+    let g=`<defs><radialGradient id="act"><stop offset="0" stop-color="#FFD27A"/><stop offset=".5" stop-color="#EE6C1E"/><stop offset="1" stop-color="#EE6C1E" stop-opacity="0"/></radialGradient><clipPath id="bclip"><path d="M60 130 C40 70 110 20 180 28 C250 30 300 70 292 128 C288 160 262 170 240 168 C230 196 200 200 180 186 C150 196 110 190 96 170 C70 170 62 150 60 130Z"/></clipPath></defs>`;
+    g+=`<path d="M60 130 C40 70 110 20 180 28 C250 30 300 70 292 128 C288 160 262 170 240 168 C230 196 200 200 180 186 C150 196 110 190 96 170 C70 170 62 150 60 130Z" fill="#5B7894" stroke="#7FD3D0" stroke-width="2.5"/>`;
+    g+=`<path d="M236 170 C250 200 230 222 214 214" fill="#4A6580" stroke="#7FD3D0" stroke-width="2"/>`;
+    [[140,40,170,120],[120,60,80,110],[200,50,230,120],[90,140,150,150],[170,150,230,140],[250,80,280,120]].forEach(([a,b,c,d])=>g+=`<path d="M${a} ${b} Q${(a+c)/2+10} ${(b+d)/2} ${c} ${d}" fill="none" stroke="#8FA7BD" stroke-width="2" opacity=".7"/>`);
+    g+=`<g clip-path="url(#bclip)"><ellipse cx="${cx}" cy="${cy}" rx="${rx*1.6}" ry="${ry*1.4}" transform="rotate(${rot*57.3} ${cx} ${cy})" fill="url(#act)"/></g>`;
+    g+=`<text x="22" y="230" ${F} font-size="11" font-weight="700" fill="#7FD3D0">frente</text><text x="298" y="230" text-anchor="end" ${F} font-size="11" font-weight="700" fill="#7FD3D0">nuca</text>`;
+    $('brain').innerHTML=g;
+    const x0=30,x1=505,Tt=160,amp=t[4];let c='';
+    for(let k=0;k<4;k++){const xa=x0+(x1-x0)*(k*40)/Tt,xb=x0+(x1-x0)*(k*40+20)/Tt;c+=`<rect x="${xa}" y="30" width="${xb-xa}" height="220" fill="#EE6C1E" fill-opacity=".1"/>`}
+    let d='';let sd=3;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+    for(let i=0;i<=Tt;i+=2){const x=x0+(x1-x0)*i/Tt,y=230-170*(amp/2.2)*bold(i)/BMAX+(rnd()-.5)*14;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+    c+=`<path d="${d}" fill="none" stroke="#0E7C7B" stroke-width="2.5"/><line x1="${x0}" y1="250" x2="${x1}" y2="250" stroke="#C9D3DE" stroke-width="2"/><text x="${x0+4}" y="22" ${F} font-size="12" font-weight="700" fill="#D75B10">faixas laranja: tarefa</text><text x="${x1}" y="276" text-anchor="end" ${F} font-size="12" fill="#5B6C80">160 s</text><text x="${x0}" y="276" ${F} font-size="12" fill="#5B6C80">0</text>`;
+    $('chart').innerHTML=c;
+    $('rOut').textContent=t[2];$('sOut').textContent='~'+String(t[4]).replace('.',',')+'%';$('labNote').textContent=t[5];
+  }
+  buttons();draw();
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 1 · O que acontece dentro do tubo?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: o vetor de magnetização voltando para casa em espiral; curvas T1/T2 vivas
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* cérebros esquemáticos */
+{
+  const pal={t1:{scalp:'#F4EFE6',bone:'#1A1F27',csf:'#2B323C',gm:'#8E97A2',wm:'#C8CED5'},
+             t2:{scalp:'#C9CED4',bone:'#10141A',csf:'#F2F6FA',gm:'#9AA3AE',wm:'#5E6874'}};
+  document.querySelectorAll('svg[data-brain]').forEach(s=>{const c=pal[s.dataset.brain];s.innerHTML=`
+    <ellipse cx="150" cy="150" rx="128" ry="142" fill="${c.scalp}"/>
+    <ellipse cx="150" cy="150" rx="116" ry="130" fill="${c.bone}"/>
+    <ellipse cx="150" cy="150" rx="108" ry="122" fill="${c.csf}"/>
+    <ellipse cx="150" cy="150" rx="102" ry="116" fill="${c.gm}"/>
+    <path d="M150 52c-30 0-62 16-76 44-10 20-10 46-4 68 6 24 22 46 44 56 12 6 24 8 36 8s24-2 36-8c22-10 38-32 44-56 6-22 6-48-4-68-14-28-46-44-76-44z" fill="${c.wm}"/>
+    <path d="M150 36v228" stroke="${c.csf}" stroke-width="5"/>
+    <path d="M128 112c-8 10-10 26-6 40 3 10 10 18 18 22l4-4c-4-10-4-24 0-38l-6-22zM172 112c8 10 10 26 6 40-3 10-10 18-18 22l-4-4c4-10 4-24 0-38l6-22z" fill="${c.csf}"/>
+    <path d="M82 120c10 4 16 14 18 24M218 120c-10 4-16 14-18 24M90 196c12-2 22 4 28 12M210 196c-12-2-22 4-28 12M110 82c8 8 10 18 10 26M190 82c-8 8-10 18-10 26" fill="none" stroke="${c.csf}" stroke-width="4" stroke-linecap="round"/>`});
+}
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__art img{width:100%;height:100%;object-fit:cover;display:block}
+.fig img{display:block;width:100%;height:auto;border-radius:12px}
+.heroimg{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 1px rgba(127,211,208,.25)}
+.legend{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:640px){.legend{grid-template-columns:1fr 1fr}}
+.legend li{display:flex;gap:8px;align-items:baseline;font-size:.88rem;color:var(--muted);flex-wrap:wrap}
+.legend li i{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block;transform:translateY(1px)}
+.legend li b{color:var(--navy)}
+.duo2{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo2{grid-template-columns:1fr 1fr;align-items:start}}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+</style>
+</head>
+<body>
+
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#aparelho">O aparelho</a>
+      <a href="#agua">A água</a>
+      <a href="#bussolas">Experimente</a>
+      <a href="#passos">4 passos</a>
+      <a href="#endereco">O barulho</a>
+      <a href="#comparar">Comparar</a>
+      <a href="#mitos">Mitos</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 1</span><span class="chip chip--teal">Do zero, sem fórmulas</span></div>
+      <h1>O que acontece dentro do tubo?</h1>
+      <p class="opener__sub">Como um ímã gigante e ondas de rádio conseguem fotografar o interior do seu corpo</p>
+      <p class="opener__lead">Você deita numa mesa, entra num túnel, ouve uns barulhos estranhos e, meia hora depois, o médico vê seu cérebro em fatias, com detalhes do tamanho de um grão de arroz. Sem cortes, sem dor e sem nenhuma radiação. Parece mágica. Neste capítulo, você vai descobrir que é física, e que dá para entender tudo com exemplos do dia a dia.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração de um aparelho de ressonância magnética com o paciente deitado na mesa">
+      <img class="heroimg" src="../img/cap01/01-abertura.webp" width="1000" height="1000" alt="Paciente deitada tranquila entrando no túnel iluminado de um aparelho de ressonância magnética">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O APARELHO ============ -->
+<section class="section" id="aparelho">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Conheça a máquina</span>
+      <h2>Por fora, um túnel. <span class="hl">Por dentro, um ímã gigante.</span></h2>
+      <p>O aparelho de ressonância parece uma rosquinha enorme. Mas quase todo aquele volume esconde uma única coisa: um <strong>ímã muito, muito forte</strong>.</p>
+      <p>Quanto forte? Um aparelho comum de hospital tem um campo magnético cerca de <strong>30 mil vezes mais forte</strong> que o da Terra, aquele que faz a agulha da bússola apontar para o norte.</p>
+      <p>E tem mais: esse ímã <strong>nunca desliga</strong>. Ele fica ligado dia e noite, mesmo quando não há ninguém fazendo exame. Por isso a sala tem tantas regras sobre objetos de metal.</p>
+    </div>
+    <figure class="fig reveal">
+      <img src="../img/cap01/02-corte-aparelho.webp" width="1400" height="788" loading="lazy" alt="Aparelho de ressonância cortado ao meio mostrando as camadas internas e o paciente deitado no túnel"><ul class="legend"><li><i style="background:#E9E1D3"></i><b>Carcaça externa</b> a "rosquinha" que você vê</li><li><i style="background:#0E7C7B"></i><b>Ímã supercondutor</b> gelado com hélio líquido</li><li><i style="background:#EE6C1E"></i><b>Bobinas de gradiente</b> dão o endereço e fazem o barulho</li><li><i style="background:#7FD3D0"></i><b>Antena de rádio</b> envia o empurrão e escuta o sinal</li></ul>
+      <figcaption>O aparelho partido ao meio. Cada camada tem uma função, e você vai conhecer todas ao longo deste capítulo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ A ÁGUA ============ -->
+<section class="section bg-cream" id="agua">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">O ingrediente secreto</span>
+      <h2>Tudo começa com a <span class="hl">água</span> do seu corpo</h2>
+      <p>Mais da metade do corpo de um adulto é água. Ela está no sangue, nos músculos, no cérebro, dentro de cada célula.</p>
+      <p>Cada molécula de água (H<sub>2</sub>O) tem dois átomos de <strong>hidrogênio</strong>. E o hidrogênio também aparece na gordura e em quase tudo o que forma o corpo. Somando tudo, <strong>cerca de 2 em cada 3 átomos do seu corpo são de hidrogênio</strong>.</p>
+      <p>É nele que a ressonância presta atenção. Por um motivo curioso: o núcleo do hidrogênio, chamado de <strong>próton</strong>, se comporta como um <strong>ímã minúsculo</strong>, uma bussolinha invisível. E o seu corpo tem bilhões e bilhões delas.</p>
+    </div>
+    <figure class="fig reveal">
+      <img src="../img/cap01/03-agua-corpo.webp" width="1200" height="900" loading="lazy" alt="Silhueta humana cheia de água ao lado de uma molécula de água com dois hidrogênios laranja brilhantes">
+      <figcaption>Cerca de 60% do corpo adulto é água, e os dois hidrogênios (em laranja) são as estrelas do exame. A ressonância "enxerga" o hidrogênio. Como ele está em toda parte, o aparelho consegue mostrar praticamente qualquer órgão.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ EXPERIMENTE ============ -->
+<section class="section" id="bussolas">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Brinque com as bussolinhas do seu corpo</h2>
+      <p>Cada seta abaixo é um próton de hidrogênio. Aperte os botões na ordem e veja, em segundos, a ideia central de todo exame de ressonância.</p>
+    </div>
+    <figure class="fig reveal">
+      <img src="../img/cap01/04-bussolinhas.webp" width="1400" height="788" loading="lazy" alt="Três quadros: prótons bagunçados, prótons alinhados pelo ímã e prótons deitados girando com a onda de rádio">
+      <figcaption>Antes do ímã: bagunça. Com o ímã: todos em fila. Com a onda de rádio: deitados e girando juntos. Agora experimente você mesmo.</figcaption>
+    </figure>
+    <div class="lab">
+      <div class="btns" role="group" aria-label="Etapas do experimento">
+        <button class="btn btn--1" data-s="on"><span class="btn-n">1</span>Ligar o ímã</button>
+        <button class="btn btn--2" data-s="rf"><span class="btn-n">2</span>Enviar onda de rádio</button>
+        <button class="btn btn--3" data-s="relax"><span class="btn-n">3</span>Desligar o rádio e escutar</button>
+        <button class="btn btn--ghost" data-s="off">Recomeçar</button>
+      </div>
+      <div class="lab__grid">
+        <div class="lab__stage"><svg id="field" viewBox="0 0 640 380" aria-label="Animação dos prótons"></svg></div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="stateBox" aria-live="polite"><b id="stTitle"></b><p id="stText"></p></div>
+          <div class="stateBox" style="background:#fff;border:1px solid var(--line)">
+            <span class="micro" style="font-weight:700">O que a antena está ouvindo</span>
+            <svg id="scope" viewBox="0 0 300 90" style="width:100%;height:auto" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </div>
+      <p class="micro">Animação simplificada. Na vida real, os prótons não ficam todos perfeitamente alinhados: basta uma pequena maioria para o aparelho funcionar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 PASSOS ============ -->
+<section class="section bg-cream" id="passos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">O exame em 4 passos</span>
+      <h2>Alinhar, empurrar, escutar, montar</h2>
+      <p>Tudo o que o aparelho faz, por mais sofisticado que pareça, é repetir estes quatro passos milhares de vezes durante o exame.</p>
+    </div>
+    <div class="steps4" id="steps"></div>
+    <div class="box box--tip reveal" style="max-width:880px">
+      <h3><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>E de onde vem o nome?</h3>
+      <p><b>Magnética</b> por causa do ímã. <b>Ressonância</b> porque os prótons só respondem à onda de rádio na "frequência certa", do mesmo jeito que uma taça de cristal só vibra com a nota certa de um cantor. Fora dessa sintonia, nada acontece.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENDEREÇO / BARULHO ============ -->
+<section class="section" id="endereco">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">O mistério do barulho</span>
+      <h2>Como o aparelho sabe <span class="or">de onde</span> veio cada sinal?</h2>
+      <p>Até aqui, a antena escuta um "coro" vindo do corpo inteiro. Mas para montar uma imagem é preciso saber o endereço de cada voz.</p>
+      <p>O truque é genial: o aparelho tem ímãs extras, chamados <strong>bobinas de gradiente</strong>, que deixam o campo um pouquinho mais forte de um lado do que do outro. Assim, cada ponto do corpo "canta" numa nota levemente diferente, como as teclas de um piano. Pela nota, o computador descobre a posição.</p>
+      <p>E sabe aquele barulho alto, de batidas e zumbidos? São exatamente essas bobinas sendo ligadas e desligadas muito depressa. Elas vibram como um alto-falante gigante. <strong>O barulho é o som do aparelho desenhando o mapa do seu corpo.</strong></p>
+    </div>
+    <figure class="fig reveal">
+      <img src="../img/cap01/09-gradiente-piano.webp" width="1400" height="788" loading="lazy" alt="Paciente deitada no aparelho com teclas de piano acima do corpo e ondas que ficam mais rápidas da cabeça aos pés">
+      <figcaption>Com o gradiente ligado, cada região do corpo responde numa "nota" diferente. Grave de um lado, aguda do outro.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CLARO E ESCURO ============ -->
+<section class="section bg-cream">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Claro e escuro</span>
+      <h2>Por que algumas partes ficam brancas e outras pretas?</h2>
+      <p>Depois do empurrão, cada tecido "volta para o lugar" num ritmo diferente. A gordura volta depressa. A água solta, como a do líquido em volta do cérebro, volta devagar.</p>
+      <p>O aparelho escolhe o momento certo de escutar, e quem estiver respondendo mais forte naquele instante aparece mais claro. Mudando o momento, muda o "filtro" da foto: numa imagem a água fica preta, em outra ela fica branca.</p>
+      <p>É como fotografar uma corrida: dependendo do segundo em que você clica, um corredor ou outro aparece na frente. Esse é o assunto do Capítulo 4.</p>
+    </div>
+    <figure class="fig reveal">
+      <img src="../img/cap01/10-corrida.webp" width="1200" height="900" loading="lazy" alt="Corrida entre três gotas: gordura laranja na frente, músculo azul no meio e água atrás, com câmeras ao longo da pista">
+      <figcaption>A gordura (laranja) dispara na frente, o músculo vem depois e a água fica para trás. Mesma corrida, dois cliques. Cada clique gera uma imagem com contraste diferente.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">A ressonância em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>30 mil×</b><span>mais forte que o campo magnético da Terra, num aparelho comum de 1,5 tesla.</span></div>
+      <div class="stat"><b>64 milhões</b><span>de giros por segundo: o ritmo em que os prótons rodopiam dentro desse aparelho.</span></div>
+      <div class="stat"><b>−269 °C</b><span>é a temperatura do hélio líquido que mantém o ímã funcionando. Apenas 4 graus acima do frio mais extremo que existe.</span></div>
+      <div class="stat"><b>1977</b><span>ano da primeira imagem de ressonância de um corpo humano. Em 2003, a técnica rendeu um Prêmio Nobel.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARAR ============ -->
+<section class="section bg-cream" id="comparar">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Lado a lado</span>
+      <h2>Ressonância, tomografia, raio-X ou ultrassom?</h2>
+      <p>Todos mostram o interior do corpo, mas cada um usa uma "luz" diferente. Nenhum é melhor em tudo: o médico escolhe o certo para cada pergunta.</p>
+    </div>
+    <figure class="fig reveal"><img src="../img/cap01/11-quatro-exames.webp" width="1600" height="900" loading="lazy" alt="Raio-X, tomógrafo, ultrassom e aparelho de ressonância lado a lado"><figcaption>Da esquerda para a direita: raio-X, tomografia, ultrassom e ressonância.</figcaption></figure>
+    <div class="cmp" id="cmp"></div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>As dúvidas que todo mundo tem</h2>
+    <div class="duo2">
+      <figure class="fig reveal"><img src="../img/cap01/12-paciente-tranquilo.webp" width="1100" height="825" loading="lazy" alt="Paciente com protetores de ouvido, tranquila, segurando o botão de chamada durante o exame"><figcaption>Protetor de ouvido contra o barulho e um botão na mão para chamar a equipe a qualquer momento.</figcaption></figure>
+      <figure class="fig reveal"><img src="../img/cap01/13-objetos-metal.webp" width="1000" height="1000" loading="lazy" alt="Bandeja com chaves, moedas, celular, relógio, óculos, cartão, grampos e cinto ao lado de um ímã"><figcaption>Tudo isso fica do lado de fora da sala: o ímã nunca desliga.</figcaption></figure>
+    </div>
+    <div class="quiz myth" id="myths"></div>
+    <p class="micro">Informação educativa. As regras de segurança de cada exame são definidas pela equipe do serviço de imagem.</p>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>O hidrogênio, nosso minúsculo ímã</h2>
+      <p>Agora que você viu o filme inteiro, vamos dar um zoom. Por que um próton age como ímã? E como bilhões deles, apontando para todo lado, viram uma força que o aparelho consegue medir?</p>
+    </div>
+    <a class="pill-next" href="../cap-02/">Capítulo 2 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 1 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="Inter" font-size="${o.fs||13}" font-weight="${o.fw||500}" fill="${o.c||'#5B6C80'}" text-anchor="${o.a||'start'}">${s}</text>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* listas de texto */
+$('goals').innerHTML=['O que é, de verdade, o aparelho de ressonância','Por que a água do corpo é a estrela do exame','Os 4 passos que formam toda imagem','De onde vem aquele barulho todo','Por que a ressonância não usa radiação','Quando ela é escolhida no lugar de outros exames']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['O aparelho é, basicamente, um ímã gigante que nunca desliga.','Cerca de 2 em cada 3 átomos do corpo são hidrogênio, e cada um age como uma bussolinha.','O ímã alinha as bussolinhas; uma onda de rádio as empurra; elas devolvem um sinal.','Uma antena escuta esse sinal e um computador o transforma em imagem.','Ímãs extras dão um "endereço" a cada ponto do corpo, e são eles que fazem o barulho.','Não há radiação ionizante: só ímã e ondas de rádio.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Qual átomo do corpo a ressonância "enxerga" na maior parte dos exames?','<b>O hidrogênio.</b> Ele está na água e na gordura, e o núcleo dele se comporta como uma bussolinha que responde ao ímã e às ondas de rádio.'],
+ ['2. O que causa o barulho alto durante o exame?','<b>As bobinas de gradiente.</b> Elas ligam e desligam muito depressa para dar um "endereço" a cada ponto do corpo, e vibram como um alto-falante.'],
+ ['3. Por que não se pode entrar na sala com objetos de metal, mesmo quando ninguém está fazendo exame?','<b>Porque o ímã nunca desliga.</b> Ele atrai com força objetos que contêm ferro, a qualquer hora do dia.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"A ressonância usa radiação, como o raio-X."','Ela usa um ímã e ondas de rádio, parecidas com as de uma estação de FM. Não há radiação ionizante, a do raio-X e da tomografia.'],
+ ['v','"O ímã continua ligado depois que o exame acaba."','O ímã é feito de fios supercondutores mergulhados em hélio líquido. Ele fica ligado o tempo todo, por anos.'],
+ ['v','"É preciso tirar todo objeto de metal antes de entrar."','Chaves, moedas, grampos e celulares podem ser puxados com força pelo ímã. E cartões de banco podem ser apagados.'],
+ ['m','"Quem tem qualquer implante nunca pode fazer ressonância."','Muitos implantes modernos são compatíveis com o exame. Mas a equipe precisa saber de todos eles antes, para confirmar se é seguro.'],
+ ['m','"O exame dói."','Não se sente nada além do barulho e, às vezes, um leve calor. O mais difícil costuma ser ficar parado.'],
+ ['v','"Ficar imóvel faz diferença na imagem."','Cada imagem leva de segundos a minutos para ser montada. Qualquer movimento borra o resultado, como numa foto de longa exposição.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+$('cmp').innerHTML=[
+ ['Raio-X',1,'Raios X atravessam o corpo','Ossos, pulmões, fraturas','Segundos'],
+ ['Tomografia',1,'Raios X girando em volta do corpo','Emergências, ossos, tórax e abdome','Poucos minutos'],
+ ['Ultrassom',0,'Ondas de som e o eco delas','Gestação, abdome, coração, tempo real','Minutos'],
+ ['Ressonância',0,'Ímã + ondas de rádio','Cérebro, coluna, articulações, músculos e órgãos moles','15 a 45 minutos, em geral']
+].map(([n,r,how,best,time],i)=>`<div class="cmpc ${i===3?'cmpc--rm':''}"><h3>${n}</h3><span class="tag ${r?'tag--yes':'tag--no'}">${r?'Usa radiação ionizante':'Sem radiação ionizante'}</span><dl><div><dt>Como "enxerga"</dt><dd>${how}</dd></div><div><dt>Brilha em</dt><dd>${best}</dd></div><div><dt>Duração típica</dt><dd>${time}</dd></div></dl></div>`).join('');
+
+/* passos */
+const stepImg={on:"img/cap01/05-passo-alinhar.webp",rf:"img/cap01/06-passo-empurrar.webp",listen:"img/cap01/07-passo-escutar.webp",build:"img/cap01/08-passo-montar.webp"};
+const icons={
+ on:`<rect x="20" y="30" width="160" height="90" rx="45" fill="none" stroke="#7FD3D0" stroke-width="6"/>${[50,80,110,140].map(x=>`<line x1="${x}" y1="98" x2="${x}" y2="58" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M${x-7} 64 L${x} 52 L${x+7} 64" fill="#fff"/>`).join('')}`,
+ rf:`${[0,1,2].map(i=>`<path d="M${30+i*18} 75 q10 -${30-i*6} 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#EE6C1E" stroke-width="4" opacity="${1-i*.3}" transform="translate(0 ${i*14-14})"/>`).join('')}<line x1="150" y1="100" x2="178" y2="80" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+ listen:`<path d="M40 110 V60 a20 20 0 0 1 40 0 V110" fill="none" stroke="#7FD3D0" stroke-width="6"/>${[0,1,2].map(i=>`<path d="M${100+i*20} ${50-i*6} a${30+i*14} ${30+i*14} 0 0 1 0 ${56+i*12}" fill="none" stroke="#EE6C1E" stroke-width="4" opacity="${1-i*.25}"/>`).join('')}`,
+ build:`<rect x="45" y="22" width="110" height="80" rx="8" fill="#123259" stroke="#7FD3D0" stroke-width="4"/>${Array.from({length:20},(_,i)=>`<rect x="${55+(i%5)*18}" y="${32+Math.floor(i/5)*16}" width="16" height="14" fill="#fff" opacity="${[.2,.5,.8,.5,.2,.5,.9,1,.9,.5,.5,.9,1,.9,.5,.2,.5,.8,.5,.2][i]}"/>`).join('')}<rect x="85" y="104" width="30" height="10" fill="#7FD3D0"/><rect x="65" y="114" width="70" height="6" rx="3" fill="#7FD3D0"/>`
+};
+$('steps').innerHTML=[
+ ['on','Passo 1','Alinhar','O ímã gigante faz uma parte das bussolinhas do corpo apontar na mesma direção, como soldados em fila.'],
+ ['rf','Passo 2','Empurrar','Uma onda de rádio, na frequência certa, dá um "empurrão" nas bussolinhas e as tira da fila por um instante.'],
+ ['listen','Passo 3','Escutar','Ao voltar para a fila, as bussolinhas emitem um sinal de rádio fraquinho. Uma antena perto do corpo capta esse "eco".'],
+ ['build','Passo 4','Montar','Um computador junta milhares desses ecos e calcula quanto sinal veio de cada ponto. O resultado é a imagem.']
+].map(([k,n,h,p])=>`<div class="step reveal"><div class="step__art">${stepImg[k]?`<img src="${stepImg[k]}" width="800" height="600" loading="lazy" alt="">`:`<svg viewBox="0 0 200 140" aria-hidden="true">${icons[k]}</svg>`}</div><div class="step__body"><span class="step__n">${n}</span><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+
+/* laboratório das bussolinhas */
+{
+  const svg=$('field'),scope=$('scope');
+  const cols=10,rows=5,arrows=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    arrows.push({x:60+c*58,y:62+r*64,rnd:Math.random()*Math.PI*2,ph:Math.random()*Math.PI*2,sp:(Math.random()-.5),a:Math.random()*Math.PI*2});
+  }
+  svg.innerHTML=`<defs><marker id="tip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+  <g id="magnet" opacity="0"><rect x="0" y="0" width="640" height="10" fill="#0E7C7B"/><rect x="0" y="370" width="640" height="10" fill="#0E7C7B"/>
+  ${[100,320,540].map(x=>`<path d="M${x} 360 V22" stroke="#7FD3D0" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 8"/>`).join('')}</g>
+  <g id="rfw" opacity="0">${[0,1,2,3].map(i=>`<path d="M-20 ${70+i*80} q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#EE6C1E" stroke-opacity=".35" stroke-width="3"/>`).join('')}</g>
+  ${arrows.map((a,i)=>`<g id="a${i}" transform="translate(${a.x} ${a.y})"><circle r="5" fill="#EE6C1E"/><line x1="0" y1="0" x2="0" y2="-22" stroke="#fff" stroke-width="3.5" stroke-linecap="round" marker-end="url(#tip)"/></g>`).join('')}`;
+  const els=arrows.map((_,i)=>$('a'+i)),mag=$('magnet'),rfw=$('rfw');
+  const texts={
+    off:['Antes do exame','Sem o ímã, cada bussolinha aponta para um lado. Elas se anulam e o corpo não tem "direção" nenhuma.'],
+    on:['1. O ímã alinha','Dentro do aparelho, as bussolinhas se organizam e apontam na direção do ímã, balançando de leve como piões.'],
+    rf:['2. A onda de rádio empurra','O pulso de rádio deita as bussolinhas, que passam a girar juntas, todas no mesmo ritmo. É agora que surge o sinal.'],
+    relax:['3. Elas voltam e "cantam"','Sem o rádio, as bussolinhas voltam aos poucos para a fila e perdem o compasso. Enquanto isso, a antena capta um sinal que vai sumindo.']
+  };
+  let state='off',t0=performance.now(),amp=0,phase=0,trace=[];
+  const btns=[...document.querySelectorAll('[data-s]')];
+  function set(s){state=s;t0=performance.now();$('stTitle').textContent=texts[s][0];$('stText').textContent=texts[s][1];
+    btns.forEach(b=>b.toggleAttribute('aria-current',false));const b=btns.find(b=>b.dataset.s===s);if(s!=='off')b.setAttribute('aria-current','step');
+    if(reduce)frame(performance.now());}
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.s)));
+  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  function frame(now){
+    const t=now/1000,dt=(now-t0)/1000;
+    mag.setAttribute('opacity',state==='off'?0:1);
+    rfw.setAttribute('opacity',state==='rf'?1:0);
+    let target_amp=0;
+    const fdt=Math.min(.05,(now-(frame.last||now))/1000);frame.last=now;
+    arrows.forEach((a,i)=>{
+      if(state==='relax'){
+        const w=2.2*(1+a.sp*.7)*Math.exp(-dt/1.6);
+        a.a+=w*(reduce?0:fdt);
+        if(w<.6||reduce)a.a+=wrap(.14*Math.sin(t*3+a.ph)-a.a)*(reduce?1:.06);
+      }else{
+        let tg;
+        if(state==='off')tg=a.rnd;
+        else if(state==='on')tg=.14*Math.sin(t*3+a.ph);
+        else tg=Math.PI/2+t*2.2;
+        a.a=a.a+wrap(tg-a.a)*(reduce?1:(state==='rf'?.35:.08));
+      }
+      els[i].setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${(a.a*180/Math.PI).toFixed(1)})`);
+    });
+    if(state==='rf')target_amp=1;
+    else if(state==='relax')target_amp=Math.exp(-dt/1.4);
+    amp+=(target_amp-amp)*.2;phase+=.5;
+    trace.push(amp*Math.sin(phase));if(trace.length>150)trace.shift();
+    scope.innerHTML=`<line x1="0" y1="45" x2="300" y2="45" stroke="#EDF1F5" stroke-width="2"/><path d="${trace.map((v,i)=>(i?'L':'M')+(i*2)+' '+(45-v*36).toFixed(1)).join('')}" fill="none" stroke="#EE6C1E" stroke-width="2.5"/>`;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  set('off');
+  if(!reduce)requestAnimationFrame(frame);else frame(performance.now());
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

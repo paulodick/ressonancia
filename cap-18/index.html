@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 18 · Por dentro do aparelho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: aparelho em vista explodida
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#ima">O ímã</a>
+      <a href="#gradientes">Os gradientes</a>
+      <a href="#radio">As antenas</a>
+      <a href="#sala">A sala</a>
+      <a href="#lab">Experimente</a>
+      <a href="#tipos">Tipos de aparelho</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 18</span><span class="chip chip--teal">Parte 5 · Na vida real</span></div>
+      <h1>Por dentro do aparelho</h1>
+      <p class="opener__sub">O ímã que nunca desliga, o frio extremo, as bobinas do barulho e a sala que bloqueia o rádio</p>
+      <p class="opener__lead">Por fora, o aparelho parece um grande anel branco com uma mesa. Por dentro, ele é como uma <strong style="color:#fff">cebola</strong>, feita de camadas, cada uma com um trabalho. Você já conhece todas elas pelo nome: o ímã, os gradientes, as ondas de rádio, as antenas. Agora vamos abrir o aparelho e ver <strong style="color:#fff">onde cada uma mora</strong>.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: aparelho de ressonância em vista explodida, com camadas separadas">
+      <img src="../img/cap18/01-abertura.webp" alt="Aparelho de ressonância em vista explodida, com anéis concêntricos separados e flutuando" width="1242" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O ÍMÃ ============ -->
+<section class="section" id="ima">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">A camada mais forte</span>
+      <h2>O ímã que <span class="hl">nunca desliga</span></h2>
+      <p>O ímã principal não é uma pedra de ímã. É uma bobina enorme de fio especial, enrolada em volta do tubo. Quando a eletricidade passa por ela, cria o campo magnético. Num aparelho de 1,5 tesla, ele é cerca de <strong>30 mil vezes</strong> mais forte que o da Terra.</p>
+      <p>Para não gastar uma fortuna de energia, esse fio é mantido a <strong>−269 °C</strong>, mergulhado em <strong>hélio líquido</strong>. Nesse frio, o fio vira <strong>supercondutor</strong>: a corrente corre sem nenhuma perda. Uma vez ligada, ela fica girando sozinha por anos. Por isso o ímã <strong>nunca desliga</strong>, nem à noite, nem nos fins de semana.</p>
+      <p>Funciona como uma <strong>geladeira gigante</strong>: um compressor trabalha o tempo todo para manter o hélio frio. É ele que faz aquele "tuc, tuc" suave que se ouve na sala mesmo sem exame.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap18/02-ima.webp" alt="Corte de um anel de vidro mostrando bobinas metálicas mergulhadas num banho azulado e gelado" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="Corte do ímã: fio supercondutor dentro de um banho de hélio líquido, envolto por isolamento"></svg>
+        <figcaption>O fio do ímã fica num banho de hélio líquido, protegido por camadas de isolamento, como uma garrafa térmica.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRADIENTES ============ -->
+<section class="section bg-cream" id="gradientes">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">As camadas do barulho</span>
+      <h2>Os gradientes: <span class="or">três bobinas e um alto-falante</span></h2>
+      <p>Por dentro do ímã fica um tubo com as <strong>bobinas de gradiente</strong>, as responsáveis pelo endereço de cada ponto, do capítulo 7. São três: uma para a altura, uma para a largura e uma para o comprimento do corpo.</p>
+      <p>Elas são ligadas e desligadas milhares de vezes por segundo, com correntes enormes. Cada vez que isso acontece, dentro do ímã forte, elas levam um <strong>tranco</strong>. O tubo vibra como o cone de um <strong>alto-falante</strong>, e é daí que vem o barulho do exame.</p>
+      <p>Cada receita tem o seu ritmo de liga e desliga. Por isso o som muda a cada etapa: batidas, zumbidos, rajadas. O protetor de ouvido não é opcional: em algumas etapas, o barulho passa dos 100 decibéis, como um show de rock.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap18/03-gradientes.webp" alt="Tubo de vidro com três conjuntos de bobinas em cores diferentes, vibrando e emitindo ondas sonoras" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="Três bobinas de gradiente, uma para cada direção, e o tubo vibrando como um alto-falante"></svg>
+        <figcaption>Três bobinas, três direções. Cada liga e desliga dá um tranco no tubo, que vibra como um alto-falante.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÁDIO ============ -->
+<section class="section" id="radio">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Quem fala e quem escuta</span>
+      <h2>As antenas: <span class="hl">uma grande para falar, várias pequenas para ouvir</span></h2>
+      <p>A camada mais interna do tubo, logo atrás da capa de plástico, esconde uma grande antena: a <strong>bobina de corpo</strong>. É ela que manda os empurrões de rádio, do capítulo 3.</p>
+      <p>Para escutar o eco, que é fraquinho, o melhor é ficar <strong>bem perto</strong>. Por isso a equipe coloca sobre a parte examinada uma bobina de superfície: o capacete da cabeça, a "concha" do joelho, a manta leve sobre a barriga. Dentro delas estão as várias antenas do capítulo 13, trabalhando em equipe.</p>
+      <p>É como numa orquestra: um maestro dá o sinal para todos, e microfones espalhados perto de cada músico captam o som com nitidez.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap18/04-antenas.webp" alt="Bobinas de superfície de vidro em forma de capacete, concha de joelho e manta, com pequenas antenas internas acesas" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig3" role="img" aria-label="Bobina de corpo que transmite e bobinas de superfície que recebem perto do corpo"></svg>
+        <figcaption>A bobina de corpo fala; as bobinas de superfície, bem perto do corpo, escutam.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SALA ============ -->
+<section class="section bg-cream" id="sala">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Uma caixa contra interferências</span>
+      <h2>A sala que <span class="or">bloqueia o rádio</span></h2>
+      <p>O eco dos prótons é uma onda de rádio muito fraca, na mesma faixa das rádios FM. Qualquer celular, lâmpada ou motor por perto faria mais barulho que ele. Por isso a sala do exame é uma grande <strong>caixa de metal</strong> escondida nas paredes, no teto e no chão: uma <strong>gaiola de Faraday</strong>.</p>
+      <p>A porta tem bordas de contato metálicas e a janela tem uma tela fininha de metal entre os vidros. Com a porta fechada, as ondas de fora não entram. Se ela ficar aberta, aparecem listras na imagem, que você vai conhecer no capítulo 19.</p>
+      <p>Ao lado, numa sala técnica, ficam os armários de eletrônica, os amplificadores e o computador que monta as imagens. E na sala de comando, a equipe acompanha tudo pela janela e pelo interfone.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap18/05-sala.webp" alt="Sala de exame vista em corte, com uma rede metálica fina dentro das paredes bloqueando ondas que vêm de fora" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig4" role="img" aria-label="Planta da área: sala do exame blindada, sala de comando e sala técnica"></svg>
+        <figcaption>Três salas: a do exame, blindada; a de comando; e a técnica, com os armários e o computador.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Abra o aparelho</h2>
+      <p>Toque em cada camada para acendê-la e descobrir o que ela faz. As camadas estão do lado de fora para dentro, até chegar ao paciente.</p>
+    </div>
+    <div class="lab">
+      <div class="presets" role="group" aria-label="Escolha a camada" id="layers"></div>
+      <div class="lab__grid">
+        <div class="kpanel"><span class="kpanel__t">O aparelho em corte</span><svg id="cut" viewBox="0 0 360 300" style="width:100%;display:block;background:#0B2545;border-radius:12px" aria-label="Corte do aparelho com a camada escolhida acesa"></svg></div>
+        <div class="prose" style="align-self:center"><h3 id="lT" style="margin:0 0 8px"></h3><p id="lD" style="margin:0"></p></div>
+      </div>
+      <p class="micro">Desenho esquemático, fora de escala.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIPOS ============ -->
+<section class="section bg-cream" id="tipos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Na vida real</span>
+      <h2>Nem todo aparelho <span class="hl">é igual</span></h2>
+      <p>Você pode ouvir falar em aparelho fechado, aberto, de 1,5 ou de 3 tesla. Cada um tem vantagens, e a escolha depende do exame e do paciente.</p>
+    </div>
+    <figure class="picfig reveal"><img class="pic" src="../img/cap18/06-tipos.webp" alt="Três aparelhos lado a lado: um fechado de tubo largo, um aberto em forma de C e um fechado mais robusto" width="1242" height="698" loading="lazy" decoding="async"></figure>
+    <div class="cards3">
+      <div class="card reveal"><span class="n">1</span><h3>Fechado de 1,5 tesla</h3><p>O mais comum no mundo. Equilíbrio entre qualidade, rapidez e conforto. Os modelos modernos têm tubo mais largo, de 70 cm, e mais curto.</p></div>
+      <div class="card reveal"><span class="n">2</span><h3>Fechado de 3 tesla</h3><p>Ímã duas vezes mais forte: mais sinal, imagens mais nítidas e exames mais rápidos. Brilha no cérebro, nas articulações e na próstata. Pode ser mais barulhento.</p></div>
+      <div class="card reveal"><span class="n">3</span><h3>Aberto</h3><p>Ímã em forma de sanduíche, com laterais livres. Mais confortável para quem tem medo de lugar fechado ou para pessoas maiores. Em geral, o ímã é mais fraco e o exame demora mais.</p></div>
+    </div>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap18/07-sempre-ligado.webp" alt="Sala de ressonância vazia à noite, com o anel turquesa do aparelho ainda brilhando suavemente" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Na prática: o ímã não dorme</h3>
+        <p>Mesmo com a sala vazia e as luzes apagadas, o ímã continua ligado com força total. Por isso as regras de segurança valem sempre: nenhum objeto de metal entra na sala, nem para uma limpeza rápida.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap18/08-conforto.webp" alt="Paciente entrando com os pés primeiro num aparelho de tubo largo e bem iluminado, com fones e expressão tranquila" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>Na prática: menos aperto</h3>
+        <p>Se você tem medo de lugares fechados, vale perguntar se a clínica tem aparelho de tubo largo ou aberto. Em muitos exames, como os de joelho e pé, você entra com os pés primeiro e a cabeça fica do lado de fora.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">O aparelho em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>−269 °C</b><span>é a temperatura do hélio líquido que mantém o ímã supercondutor.</span></div>
+      <div class="stat"><b>30 mil ×</b><span>mais forte que o campo da Terra é um ímã de 1,5 tesla.</span></div>
+      <div class="stat"><b>~5 t</b><span>é o peso aproximado de um aparelho de 1,5 tesla, como um caminhão pequeno.</span></div>
+      <div class="stat"><b>até ~110 dB</b><span>pode chegar o barulho de algumas etapas, como num show de rock.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap18/09-mitos.webp" alt="Técnico de jaleco, de costas, na sala técnica ao lado de armários de eletrônica e de um tanque com o símbolo de frio" width="932" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ PRÓXIMO ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Próximo capítulo</span>
+      <h2>Quando a imagem engana</h2>
+      <p>Fantasmas, buracos pretos, imagens dobradas e listras misteriosas. Conheça as pegadinhas da ressonância e aprenda a reconhecê-las.</p>
+    </div>
+    <a class="pill-next" href="../cap-19/">Capítulo 19 <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 18 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const F='font-family="Inter"';
+
+/* textos */
+$('goals').innerHTML=['Como é feito o ímã principal e por que ele nunca desliga','Para que serve o hélio líquido','De onde vem o barulho do exame','Qual antena manda o rádio e quais escutam o eco','Por que a sala do exame é blindada','As diferenças entre aparelhos fechados, abertos, de 1,5 e de 3 tesla']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['O ímã principal é uma bobina supercondutora, mergulhada em hélio líquido a −269 °C.','Supercondutora, a corrente gira sem perdas: o ímã nunca desliga.','As bobinas de gradiente levam trancos a cada liga e desliga e vibram como alto-falantes: é o barulho.','A bobina de corpo manda o rádio; as bobinas de superfície, perto do corpo, escutam o eco.','A sala é uma gaiola de Faraday que impede a entrada de ondas de rádio de fora.','Aparelhos fechados, abertos, de 1,5 e de 3 tesla têm usos e vantagens diferentes.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Por que o ímã da ressonância continua ligado à noite?','<b>Porque é supercondutor.</b> A corrente gira sem perdas e fica ligada por anos.'],
+ ['2. De onde vem o barulho do exame?','<b>Das bobinas de gradiente</b>, que vibram a cada liga e desliga dentro do ímã forte.'],
+ ['3. Por que a porta da sala precisa ficar fechada durante o exame?','<b>Para bloquear ondas de rádio de fora</b>, que estragariam a imagem com listras.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"O aparelho só vira ímã quando o exame começa."','O ímã principal fica ligado o tempo todo. O que liga e desliga durante o exame são os gradientes e o rádio.'],
+ ['v','"O barulho vem de peças que vibram dentro do aparelho."','As bobinas de gradiente levam trancos a cada mudança de corrente e vibram como alto-falantes.'],
+ ['m','"Aparelho aberto sempre faz imagens melhores."','O aberto é mais confortável, mas costuma ter ímã mais fraco. O fechado de 3 tesla dá, em geral, as imagens mais nítidas.'],
+ ['v','"A sala de ressonância tem uma gaiola de metal escondida nas paredes."','É a gaiola de Faraday, que bloqueia as ondas de rádio de fora.'],
+ ['m','"O hélio líquido fica em contato com o paciente."','O hélio fica num tanque fechado e isolado, longe do paciente, dentro da carcaça do ímã.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* figura 1 */
+{
+  let g=`<rect x="40" y="40" width="440" height="200" rx="30" fill="#E8F2F6" stroke="#C9D3DE" stroke-width="2"/><text x="60" y="30" ${F} font-size="12" font-weight="700" fill="#5B6C80">isolamento a vácuo (como uma garrafa térmica)</text>`;
+  g+=`<rect x="80" y="70" width="360" height="140" rx="22" fill="#BFE3F2" stroke="#7FB8D0" stroke-width="2"/><text x="100" y="92" ${F} font-size="12.5" font-weight="800" fill="#2C6F8E">hélio líquido · −269 °C</text>`;
+  for(let k=0;k<10;k++)g+=`<rect x="${110+k*32}" y="110" width="20" height="80" rx="6" fill="#B87333" stroke="#7A4A1E" stroke-width="1.5"/>`;
+  g+=`<text x="260" y="268" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0B2545">fio supercondutor: a corrente gira sem perdas</text>`;
+  for(let k=0;k<6;k++)g+=`<circle cx="${130+k*55}" cy="${200}" r="3" fill="#fff" opacity=".8"/>`;
+  $('fig1').innerHTML=g;
+}
+
+/* figura 2 */
+{
+  let g='';
+  const cols=['#0E7C7B','#EE6C1E','#3B6FA0'];const lbl=['altura','largura','comprimento'];
+  for(let k=0;k<3;k++){const x=40+k*150;g+=`<ellipse cx="${x+60}" cy="110" rx="50" ry="70" fill="none" stroke="${cols[k]}" stroke-width="8" ${k===1?'transform="rotate(90 '+(x+60)+' 110)"':''}/>`;
+    if(k===2){g+=`<ellipse cx="${x+60}" cy="110" rx="18" ry="70" fill="none" stroke="${cols[k]}" stroke-width="6"/>`}
+    g+=`<text x="${x+60}" y="210" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="${cols[k]}">${lbl[k]}</text>`}
+  for(let k=0;k<3;k++)g+=`<path d="M${236-k*14} ${250-k*6} Q260 ${228-k*14} ${284+k*14} ${250-k*6}" fill="none" stroke="#5B6C80" stroke-width="2.5" opacity="${1-k*.25}"/>`;
+  g+=`<text x="260" y="280" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">cada liga e desliga: um tranco, um som</text>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3 */
+{
+  let g=`<circle cx="150" cy="150" r="120" fill="none" stroke="#3FAFAE" stroke-width="10"/><text x="150" y="20" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0E7C7B">bobina de corpo: fala</text>`;
+  for(let k=0;k<5;k++)g+=`<circle cx="150" cy="150" r="${40+k*16}" fill="none" stroke="#EE6C1E" stroke-opacity="${.5-k*.08}" stroke-width="2"/>`;
+  g+=`<ellipse cx="150" cy="160" rx="62" ry="40" fill="#F4C9AE"/><path d="M88 150 Q150 96 212 150" fill="none" stroke="#0E7C7B" stroke-width="9" stroke-linecap="round"/>`;
+  for(let k=0;k<4;k++)g+=`<rect x="${102+k*26}" y="${112+Math.abs(k-1.5)*8}" width="14" height="10" rx="3" fill="#7FD3D0" stroke="#0E7C7B"/>`;
+  g+=`<text x="310" y="120" ${F} font-size="12.5" font-weight="800" fill="#0E7C7B">bobina de superfície:</text><text x="310" y="138" ${F} font-size="12.5" font-weight="800" fill="#0E7C7B">escuta de pertinho</text><path d="M300 130 H222" stroke="#0E7C7B" stroke-width="2" stroke-dasharray="4 4"/>`;
+  g+=`<text x="310" y="200" ${F} font-size="12" fill="#5B6C80">várias antenas pequenas</text><text x="310" y="216" ${F} font-size="12" fill="#5B6C80">trabalhando em equipe</text>`;
+  $('fig3').innerHTML=g;
+}
+
+/* figura 4 */
+{
+  let g=`<rect x="20" y="30" width="300" height="220" rx="8" fill="#E8F2F6" stroke="#B87333" stroke-width="6"/>`;
+  g+=`<rect x="110" y="90" width="120" height="100" rx="40" fill="#fff" stroke="#3FAFAE" stroke-width="4"/><circle cx="170" cy="140" r="28" fill="#0B2545"/><rect x="230" y="128" width="70" height="24" rx="6" fill="#D9E2EA"/>`;
+  g+=`<text x="170" y="236" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0B2545">sala do exame (blindada)</text>`;
+  g+=`<rect x="330" y="30" width="170" height="120" rx="8" fill="#FFF4EC" stroke="#C9D3DE" stroke-width="2"/><rect x="314" y="70" width="22" height="40" fill="#BFE3F2" stroke="#B87333" stroke-width="2"/><text x="415" y="96" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#D75B10">comando</text><text x="415" y="114" text-anchor="middle" ${F} font-size="11" fill="#5B6C80">janela com tela de metal</text>`;
+  g+=`<rect x="330" y="160" width="170" height="90" rx="8" fill="#F1F4F7" stroke="#C9D3DE" stroke-width="2"/>`;
+  for(let k=0;k<4;k++)g+=`<rect x="${346+k*38}" y="176" width="28" height="56" rx="4" fill="#5B6C80"/>`;
+  g+=`<text x="415" y="270" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0B2545">sala técnica</text>`;
+  for(let k=0;k<5;k++){const y=50+k*40;g+=`<path d="M0 ${y} q5 -6 10 0 q5 6 10 0" fill="none" stroke="#EE6C1E" stroke-width="2" opacity=".7"/>`}
+  $('fig4').innerHTML=g;
+}
+
+/* laboratório: camadas */
+{
+  const L=[
+    ['capa','Capa externa','#D9E2EA',150,'A carcaça branca que você vê. Esconde tudo e abafa um pouco o barulho. Ali ficam também a luz, o ventilador e o interfone.'],
+    ['ima','Ímã supercondutor','#B87333',130,'A bobina enorme que cria o campo magnético forte, mergulhada em hélio líquido a −269 °C. Fica ligada o tempo todo, por anos.'],
+    ['shim','Bobinas de ajuste','#9C7BC0',112,'Pequenas bobinas que corrigem imperfeições e deixam o ímã o mais uniforme possível. São ajustadas para cada paciente no início do exame.'],
+    ['grad','Bobinas de gradiente','#EE6C1E',98,'Três bobinas, uma para cada direção, que dão o endereço de cada ponto. São elas que vibram e fazem o barulho.'],
+    ['corpo','Bobina de corpo','#3FAFAE',84,'A grande antena que manda os empurrões de rádio. Fica logo atrás da capa de plástico do tubo.'],
+    ['sup','Bobina de superfície','#7FD3D0',62,'A antena colocada sobre a parte examinada, bem perto do corpo, para escutar o eco com nitidez.'],
+    ['pac','Paciente e mesa','#F4C9AE',46,'No centro de tudo, deitado na mesa que desliza para dentro do tubo. Exatamente no meio fica o ponto em que o ímã é mais uniforme.']];
+  let cur=1;const box=$('layers');
+  function buttons(){box.innerHTML=L.map((l,i)=>`<button class="btn ${i===cur?'btn--3':'btn--ghost'}" data-i="${i}" aria-pressed="${i===cur}">${l[1]}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;buttons();draw()}))}
+  function draw(){
+    let g='';const cx=180,cy=145;
+    L.forEach((l,i)=>{const r=l[3]*.82,on=i===cur;
+      if(l[0]==='pac'){g+=`<ellipse cx="${cx}" cy="${cy+8}" rx="${r}" ry="${r*.62}" fill="${l[2]}" opacity="${on?1:.35}"/><rect x="${cx-r-10}" y="${cy+30}" width="${2*r+20}" height="10" rx="4" fill="#D9E2EA" opacity="${on?1:.35}"/>`;return}
+      if(l[0]==='sup'){g+=`<path d="M${cx-r} ${cy} A${r} ${r*.8} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="${l[2]}" stroke-width="${on?10:6}" stroke-linecap="round" opacity="${on?1:.35}"/>`;return}
+      g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${l[2]}" stroke-width="${on?14:9}" opacity="${on?1:.3}"/>`;
+      if(on)g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${l[2]}" stroke-width="22" opacity=".18"/>`});
+    g+=`<text x="${cx}" y="292" text-anchor="middle" ${F} font-size="12" font-weight="700" fill="#7FD3D0">do lado de fora para dentro</text>`;
+    $('cut').innerHTML=g;$('lT').textContent=L[cur][1];$('lD').textContent=L[cur][4];
+  }
+  buttons();draw();
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>

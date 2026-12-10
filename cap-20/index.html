@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. 20 · Segurança em primeiro lugar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: professor animado, frases curtas, analogias do dia a dia
+   IDEA: um capítulo de livro ilustrado que se comporta como um laboratório de bolso
+   PICTURE: aparelho envolto por um escudo de luz
+   COLOUR and TYPE: identidade do template do Paulo (navy, teal, laranja, creme; Source Serif 4 + Inter)
+   LAYOUT: abertura navy em tela cheia, seções alternando branco e creme, caixas de destaque */
+:root{
+  color-scheme:light;
+  --navy:#0B2545;--navy-2:#123259;--navy-3:#071B33;
+  --teal:#0E7C7B;--teal-2:#12879B;--teal-soft:#E6F2F2;
+  --orange:#EE6C1E;--orange-2:#D75B10;--orange-soft:#FDEFE5;
+  --cream:#FAF6EF;--cream-2:#F3EDE2;
+  --ink:#0B2545;--muted:#5B6C80;--line:rgba(11,37,69,.10);
+  --sky:#5DA9E9;
+  --shadow:0 10px 30px -18px rgba(11,37,69,.45);
+  --shadow-lg:0 24px 60px -32px rgba(11,37,69,.55);
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.04}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:720px}
+.section{padding-block:clamp(52px,7vw,84px)}
+.bg-cream{background:var(--cream)}
+.prose{display:flex;flex-direction:column;gap:18px}
+.prose p{color:#24384F}
+.prose strong{color:var(--navy)}
+.eyebrow{display:inline-block;align-self:flex-start;background:var(--teal-soft);color:var(--teal);font-size:.7rem;font-weight:700;
+letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hl{color:var(--teal)}
+.or{color:var(--orange-2)}
+.micro{font-size:.82rem;color:var(--muted)}
+
+/* barra do livro */
+.bookbar{position:sticky;top:0;z-index:20;background:rgba(7,27,51,.96);backdrop-filter:blur(6px);color:#DCE7F1}
+.bookbar__in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{font-family:var(--serif);font-weight:700;font-size:1rem;color:#fff;white-space:nowrap}
+.logo b{color:#7FD3D0}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc a{flex:none;font-size:.78rem;font-weight:600;color:#B9CBDC;text-decoration:none;padding:6px 11px;border-radius:999px}
+.toc a:hover{background:rgba(255,255,255,.08);color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0}
+@media(max-width:700px){.toc{display:none}}
+
+/* abertura */
+.opener{background:radial-gradient(120% 90% at 85% 20%,#163E6B 0%,var(--navy) 45%,var(--navy-3) 100%);color:#DCE7F1;overflow:hidden}
+.opener__grid{display:grid;gap:30px;align-items:center;padding-block:clamp(40px,7vw,90px)}
+.opener h1{color:#fff}
+.opener .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip--teal{background:rgba(127,211,208,.14);color:#7FD3D0}
+.chip--orange{background:var(--orange);color:#fff}
+.opener__sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:#BFD6E4}
+.opener__lead{font-size:1.06rem;color:#C9D8E6;max-width:56ch}
+.opener__art{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.opener__art svg{width:100%;height:100%;overflow:visible}
+.opener__art img{width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 44px rgba(11,37,69,.14)}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+@media(min-width:900px){.opener__grid{grid-template-columns:1.05fr .95fr}}
+
+/* caixas */
+.goals{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem;font-weight:500;box-shadow:0 8px 20px -20px rgba(11,37,69,.5)}
+.chk{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){.goals{grid-template-columns:1fr 1fr}}
+
+.split{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}.split--rev>:first-child{order:2}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.card p{color:var(--muted);font-size:.95rem}
+.duo{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.badge{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:#fff;flex:none}
+.badge--t1{background:linear-gradient(160deg,#12879B,#0E7C7B)}
+.badge--t2{background:linear-gradient(160deg,#F2792B,#DD5F12)}
+.card__top{display:flex;gap:14px;align-items:center}
+.card__top small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.box{border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.box p{font-size:.96rem}
+.box--tip{background:var(--teal-soft);border:1px solid rgba(14,124,123,.18)}
+.box--tip h3{color:var(--teal)}
+.box--warm{background:var(--orange-soft);border:1px solid rgba(238,108,30,.22)}
+.box--warm h3{color:var(--orange-2)}
+.box--navy{background:var(--navy);color:#DCE7F1}
+.box--navy h3{color:#fff}
+.box--navy p{color:#C9D8E6}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.quote{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.35;color:var(--navy);border-left:4px solid var(--orange);padding:4px 0 4px 22px}
+
+.fig{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.86rem;color:var(--muted);padding:12px 4px 2px;line-height:1.5}
+figure{margin:0}
+
+.rule-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rule-num b{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--teal)}
+.rule-num.o b{color:var(--orange-2)}
+.rule-num span{font-size:.95rem;color:var(--muted);max-width:30ch}
+
+/* laboratório */
+.lab{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible,.slider:focus-visible,summary:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.lab__grid{display:grid;gap:22px}
+@media(min-width:900px){.lab__grid{grid-template-columns:1.5fr 1fr}}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange-2);white-space:nowrap}
+.slider{width:100%;accent-color:var(--orange);height:32px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.meter__bar{height:14px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.lab__note{font-size:.92rem;color:#24384F;background:var(--cream);border-radius:12px;padding:14px 16px}
+
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tbl .bar{height:8px;border-radius:99px;min-width:4px}
+.tbl th.n{text-align:right}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 10px;box-shadow:var(--shadow);overflow-x:auto}
+@media(max-width:600px){.tbl .barcol{display:none}}
+
+/* cérebros */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.88rem;color:#B9CBDC}
+
+/* resumo e quiz */
+.summary{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.summary{grid-template-columns:1fr 1fr}}
+.summary li{list-style:none;display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;font-size:.95rem;color:#DCE7F1}
+.summary ul{margin:0;padding:0;display:contents}
+.summary .chk{background:#7FD3D0;color:var(--navy)}
+.quiz{display:flex;flex-direction:column;gap:12px;max-width:820px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -24px rgba(11,37,69,.6)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-weight:600;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+.chev{width:18px;height:18px;flex:none;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+details p b{color:var(--teal)}
+
+.next{background:var(--navy);color:#DCE7F1}
+.next__in{display:grid;gap:20px;align-items:center}
+@media(min-width:800px){.next__in{grid-template-columns:1fr auto}}
+.next h2{color:#fff}
+.next p{color:#B9CBDC}
+.pill-next{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,#F2792B,#DD5F12);color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:14px;text-decoration:none}
+.foot{background:var(--navy-3);color:rgba(234,241,247,.6);font-size:.78rem;text-align:center;padding:18px 20px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#spinDot{display:none}}
+@media print{.bookbar,.lab .tabs,.ctrl{display:none}.reveal{opacity:1;transform:none}}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 1 */
+.lab__stage{position:relative;background:radial-gradient(120% 120% at 50% 0%,#163E6B,var(--navy-3));border-radius:18px;overflow:hidden;align-self:start}
+.lab__stage svg{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 .9rem var(--sans);border:0;border-radius:12px;padding:13px 18px;min-height:46px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.btn-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:rgba(255,255,255,.22)}
+.btn--1{background:var(--teal);color:#fff}
+.btn--2{background:var(--orange);color:#fff}
+.btn--3{background:var(--navy);color:#fff}
+.btn--ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn[aria-current=step]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--orange)}
+.stateBox{background:var(--cream);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stateBox b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.stateBox p{font-size:.95rem;color:#24384F}
+.steps4{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:st}
+@media(min-width:640px){.steps4{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.step__art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--navy)}
+.step__art svg{width:82%;height:82%}
+.step__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.step__n{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
+.step p{font-size:.93rem;color:var(--muted)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1;color:#7FD3D0;white-space:nowrap}
+.stat span{font-size:.9rem;color:#C9D8E6;line-height:1.45}
+.cmp{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cmp{grid-template-columns:repeat(4,1fr)}}
+.cmpc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.cmpc--rm{border:2px solid var(--teal);box-shadow:var(--shadow-lg)}
+.cmpc h3{font-size:1.1rem}
+.cmpc dl{margin:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.cmpc dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cmpc dd{margin:0;color:var(--navy);font-weight:500}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.tag--no{background:var(--teal-soft);color:var(--teal)}
+.tag--yes{background:var(--orange-soft);color:var(--orange-2)}
+.myth summary .mv{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.mv--m{background:var(--orange-soft);color:var(--orange-2)}
+.mv--v{background:var(--teal-soft);color:var(--teal)}
+.qq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+
+<style>
+/* complementos do capítulo 4 (versão leiga) */
+.brains{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:640px){.brains{grid-template-columns:1fr 1fr}}
+.brain{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#DCE7F1}
+.brain svg{width:100%;max-width:320px;margin:0 auto;height:auto;display:block}
+.brain h3{color:#fff;font-size:1.05rem}
+.brain p{font-size:.9rem;color:#B9CBDC}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:700 .9rem var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab:focus-visible{outline:3px solid var(--teal-2);outline-offset:3px}
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.meter__bar{height:16px;border-radius:99px;background:#EDF1F5;overflow:hidden}
+.meter__bar i{display:block;height:100%;border-radius:99px;transition:width .15s ease}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.chart{position:relative;height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+<style>
+/* complementos do capítulo 7 */
+.opener__art svg{width:100%;height:100%}
+.box .pic{margin:4px 0 14px;border-radius:14px;box-shadow:none}
+.picfig{margin:0;display:flex;flex-direction:column;gap:10px}
+.picfig figcaption{font-size:.9rem;color:#5B6C80}
+.box.box--pic{display:grid;gap:6px 26px;align-items:center}
+.box.box--pic .pic{margin:0}
+.figstack{display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.box.box--pic{grid-template-columns:320px 1fr}.box.box--pic .pic{grid-row:span 2}}
+.addr{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.addr{grid-template-columns:repeat(3,1fr)}}
+.addr .card h3{font-size:1.1rem}
+.addr .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--teal)}
+.addr .card:nth-child(2) .n{color:var(--orange-2)}
+.addr .card:nth-child(3) .n{color:var(--navy)}
+.lab7{display:grid;gap:22px}
+@media(min-width:900px){.lab7{grid-template-columns:.85fr 1.15fr;align-items:start}}
+.bodybox{background:var(--navy-3);border-radius:18px;padding:16px;display:flex;justify-content:center}
+.bodybox svg{width:100%;max-width:340px;height:auto}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--orange)}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.readout div{background:var(--cream);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.readout small{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+.lab8{display:grid;gap:16px;grid-template-columns:1fr 1fr;max-width:760px;width:100%;margin:0 auto}
+.kpanel{background:var(--navy-3);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpanel__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7FD3D0}
+.kpanel canvas{width:100%;aspect-ratio:1/1;border-radius:12px;display:block;background:#0B2545}
+#cvK{image-rendering:pixelated}
+.btn--ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--teal-2)}
+.presets{display:flex;flex-wrap:wrap;gap:10px}
+.lab9{display:grid;gap:22px}
+@media(min-width:900px){.lab9{grid-template-columns:.9fr 1.1fr;align-items:start}}
+#cv9{image-rendering:pixelated}
+.dots{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;margin:0}
+.dots li::marker{color:var(--orange)}
+.cards3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3 .n{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--orange-2)}
+.cards3 .card h3{font-size:1.1rem}
+.readout--3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.readout--3{grid-template-columns:1fr}}
+.ec{transform-box:fill-box;transform-origin:bottom;animation:ecpulse 2.4s ease-in-out infinite}
+@keyframes ecpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ec{animation:none}}
+</style>
+</head>
+<body>
+<header class="bookbar">
+  <div class="bookbar__in">
+    <a class="logo" href="../" style="text-decoration:none" title="Voltar ao sumário">Por dentro da <b>Ressonância</b></a>
+    <nav class="toc" aria-label="Seções do capítulo">
+      <a href="#ima">O ímã</a>
+      <a href="#implantes">Implantes</a>
+      <a href="#calor">O calor</a>
+      <a href="#ruido">O barulho</a>
+      <a href="#especiais">Casos especiais</a>
+      <a href="#lab">Posso entrar?</a>
+      <a href="#mitos">Mitos</a>
+      <a href="#resumo">Resumo</a>
+    </nav>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<!-- ============ ABERTURA ============ -->
+<section class="opener">
+  <div class="wrap opener__grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="kicker"><span class="chip chip--orange">Capítulo 20</span><span class="chip chip--teal">Parte 5 · Na vida real</span></div>
+      <h1>Segurança em primeiro lugar</h1>
+      <p class="opener__sub">Os três cuidados que tornam a ressonância um dos exames mais seguros da medicina</p>
+      <p class="opener__lead">A ressonância não usa raio-X nem radiação ionizante. Mesmo assim, ela tem três "forças" que pedem respeito: o <strong style="color:#fff">ímã</strong>, que puxa metais; as <strong style="color:#fff">ondas de rádio</strong>, que aquecem um pouquinho; e o <strong style="color:#fff">barulho</strong>. Para cada uma existem regras claras. Conhecê-las deixa o exame mais tranquilo, para você e para a equipe.</p>
+    </div>
+    <div class="opener__art" aria-label="Ilustração: aparelho de ressonância envolto por um escudo de luz com três ícones">
+      <img src="../img/cap20/01-abertura.webp" alt="Aparelho de ressonância envolto por um escudo de luz turquesa, com três símbolos de ímã, onda e som ao redor" width="1242" height="698" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,56px)">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="eyebrow">Ao final deste capítulo você vai saber</span>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O ÍMÃ ============ -->
+<section class="section" id="ima">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Risco 1</span>
+      <h2>O ímã que <span class="hl">puxa metais</span></h2>
+      <p>Você já sabe que o ímã nunca desliga (capítulo 18). Ele é tão forte que objetos de ferro e aço, como tesouras, chaves, cilindros de oxigênio e até cadeiras de rodas comuns, podem ser <strong>puxados com violência</strong> para dentro do tubo, virando projéteis.</p>
+      <p>Por isso o caminho até o aparelho é dividido em <strong>zonas</strong>, como as placas de trânsito de uma estrada. As primeiras são livres. Quanto mais perto do ímã, mais restrito: só entra quem passou pela triagem, acompanhado da equipe treinada. A última zona é a própria sala do exame.</p>
+      <p>Antes de entrar, você troca de roupa e deixa tudo num armário: celular, carteira, relógio, chaves, joias, grampos e cintos. Cartões de banco também ficam: o ímã pode apagar a tarja magnética.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap20/02-zonas.webp" alt="Corredor visto de cima dividido em quatro faixas de cor, do verde-água ao laranja, terminando na sala do aparelho" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig1" role="img" aria-label="As quatro zonas de acesso, da recepção até a sala do exame"></svg>
+        <figcaption>Quatro zonas: quanto mais perto do ímã, mais controle sobre quem e o que entra.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPLANTES ============ -->
+<section class="section bg-cream" id="implantes">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">O que está dentro do corpo</span>
+      <h2>Implantes: <span class="or">três etiquetas</span></h2>
+      <p>Muita gente tem algo de metal dentro do corpo: pinos, próteses, clipes, stents, marca-passo, implante de ouvido. Hoje, os fabricantes classificam cada implante em três grupos:</p>
+      <ul>
+        <li><strong>Seguro na ressonância:</strong> pode entrar sem restrições, como a maioria das próteses de titânio.</li>
+        <li><strong>Condicional:</strong> pode fazer o exame, desde que algumas regras sejam seguidas, como o tipo de aparelho e um modo especial. Muitos marca-passos modernos estão aqui.</li>
+        <li><strong>Não seguro:</strong> o exame não deve ser feito.</li>
+      </ul>
+      <p>Por isso a triagem pergunta tanto. Se você tem um implante, leve o <strong>cartão</strong> ou o relatório da cirurgia. Com o modelo exato, a equipe sabe qual regra seguir. Obturações e a maioria das próteses dentárias fixas não são problema.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap20/03-implantes.webp" alt="Silhueta de vidro com implantes destacados em três cores: turquesa, âmbar e vermelho-alaranjado" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig2" role="img" aria-label="As três etiquetas de implantes: seguro, condicional e não seguro"></svg>
+        <figcaption>As três etiquetas: seguro, condicional e não seguro.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALOR ============ -->
+<section class="section" id="calor">
+  <div class="wrap split">
+    <div class="prose read reveal">
+      <span class="eyebrow">Risco 2</span>
+      <h2>As ondas de rádio <span class="hl">aquecem um pouquinho</span></h2>
+      <p>Os empurrões de rádio entregam energia ao corpo, e parte dela vira <strong>calor</strong>, como num micro-ondas, só que em quantidade muito pequena e controlada. É normal sentir-se um pouco aquecido durante o exame.</p>
+      <p>O aparelho calcula essa energia o tempo todo, a partir do seu peso, e <strong>não deixa passar dos limites</strong> internacionais, que mantêm o aumento da temperatura do corpo abaixo de 1 °C.</p>
+      <p>Um cuidado simples evita pontos quentes: <strong>não cruze as pernas nem junte as mãos</strong>. Quando a pele encosta em pele formando um "anel", a corrente pode se concentrar ali. Pelo mesmo motivo, fios e cabos não devem formar laços sobre o corpo, e adesivos de medicamentos com metal são retirados.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap20/04-calor.webp" alt="Silhueta de vidro deitada com um leve brilho morno uniforme e um medidor elegante bem abaixo do limite" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig3" role="img" aria-label="Posição certa, com pernas e mãos separadas, e posição errada, com pernas cruzadas formando um anel"></svg>
+        <figcaption>Pernas e mãos separadas: nada de "anéis" de pele encostada.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUÍDO ============ -->
+<section class="section bg-cream" id="ruido">
+  <div class="wrap split split--rev">
+    <div class="prose read reveal">
+      <span class="eyebrow">Risco 3</span>
+      <h2>O barulho: <span class="or">proteja os ouvidos</span></h2>
+      <p>O barulho das bobinas de gradiente (capítulo 18) pode passar dos 100 decibéis. Por isso o protetor de ouvido é <strong>obrigatório</strong>: plugues de espuma, fones especiais, ou os dois juntos. Eles diminuem o som em cerca de 30 decibéis.</p>
+      <p>Encaixe bem os plugues e avise se um deles se soltar. Muitas clínicas oferecem música pelos fones, e existem receitas "silenciosas" para alguns exames, muito úteis em crianças.</p>
+    </div>
+    <div class="figstack">
+      <figure class="picfig reveal"><img class="pic" src="../img/cap20/05-ouvidos.webp" alt="Cabeça de vidro de perfil com fones e plugues, enquanto ondas sonoras intensas são barradas na entrada do ouvido" width="1242" height="698" loading="lazy" decoding="async"></figure>
+      <figure class="fig reveal">
+        <svg viewBox="0 0 520 300" id="fig4" role="img" aria-label="Comparação de barulhos: conversa, trânsito, ressonância e ressonância com protetor"></svg>
+        <figcaption>Com o protetor, o barulho cai para o nível de uma rua movimentada.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASOS ESPECIAIS ============ -->
+<section class="section" id="especiais">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    <div class="prose read reveal">
+      <span class="eyebrow">Situações que pedem conversa</span>
+      <h2>Gestação, contraste e <span class="hl">medo de lugar fechado</span></h2>
+      <p>Alguns casos não impedem o exame, mas pedem que você avise e converse com a equipe antes.</p>
+    </div>
+    <div class="cards3">
+      <div class="card reveal"><span class="n">1</span><h3>Gestação</h3><p>A ressonância é usada na gravidez quando o médico precisa da informação, porque não usa radiação. O contraste de gadolínio é evitado, a não ser em casos muito específicos. Sempre avise se houver chance de gravidez.</p></div>
+      <div class="card reveal"><span class="n">2</span><h3>Contraste e rins</h3><p>Conte sobre alergias, reações anteriores e problemas nos rins (capítulo 15). Com essas informações, a equipe decide se usa contraste, qual e em que dose.</p></div>
+      <div class="card reveal"><span class="n">3</span><h3>Medo de lugar fechado</h3><p>Avise com antecedência. Ajuda entrar com os pés primeiro quando possível, usar uma venda nos olhos, ouvir música, ter alguém na sala ou, em alguns casos, um calmante combinado com o médico.</p></div>
+    </div>
+    <div class="split">
+      <div class="box box--warm reveal">
+        <img class="pic" src="../img/cap20/06-triagem.webp" alt="Prancheta de vidro com um questionário de caixas de seleção sendo preenchido, ao lado de um cartão de implante" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Na prática: a triagem é sua aliada</h3>
+        <p>O questionário antes do exame pode parecer longo e repetitivo, mas cada pergunta tem motivo. Responda com calma, mesmo que já tenha respondido antes. Cirurgias antigas, estilhaços nos olhos e tatuagens recentes contam.</p>
+      </div>
+      <div class="box box--tip reveal">
+        <img class="pic" src="../img/cap20/07-botao.webp" alt="Mão segurando uma pequena pera de borracha de chamada, com um brilho turquesa suave e tranquilo" width="932" height="698" loading="lazy" decoding="async">
+        <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Na prática: o botão está com você</h3>
+        <p>Durante todo o exame, você segura uma pera de chamada. Se sentir calor demais, formigamento forte, falta de ar ou medo, aperte. A equipe fala com você pelo interfone na mesma hora e, se for preciso, interrompe o exame.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATÓRIO ============ -->
+<section class="section bg-cream" id="lab">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div class="prose read">
+      <span class="eyebrow">Experimente</span>
+      <h2>Posso entrar?</h2>
+      <p>Para cada item, escolha: pode entrar na sala, não pode, ou depende (avise a equipe). Veja a explicação de cada resposta.</p>
+    </div>
+    <div class="lab">
+      <div id="items" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start"></div>
+      <div class="readout readout--3"><div><small>Respondidos</small><b id="nOut">0 de 12</b></div><div><small>Acertos</small><b id="sOut">0</b></div><div><small>Regra de ouro</small><b>na dúvida, pergunte</b></div></div>
+      <p class="micro">Orientações gerais. A palavra final é sempre da equipe do serviço onde o exame será feito.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="section" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
+    <h2 style="color:#fff">A segurança em quatro números</h2>
+    <div class="stats">
+      <div class="stat"><b>0</b><span>radiação ionizante: a ressonância não usa raio-X.</span></div>
+      <div class="stat"><b>4</b><span>zonas de acesso separam a recepção da sala do ímã.</span></div>
+      <div class="stat"><b>&lt; 1 °C</b><span>é o limite de aumento da temperatura do corpo nos modos de exame comuns.</span></div>
+      <div class="stat"><b>~30 dB</b><span>é quanto o protetor de ouvido tira do barulho.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="section" id="mitos">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Mito ou verdade?</span>
+    <h2>Abra e descubra</h2>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap20/08-mitos.webp" alt="Profissional de jaleco conversando com um paciente na recepção, revisando juntos um questionário" width="1241" height="698" loading="lazy" decoding="async"></figure>
+    <div class="quiz myth" id="myths"></div>
+  </div>
+</section>
+
+<!-- ============ RESUMO ============ -->
+<section class="section" id="resumo" style="background:var(--navy)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Resumo em 30 segundos</span>
+    <h2 style="color:#fff">O capítulo inteiro em seis frases</h2>
+    <div class="summary"><ul id="sum"></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section bg-cream">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+    <span class="eyebrow">Teste rápido</span>
+    <h2>Três perguntas para fixar</h2>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ FIM ============ -->
+<section class="section next">
+  <div class="wrap next__in">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Fim da jornada</span>
+      <h2>Você agora sabe o que acontece dentro do tubo</h2>
+      <p>Dos prótons girando ao mapa do cérebro pensando, você percorreu toda a ressonância. No próximo exame, cada barulho, cada pedido de "prenda a respiração" e cada pergunta da triagem vão fazer sentido.</p>
+    </div>
+    <a class="pill-next" href="../">Voltar ao sumário <svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+<footer class="foot">Por dentro da Ressonância · Capítulo 20 · Material educativo, não substitui a orientação de um profissional de saúde.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CK='<span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const F='font-family="Inter"';
+
+/* textos */
+$('goals').innerHTML=['Por que nenhum objeto de ferro pode entrar na sala','Como funcionam as zonas de acesso','O que significam as etiquetas dos implantes','Por que as ondas de rádio aquecem e como isso é controlado','Como proteger os ouvidos do barulho','Como lidar com gestação, contraste e medo de lugar fechado']
+  .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
+$('sum').innerHTML=['A ressonância não usa radiação ionizante, mas tem três forças que pedem respeito: ímã, rádio e barulho.','O ímã puxa objetos de ferro com violência; zonas de acesso e triagem controlam o que entra.','Implantes são seguros, condicionais ou não seguros: leve o cartão do seu.','As ondas de rádio aquecem pouco e sob controle; não cruze pernas nem junte as mãos.','O protetor de ouvido é obrigatório e tira cerca de 30 decibéis do barulho.','Gestação, contraste e claustrofobia pedem conversa prévia; o botão de chamada fica sempre com você.']
+  .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
+$('quiz').innerHTML=[
+ ['1. Por que um cilindro de oxigênio comum não pode entrar na sala?','<b>Porque é de aço</b> e seria puxado com violência para dentro do ímã, virando um projétil.'],
+ ['2. Por que a equipe pede para não cruzar as pernas?','<b>Para não formar um "anel" de pele</b>, onde as ondas de rádio poderiam concentrar calor.'],
+ ['3. O que significa um implante "condicional"?','<b>Que o exame pode ser feito</b>, desde que sigam regras específicas daquele modelo.']
+].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
+$('myths').innerHTML=[
+ ['m','"Quem tem marca-passo nunca pode fazer ressonância."','Muitos marca-passos modernos são condicionais. Com o modelo certo, um protocolo especial e acompanhamento, o exame pode ser feito.'],
+ ['v','"O ímã continua puxando metais mesmo sem nenhum exame acontecendo."','O ímã está sempre ligado. Por isso as regras de entrada valem 24 horas por dia.'],
+ ['m','"Obturação nos dentes impede o exame."','Obturações e a maioria das próteses dentárias fixas não são problema. No máximo, causam uma pequena sombra na imagem perto da boca.'],
+ ['v','"Sentir um leve calor durante o exame é normal."','As ondas de rádio aquecem um pouquinho, sempre dentro de limites seguros. Se o calor for forte num ponto, avise.'],
+ ['m','"A ressonância usa radiação como o raio-X."','Ela usa um ímã e ondas de rádio. Não há radiação ionizante, a mesma do raio-X e da tomografia.']
+].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
+
+/* figura 1: zonas */
+{
+  const Z=[['I','recepção','livre','#7FD3D0'],['II','preparo','triagem','#B9D98C'],['III','acesso restrito','só com a equipe','#F2C46B'],['IV','sala do ímã','só após triagem','#EE6C1E']];
+  let g='';Z.forEach(([n,l,s,c],i)=>{const x=20+i*122;g+=`<rect x="${x}" y="60" width="114" height="150" rx="12" fill="${c}" fill-opacity="${.25+i*.15}" stroke="${c}" stroke-width="2.5"/><text x="${x+57}" y="104" text-anchor="middle" font-family="Source Serif 4,serif" font-size="30" font-weight="700" fill="#0B2545">${n}</text><text x="${x+57}" y="140" text-anchor="middle" ${F} font-size="12.5" font-weight="800" fill="#0B2545">${l}</text><text x="${x+57}" y="160" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">${s}</text>`});
+  g+=`<circle cx="${20+3*122+57}" cy="186" r="12" fill="none" stroke="#0B2545" stroke-width="4"/><path d="M30 240 H500" stroke="#0B2545" stroke-width="2"/><path d="M492 234 L502 240 L492 246" fill="none" stroke="#0B2545" stroke-width="2"/><text x="260" y="268" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">mais perto do ímã, mais controle</text>`;
+  $('fig1').innerHTML=g;
+}
+
+/* figura 2: etiquetas */
+{
+  let g='';
+  const tag=(x,shape,col,l,s)=>{let t='';if(shape==='sq')t+=`<rect x="${x+25}" y="50" width="90" height="90" rx="10" fill="${col}"/>`;if(shape==='tri')t+=`<path d="M${x+70} 44 L${x+122} 140 L${x+18} 140Z" fill="${col}"/>`;if(shape==='ci')t+=`<circle cx="${x+70}" cy="95" r="48" fill="${col}"/><path d="M${x+36} ${61} L${x+104} ${129}" stroke="#fff" stroke-width="10"/>`;
+    t+=`<text x="${x+70}" y="176" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0B2545">${l}</text><text x="${x+70}" y="196" text-anchor="middle" ${F} font-size="11.5" fill="#5B6C80">${s}</text>`;return t};
+  g+=tag(20,'sq','#3FAFAE','seguro','sem restrições')+tag(190,'tri','#F2B33D','condicional','seguindo regras')+tag(360,'ci','#E5483B','não seguro','não fazer o exame');
+  g+=`<text x="260" y="250" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">formas e cores inspiradas nos símbolos usados pelos fabricantes</text>`;
+  $('fig2').innerHTML=g;
+}
+
+/* figura 3: posição */
+{
+  const body=(x,cross)=>{let s=`<ellipse cx="${x+100}" cy="70" rx="22" ry="22" fill="#F4C9AE"/><rect x="${x+72}" y="94" width="56" height="90" rx="20" fill="#F4C9AE"/>`;
+    if(cross){s+=`<path d="M${x+86} 180 L${x+120} 260" stroke="#F4C9AE" stroke-width="18" stroke-linecap="round"/><path d="M${x+114} 180 L${x+80} 260" stroke="#F4C9AE" stroke-width="18" stroke-linecap="round"/><circle cx="${x+100}" cy="220" r="16" fill="none" stroke="#EE6C1E" stroke-width="4"/>`;
+      s+=`<path d="M${x+72} 110 Q${x+100} 150 ${x+128} 110" stroke="#F4C9AE" stroke-width="12" fill="none" stroke-linecap="round"/>`}
+    else{s+=`<path d="M${x+86} 180 L${x+78} 260" stroke="#F4C9AE" stroke-width="18" stroke-linecap="round"/><path d="M${x+114} 180 L${x+122} 260" stroke="#F4C9AE" stroke-width="18" stroke-linecap="round"/><path d="M${x+70} 100 L${x+50} 180" stroke="#F4C9AE" stroke-width="12" stroke-linecap="round"/><path d="M${x+130} 100 L${x+150} 180" stroke="#F4C9AE" stroke-width="12" stroke-linecap="round"/>`}
+    return s};
+  let g=body(30,false)+body(280,true);
+  g+=`<text x="130" y="290" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#0E7C7B">assim</text><text x="380" y="290" text-anchor="middle" ${F} font-size="13" font-weight="800" fill="#D75B10">assim não</text>`;
+  $('fig3').innerHTML=g;
+}
+
+/* figura 4: barulho */
+{
+  const B=[['conversa',60,'#7FD3D0'],['trânsito pesado',85,'#3FAFAE'],['ressonância',110,'#EE6C1E'],['com protetor',80,'#0E7C7B']];
+  let g='';B.forEach(([l,db,c],i)=>{const y=40+i*52,w=(db/120)*330;g+=`<text x="20" y="${y+22}" ${F} font-size="12.5" font-weight="700" fill="#0B2545">${l}</text><rect x="150" y="${y+6}" width="${w}" height="24" rx="12" fill="${c}"/><text x="${158+w}" y="${y+23}" ${F} font-size="12.5" font-weight="800" fill="#0B2545">~${db} dB</text>`});
+  g+=`<text x="260" y="270" text-anchor="middle" ${F} font-size="12" fill="#5B6C80">valores aproximados</text>`;
+  $('fig4').innerHTML=g;
+}
+
+/* laboratório: posso entrar? */
+{
+  const I=[
+    ['Celular','n','Celular não entra: o ímã pode danificá-lo e ele pode ser puxado.'],
+    ['Cartão de banco','n','O ímã pode apagar a tarja magnética. Fica no armário.'],
+    ['Grampo de cabelo','n','Pequeno, mas de aço: vira projétil e ainda deixa sombra na imagem.'],
+    ['Roupa do hospital','s','A roupa fornecida não tem metal: é a escolha certa.'],
+    ['Relógio','n','Relógios podem ser puxados e estragar, inclusive os inteligentes.'],
+    ['Obturação no dente','s','Obturações não são problema e não precisam de nenhum cuidado especial.'],
+    ['Aparelho auditivo','n','É eletrônico e tem metal: tire antes de entrar. A equipe fala com você pelo interfone.'],
+    ['Prótese de quadril','d','A maioria é segura, mas avise a equipe e, se possível, leve o relatório da cirurgia.'],
+    ['Marca-passo','d','Muitos modelos modernos são condicionais. Só com o modelo confirmado e um protocolo especial.'],
+    ['Óculos','n','Têm partes metálicas. Ficam do lado de fora e são devolvidos logo depois.'],
+    ['Adesivo de remédio na pele','d','Alguns têm uma camada metálica que pode aquecer. Mostre à equipe antes do exame.'],
+    ['Tatuagem','d','Quase sempre pode. Avise, principalmente se for recente ou grande, porque algumas tintas aquecem.']];
+  const L={s:'pode entrar',n:'não pode',d:'depende: avise'};
+  let done=0,score=0;
+  $('items').innerHTML=I.map(([t],i)=>`<div class="card" style="display:grid;gap:8px" data-i="${i}"><b>${t}</b><div class="presets" role="group" aria-label="${t}">${['s','n','d'].map(k=>`<button class="btn btn--ghost" data-k="${k}" aria-pressed="false">${L[k]}</button>`).join('')}</div><p class="micro" aria-live="polite" style="margin:0"></p></div>`).join('');
+  $('items').querySelectorAll('.card').forEach(card=>{const i=+card.dataset.i;let ans=false;
+    card.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(ans)return;ans=true;done++;const ok=b.dataset.k===I[i][1];if(ok)score++;
+      card.querySelectorAll('button').forEach(x=>{if(x.dataset.k===I[i][1]){x.className='btn btn--3';x.setAttribute('aria-pressed','true')}});
+      card.querySelector('p').textContent=(ok?'Isso! ':'Quase. Resposta: '+L[I[i][1]]+'. ')+I[i][2];
+      $('nOut').textContent=done+' de 12';$('sOut').textContent=score}))});
+}
+
+/* revelar ao rolar + progresso */
+{
+  const els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+  else els.forEach(e=>e.classList.add('in'));
+  const prog=$('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+}
+</script>
+</body>
+</html>
