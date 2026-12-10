@@ -427,11 +427,11 @@ details p b{color:var(--teal)}
     <div class="prose read reveal">
       <span class="eyebrow">Do relógio para a imagem</span>
       <h2>Mesmo corpo, duas fotos diferentes</h2>
-      <p>O aparelho escolhe <strong>quando</strong> escutar o sinal, como um fotógrafo escolhe quando clicar numa corrida.</p>
-      <p><strong>Escutando cedo</strong>, enquanto a seta se levanta, quem é rápido (a gordura) aparece branco e a água aparece preta. Essa é a imagem <strong>"em T1"</strong>, ótima para ver a anatomia.</p>
-      <p><strong>Escutando mais tarde</strong>, depois que o coro desafinou, quem ainda canta (a água) é que brilha. Essa é a imagem <strong>"em T2"</strong>, ótima para achar água onde não deveria haver.</p>
+      <p>O aparelho escolhe <strong>quando</strong> empurrar de novo e <strong>quando</strong> escutar, como um fotógrafo escolhe quando clicar numa corrida.</p>
+      <p><strong>Empurrando de novo cedo</strong>, antes de todo mundo se levantar, quem é rápido (a gordura) já está quase de pé, tem mais seta para deitar de novo e canta forte. A água, ainda pela metade, canta fraco: aparece preta. Essa é a imagem <strong>"em T1"</strong>, ótima para ver a anatomia.</p>
+      <p><strong>Esperando todos se levantarem e escutando mais tarde</strong>, depois que o coro desafinou, quem ainda canta (a água) é que brilha. Essa é a imagem <strong>"em T2"</strong>, ótima para achar água onde não deveria haver.</p>
     </div>
-    <figure class="picfig reveal" style="max-width:880px"><img class="pic" src="../img/cap04/06-hora-da-foto.webp" alt="O aparelho escolhe o momento certo de escutar o sinal, como um fotógrafo numa corrida" width="1400" height="781" loading="lazy" decoding="async"><figcaption>Escutar cedo ou tarde muda quem aparece claro.</figcaption></figure>
+    <figure class="picfig reveal" style="max-width:880px"><img class="pic" src="../img/cap04/06-hora-da-foto.webp" alt="O aparelho escolhe o momento certo de escutar o sinal, como um fotógrafo numa corrida" width="1400" height="781" loading="lazy" decoding="async"><figcaption>Empurrar de novo cedo ou escutar tarde muda quem aparece claro.</figcaption></figure>
     <div class="brains reveal">
       <div class="brain">
         <img class="brainimg" src="../img/cap04/07a-cerebro-t1.webp" alt="Cérebro em T1: líquido do centro escuro, gordura da pele clara" width="707" height="708" loading="lazy" decoding="async">
@@ -472,7 +472,7 @@ details p b{color:var(--teal)}
     <h2 style="color:#fff">A volta para casa em quatro números</h2>
     <div class="stats">
       <div class="stat"><b>2</b><span>relógios disparam juntos no fim de cada empurrão: T1 e T2.</span></div>
-      <div class="stat"><b>&lt; 0,5 s</b><span>é o que a gordura leva para ficar quase de pé de novo.</span></div>
+      <div class="stat"><b>~0,5 s</b><span>basta para a gordura recuperar mais de 80% da seta.</span></div>
       <div class="stat"><b>~4 s</b><span>é o ritmo da água em volta do cérebro, a mais lenta da corrida.</span></div>
       <div class="stat"><b>2 fotos</b><span>do mesmo lugar, T1 e T2, costumam fazer parte de quase todo exame.</span></div>
     </div>
@@ -532,7 +532,7 @@ const tissues=[{n:'Gordura',t1:260,t2:80,c:'#EE6C1E'},{n:'Músculo',t1:900,t2:45
 /* textos */
 $('goals').innerHTML=['O que acontece quando o empurrão de rádio acaba','O que são, de verdade, os famosos T1 e T2','Por que a gordura é rápida e a água é lenta','Como o aparelho escolhe a hora de "tirar a foto"','Por que a água às vezes é preta e às vezes branca','Como isso ajuda o médico a achar problemas']
   .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
-$('sum').innerHTML=['Quando o empurrão acaba, os prótons voltam para o lugar, de dois jeitos ao mesmo tempo.','T1: a seta se levanta, como uma bateria recarregando.','T2: o coro de prótons desafina e o sinal se apaga, bem mais rápido.','A gordura é rápida; a água solta é lenta nos dois relógios.','Escutando cedo, a gordura brilha (foto em T1). Escutando tarde, a água brilha (foto em T2).','Inchaços têm mais água e costumam aparecer brancos na foto em T2.']
+$('sum').innerHTML=['Quando o empurrão acaba, os prótons voltam para o lugar, de dois jeitos ao mesmo tempo.','T1: a seta se levanta, como uma bateria recarregando.','T2: o coro de prótons desafina e o sinal se apaga, bem mais rápido.','A gordura é a mais rápida para se levantar; para desafinar, fica no meio da turma. A água solta é a mais lenta nos dois relógios.','Empurrando de novo cedo, a gordura brilha (foto em T1). Escutando tarde, a água brilha (foto em T2).','Inchaços têm mais água e costumam aparecer brancos na foto em T2.']
   .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
 $('quiz').innerHTML=[
  ['1. Um cisto cheio de líquido aparece branco ou preto na foto em T2?','<b>Branco.</b> O líquido segura o "coro afinado" por mais tempo, então ainda está cantando quando o aparelho escuta.'],
@@ -578,8 +578,8 @@ $('myths').innerHTML=[
     tissues.forEach(t=>{g+=`<circle cx="${X(ms)}" cy="${Y(val(t,ms))}" r="6" fill="${t.c}" stroke="#fff" stroke-width="2"/>`});svg.innerHTML=g;}
   function update(){const ms=+slider.value;out.textContent=(ms/1000).toLocaleString('pt-BR',{minimumFractionDigits:mode==='t1'?1:2,maximumFractionDigits:mode==='t1'?1:2})+' s';
     tissues.forEach((t,i)=>{const v=val(t,ms);$('m'+i).style.width=(v*100).toFixed(1)+'%';$('v'+i).textContent=Math.round(v*100)+'%'});
-    if(mode==='t1')note.textContent=ms<60?'Logo depois do empurrão, ninguém se levantou ainda. Sem diferença, sem contraste.':ms>3500?'Esperou demais: quase todos já estão de pé, e a diferença diminui. Só a água ainda está atrasada.':'Olhe a diferença! A gordura já está quase de pé e a água ficou para trás. Uma foto agora sai "em T1": gordura branca, água escura.';
-    else note.textContent=ms<10?'No comecinho, todo mundo ainda canta junto. Sem diferença, sem contraste.':'Gordura e músculo já desafinaram, mas a água continua cantando. Uma foto agora sai "em T2": a água brilha.';
+    if(mode==='t1')note.textContent=ms<60?'Logo depois do empurrão, ninguém se levantou ainda. Sem diferença, sem contraste.':ms>3500?'Esperou demais: quase todos já estão de pé, e a diferença diminui. Só a água ainda está atrasada.':'Olhe a diferença! A gordura já está quase de pé e a água ficou para trás. Se o próximo empurrão vier agora, a foto sai "em T1": gordura branca, água escura.';
+    else note.textContent=ms<10?'No comecinho, todo mundo ainda canta junto. Sem diferença, sem contraste.':'O músculo já desafinou, a gordura está desafinando, mas a água continua cantando. Uma foto agora sai "em T2": a água brilha.';
     draw();}
   function setMode(m){mode=m;bT1.setAttribute('aria-pressed',m==='t1');bT2.setAttribute('aria-pressed',m==='t2');slider.max=cfg[m].max;slider.step=cfg[m].step;slider.value=cfg[m].start;update()}
   bT1.addEventListener('click',()=>setMode('t1'));bT2.addEventListener('click',()=>setMode('t2'));slider.addEventListener('input',update);

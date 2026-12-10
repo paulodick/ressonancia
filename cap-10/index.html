@@ -431,7 +431,7 @@ details p b{color:var(--teal)}
       <h2>O spin eco: <span class="hl">uma linha por vez</span></h2>
       <p>Lembra do capítulo 5? Depois do empurrão, os prótons se espalham. Um segundo empurrão faz todo mundo dar <strong>meia-volta</strong>, e eles se reencontram num <strong>eco</strong>. Essa é a receita do <strong>spin eco</strong>.</p>
       <p>No spin eco clássico, cada empurrão rende <strong>um eco</strong>, e cada eco enche <strong>uma linha</strong> da tabela do espaço k. Depois, é preciso esperar o TR inteiro antes do próximo empurrão.</p>
-      <p>Faça a conta: 256 linhas, uma a cada 3 segundos, dá quase <strong>13 minutos</strong> para uma única foto em T2. É como um banco com uma fila enorme e <strong>um caixa só</strong>.</p>
+      <p>Faça a conta: 256 linhas, uma a cada 3 segundos, dá quase <strong>13 minutos</strong> para uma série de fatias em T2. É como um banco com uma fila enorme e <strong>um caixa só</strong>.</p>
     </div>
     <div class="figstack">
 <figure class="picfig reveal"><img class="pic" src="../img/cap10/02-uma-linha.webp" alt="Um empurrão de rádio gera um único eco, que preenche só uma linha da tabela" width="1242" height="698" loading="lazy" decoding="async"></figure>
@@ -555,8 +555,8 @@ details p b{color:var(--teal)}
     <span class="eyebrow" style="background:rgba(127,211,208,.14);color:#7FD3D0">Números que impressionam</span>
     <h2 style="color:#fff">O turbo em quatro números</h2>
     <div class="stats">
-      <div class="stat"><b>~13 min</b><span>levaria uma foto em T2 no spin eco clássico, uma linha por vez.</span></div>
-      <div class="stat"><b>&lt; 1 min</b><span>leva a mesma foto com um trem de 16 ecos.</span></div>
+      <div class="stat"><b>~13 min</b><span>levaria uma série de fatias em T2 no spin eco clássico, uma linha por vez.</span></div>
+      <div class="stat"><b>&lt; 1 min</b><span>leva a mesma série com um trem de 16 ecos.</span></div>
       <div class="stat"><b>1986</b><span>foi o ano em que a ideia do trem de ecos foi apresentada.</span></div>
       <div class="stat"><b>~10 ms</b><span>é o intervalo típico entre um eco e o próximo do trem.</span></div>
     </div>
@@ -726,9 +726,9 @@ const toURL=arr=>{const cv=document.createElement('canvas');cv.width=cv.height=N
     $('nOut').textContent=shots;
     $('tOut').textContent=sec>=60?`${Math.floor(sec/60)} min ${String(sec%60).padStart(2,'0')} s`:`${sec} s`;
     $('dOut').textContent=E<=8?'nítidos':E<=16?'levemente suaves':'borrados';
-    note.textContent=E===1?'Spin eco clássico: uma linha por empurrão. A imagem é ótima, mas a foto leva quase 13 minutos. Ninguém fica parado tanto tempo.':
+    note.textContent=E===1?'Spin eco clássico: uma linha por empurrão. A imagem é ótima, mas a série de fatias leva quase 13 minutos. Ninguém fica parado tanto tempo.':
       E<=4?'O trem começou: menos empurrões, o tempo já caiu bastante e a imagem continua nítida.':
-      E<=16?'Ponto ideal da rotina: a foto sai em um ou dois minutos, com detalhes ainda bons. Repare que o centro da tabela é sempre do primeiro eco: é ele que manda no contraste aqui.':
+      E<=16?'Ponto ideal da rotina: a foto sai em um ou dois minutos, com detalhes ainda bons. Nesta simulação o primeiro eco vai para o centro da tabela (contraste de DP). Numa foto em T2 de verdade, a equipe colocaria um eco mais tardio no centro.':
       'Trem longo demais: muito rápido, mas os últimos ecos, que enchem as bordas, chegam fracos. As linhas finas do lado esquerdo começam a sumir.';
   }
   sE.addEventListener('input',draw);draw();

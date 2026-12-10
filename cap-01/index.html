@@ -285,7 +285,7 @@ details p b{color:var(--teal)}
       <div class="kicker"><span class="chip chip--orange">Capítulo 1</span><span class="chip chip--teal">Do zero, sem fórmulas</span></div>
       <h1>O que acontece dentro do tubo?</h1>
       <p class="opener__sub">Como um ímã gigante e ondas de rádio conseguem fotografar o interior do seu corpo</p>
-      <p class="opener__lead">Você deita numa mesa, entra num túnel, ouve uns barulhos estranhos e, meia hora depois, o médico vê seu cérebro em fatias, com detalhes do tamanho de um grão de arroz. Sem cortes, sem dor e sem nenhuma radiação. Parece mágica. Neste capítulo, você vai descobrir que é física, e que dá para entender tudo com exemplos do dia a dia.</p>
+      <p class="opener__lead">Você deita numa mesa, entra num túnel, ouve uns barulhos estranhos e, meia hora depois, o médico vê seu cérebro em fatias, com detalhes menores que um grão de arroz. Sem cortes, sem dor e sem a radiação do raio-X. Parece mágica. Neste capítulo, você vai descobrir que é física, e que dá para entender tudo com exemplos do dia a dia.</p>
     </div>
     <div class="opener__art" aria-label="Ilustração de um aparelho de ressonância magnética com o paciente deitado na mesa">
       <img class="heroimg" src="../img/cap01/01-abertura.webp" width="1000" height="1000" alt="Paciente deitada tranquila entrando no túnel iluminado de um aparelho de ressonância magnética">
@@ -411,12 +411,12 @@ details p b{color:var(--teal)}
       <span class="eyebrow">Claro e escuro</span>
       <h2>Por que algumas partes ficam brancas e outras pretas?</h2>
       <p>Depois do empurrão, cada tecido "volta para o lugar" num ritmo diferente. A gordura volta depressa. A água solta, como a do líquido em volta do cérebro, volta devagar.</p>
-      <p>O aparelho escolhe o momento certo de escutar, e quem estiver respondendo mais forte naquele instante aparece mais claro. Mudando o momento, muda o "filtro" da foto: numa imagem a água fica preta, em outra ela fica branca.</p>
-      <p>É como fotografar uma corrida: dependendo do segundo em que você clica, um corredor ou outro aparece na frente. Esse é o assunto do Capítulo 4.</p>
+      <p>O aparelho escolhe de quanto em quanto tempo empurra e em que momento escuta. Mudando esses dois tempos, muda o "filtro" da foto: numa imagem a água fica preta, em outra ela fica branca.</p>
+      <p>É como se houvesse duas provas. Na primeira, uma corrida, vence quem se recupera mais rápido, e a gordura chega na frente. Na segunda, uma prova de resistência, vence quem continua cantando por mais tempo, e aí a água ganha. Dependendo da prova que o aparelho destaca, um tecido ou outro aparece claro. Esse é o assunto do Capítulo 4.</p>
     </div>
     <figure class="fig reveal">
       <img src="../img/cap01/10-corrida.webp" width="1200" height="900" loading="lazy" alt="Corrida entre três gotas: gordura laranja na frente, músculo azul no meio e água atrás, com câmeras ao longo da pista">
-      <figcaption>A gordura (laranja) dispara na frente, o músculo vem depois e a água fica para trás. Mesma corrida, dois cliques. Cada clique gera uma imagem com contraste diferente.</figcaption>
+      <figcaption>Na corrida da recuperação, a gordura (laranja) dispara na frente e a água fica para trás. Na prova de resistência é o contrário: a água é a última a se calar. Cada prova gera uma imagem com contraste diferente.</figcaption>
     </figure>
   </div>
 </section>
@@ -537,7 +537,7 @@ const icons={
 $('steps').innerHTML=[
  ['on','Passo 1','Alinhar','O ímã gigante faz uma parte das bussolinhas do corpo apontar na mesma direção, como soldados em fila.'],
  ['rf','Passo 2','Empurrar','Uma onda de rádio, na frequência certa, dá um "empurrão" nas bussolinhas e as tira da fila por um instante.'],
- ['listen','Passo 3','Escutar','Ao voltar para a fila, as bussolinhas emitem um sinal de rádio fraquinho. Uma antena perto do corpo capta esse "eco".'],
+ ['listen','Passo 3','Escutar','Deitadas e girando juntas, as bussolinhas funcionam como um ímã que gira e produzem um sinal de rádio fraquinho. Uma antena perto do corpo capta esse sinal, que vai sumindo à medida que elas voltam para a fila.'],
  ['build','Passo 4','Montar','Um computador junta milhares desses ecos e calcula quanto sinal veio de cada ponto. O resultado é a imagem.']
 ].map(([k,n,h,p])=>`<div class="step reveal"><div class="step__art">${stepImg[k]?`<img src="${stepImg[k]}" width="800" height="600" loading="lazy" alt="">`:`<svg viewBox="0 0 200 140" aria-hidden="true">${icons[k]}</svg>`}</div><div class="step__body"><span class="step__n">${n}</span><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 

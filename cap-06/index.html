@@ -448,7 +448,7 @@ details p b{color:var(--teal)}
       <div class="c c--t1" role="cell"><b>Foto em T1</b><span>Gordura branca, água escura.</span></div>
       <div class="c c--x" role="cell"><b>Mistura</b><span>Pouco sinal e contraste confuso. Quase não se usa.</span></div>
       <div class="h" role="rowheader">TR longo</div>
-      <div class="c c--dp" role="cell"><b>Foto em DP</b><span>Mostra quanta água há em cada lugar.</span></div>
+      <div class="c c--dp" role="cell"><b>Foto em DP</b><span>Mostra quantos prótons há em cada lugar, na água e na gordura.</span></div>
       <div class="c c--t2" role="cell"><b>Foto em T2</b><span>Água e inchaços brilham.</span></div>
     </div>
   </div>
@@ -505,7 +505,7 @@ details p b{color:var(--teal)}
       <div class="box box--warm reveal">
         <img class="pic" src="../img/cap06/11-tempo.webp" alt="Ampulheta de vidro com areia laranja e uma espiral de pulsos turquesa ao redor" width="932" height="698" loading="lazy" decoding="async">
         <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Na prática: a conta do tempo</h3>
-        <p>Com um TR de 3 segundos e 256 empurrões, uma única foto levaria quase 13 minutos. Ninguém aguentaria ficar parado tanto tempo. A solução é aproveitar vários ecos a cada empurrão, o "trem de ecos" que você viu no capítulo 5. Ele aparece em detalhes no capítulo 10.</p>
+        <p>Com um TR de 3 segundos e 256 empurrões, uma série de fatias em T2 levaria quase 13 minutos. Ninguém aguentaria ficar parado tanto tempo. A solução é aproveitar vários ecos a cada empurrão, o "trem de ecos" que você viu no capítulo 5. Ele aparece em detalhes no capítulo 10.</p>
       </div>
       <div class="box box--tip reveal">
         <h3><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Na prática: cada foto, uma missão</h3>
@@ -606,7 +606,7 @@ $('sum').innerHTML=['O aparelho repete o empurrão centenas de vezes para montar
 $('quiz').innerHTML=[
  ['1. Uma foto foi feita com TR curto e TE curto. Que receita é essa?','<b>Foto em T1.</b> O TR curto liga o T1 e o TE curto desliga o T2.'],
  ['2. Por que a foto em T2 costuma demorar mais?','<b>Porque precisa de TR longo.</b> O aparelho espera vários segundos entre um empurrão e outro, e repete isso muitas vezes.'],
- ['3. Na foto em DP, o que faz um tecido aparecer mais claro?','<b>Ter mais prótons de hidrogênio, ou seja, mais água.</b> Com TR longo e TE curto, os relógios quase não interferem, e sobra a quantidade.']
+ ['3. Na foto em DP, o que faz um tecido aparecer mais claro?','<b>Ter mais prótons de hidrogênio, seja de água ou de gordura.</b> Com TR longo e TE curto, os relógios quase não interferem, e sobra a quantidade.']
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
  ['m','"Cada tipo de foto precisa de um aparelho diferente."','O mesmo aparelho faz todas. Basta mudar o TR e o TE no computador.'],
