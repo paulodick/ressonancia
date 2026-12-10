@@ -605,15 +605,15 @@ $('sum').innerHTML=['O aparelho repete o empurrão centenas de vezes para montar
   .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
 $('quiz').innerHTML=[
  ['1. Uma foto foi feita com TR curto e TE curto. Que receita é essa?','<b>Foto em T1.</b> O TR curto liga o T1 e o TE curto desliga o T2.'],
- ['2. Por que a foto em T2 costuma demorar mais?','<b>Porque precisa de TR longo.</b> O aparelho espera vários segundos entre um empurrão e outro, e repete isso muitas vezes.'],
+ ['2. Por que a foto em T2 costuma demorar mais?','<b>Porque precisa de TR longo.</b> No spin eco clássico, o aparelho espera vários segundos entre um empurrão e outro, e repete isso muitas vezes. O turbo, do capítulo 10, resolve boa parte disso.'],
  ['3. Na foto em DP, o que faz um tecido aparecer mais claro?','<b>Ter mais prótons de hidrogênio, seja de água ou de gordura.</b> Com TR longo e TE curto, os relógios quase não interferem, e sobra a quantidade.']
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
  ['m','"Cada tipo de foto precisa de um aparelho diferente."','O mesmo aparelho faz todas. Basta mudar o TR e o TE no computador.'],
  ['v','"A água pode ser preta numa foto e branca na outra, no mesmo exame."','É exatamente o efeito dos botões: em T1 ela fica escura, em T2 ela brilha.'],
  ['m','"Ponderada em T2 quer dizer que a foto foi feita em 2 segundos."','"Ponderada" quer dizer "com destaque para". Ponderada em T2 é uma foto que destaca o Relógio 2, o coro que desafina.'],
- ['v','"A foto em T2 costuma ser uma das etapas mais longas."','Ela precisa de TR longo, então o aparelho espera mais entre um empurrão e outro.'],
- ['m','"Quanto mais tempo o aparelho escutar, melhor fica a foto."','Escutar tarde demais deixa quase tudo em silêncio. O segredo é escutar na hora certa para o que se quer ver.']
+ ['v','"A foto em T2 costuma ser uma das etapas mais longas."','No spin eco clássico, sim: ela precisa de TR longo, então o aparelho espera mais entre um empurrão e outro. O turbo, do capítulo 10, encurta bastante essa etapa.'],
+ ['m','"Quanto mais tarde o aparelho escutar (TE maior), melhor fica a foto."','Escutar tarde demais deixa quase tudo em silêncio, e a imagem fica com mais chuvisco. O segredo é escutar na hora certa para o que se quer ver.']
 ].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
 
 /* figura TR: baterias com TR curto e longo */

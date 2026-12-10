@@ -378,7 +378,7 @@ details p b{color:var(--teal)}
   <div class="wrap" style="margin-top:clamp(30px,4vw,48px)">
     <div class="box box--tip reveal" style="max-width:880px">
       <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Quanto é "um tiquinho"?</h3>
-      <p>A rampa é minúscula perto do ímã principal: muda a força em menos de 1% de uma ponta do corpo à outra. Mas os prótons são tão sensíveis à nota que essa diferença já basta para separar pontos a menos de 1 milímetro de distância.</p>
+      <p>A rampa é minúscula perto do ímã principal: muda a força em cerca de 1% ou menos de uma ponta do corpo à outra. Mas os prótons são tão sensíveis à nota que essa diferença já basta para separar pontos a menos de 1 milímetro de distância.</p>
     </div>
   </div>
 </section>
@@ -390,7 +390,7 @@ details p b{color:var(--teal)}
       <span class="eyebrow">Passo 1 · A fatia</span>
       <h2>Primeiro, escolher <span class="hl">uma fatia</span></h2>
       <p>Com a rampa ligada, o aparelho manda o empurrão de rádio numa faixa estreita de notas. Lembra da ressonância? Só responde quem está <strong>sintonizado</strong>. Então só os prótons de uma camada fina do corpo se deitam. O resto nem percebe.</p>
-      <p>É como fatiar um pão: o aparelho escolhe uma fatia de cada vez. Mudando a nota, a fatia anda pelo corpo. Alargando a faixa de notas, a fatia fica mais grossa.</p>
+      <p>É como fatiar um pão: o aparelho escolhe uma fatia de cada vez. Mudando a nota, a fatia anda pelo corpo. Alargando a faixa de notas, a fatia fica mais grossa; deixando a rampa mais íngreme, ela fica mais fina.</p>
       <p>E tem um bônus: como existem três gradientes, a fatia pode ser cortada <strong>em qualquer direção</strong>, sem mexer você na mesa. Os médicos usam três nomes:</p>
     </div>
     <div class="figstack">
@@ -460,7 +460,7 @@ details p b{color:var(--teal)}
     <div class="addr">
       <div class="card reveal"><span class="n">1</span><h3>A fatia</h3><p>Como a cidade do endereço. Escolhida pela nota do empurrão de rádio.</p></div>
       <div class="card reveal"><span class="n">2</span><h3>A coluna</h3><p>Como a rua. Descoberta pela nota em que cada coluna canta enquanto a antena escuta.</p></div>
-      <div class="card reveal"><span class="n">3</span><h3>A linha</h3><p>Como o número da casa. Descoberta pelo "adiantamento", repetido centenas de vezes.</p></div>
+      <div class="card reveal"><span class="n">3</span><h3>A linha</h3><p>Como o número da casa. Descoberta pelo "adiantamento", repetido centenas de vezes.</p><p><em>Nos livros técnicos, a coluna é a "codificação de frequência" e a linha, a "codificação de fase".</em></p></div>
     </div>
   </div>
 </section>
@@ -479,7 +479,7 @@ details p b{color:var(--teal)}
       <div class="box box--warm reveal">
         <img class="pic" src="../img/cap07/08-protetor.webp" alt="Paciente tranquila deitada no aparelho usando fones de ouvido, com as ondas de som parando nos fones" width="932" height="698" loading="lazy" decoding="async">
         <h3><svg class="ico" viewBox="0 0 24 24"><path d="M3 14v-4a9 9 0 0 1 18 0v4"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg>Na prática: proteja os ouvidos</h3>
-        <p>O barulho pode passar de 100 decibéis, como um show de rock. Por isso a equipe sempre oferece protetor auricular ou fones de ouvido. Use sempre, mesmo em exames curtos.</p>
+        <p>O barulho chega a 100 decibéis ou mais, como um show de rock. Por isso a equipe sempre oferece protetor auricular ou fones de ouvido. Use sempre, mesmo em exames curtos.</p>
       </div>
       <div class="box box--tip reveal">
         <img class="pic" src="../img/cap07/09-formigamento.webp" alt="Braço translúcido apoiado numa almofada, com faíscas turquesa delicadas percorrendo a pele" width="932" height="698" loading="lazy" decoding="async">
@@ -497,7 +497,7 @@ details p b{color:var(--teal)}
     <h2 style="color:#fff">O endereço em quatro números</h2>
     <div class="stats">
       <div class="stat"><b>3</b><span>gradientes, um para cada direção do corpo.</span></div>
-      <div class="stat"><b>&lt; 1%</b><span>é quanto a rampa muda a força do ímã de uma ponta à outra.</span></div>
+      <div class="stat"><b>~1%</b><span>ou menos é quanto a rampa muda a força do ímã de uma ponta à outra.</span></div>
       <div class="stat"><b>1 a 5 mm</b><span>é a espessura típica de cada fatia de um exame.</span></div>
       <div class="stat"><b>+100 dB</b><span>pode ser o barulho dos gradientes, como um show de rock.</span></div>
     </div>
@@ -569,7 +569,7 @@ $('quiz').innerHTML=[
  ['3. O que causa o barulho alto durante o exame?','<b>Os gradientes.</b> Eles ligam e desligam muito depressa dentro do ímã forte e vibram como um alto-falante.']
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
- ['m','"O barulho quer dizer que tem algo errado com o aparelho."','O barulho é normal e esperado. É o som dos gradientes trabalhando para montar a imagem.'],
+ ['m','"O barulho quer dizer que tem algo errado com o aparelho."','O barulho é normal e esperado. É o som dos gradientes trabalhando para montar a imagem. Só avise a equipe se ouvir algo muito diferente do habitual, como um rangido ou um estalo seco.'],
  ['v','"O aparelho pode fazer cortes em qualquer direção sem você se mexer."','Combinando os três gradientes, a fatia pode ser escolhida de frente, de lado, de cima ou até inclinada.'],
  ['m','"Os gradientes são o próprio ímã gigante."','O ímã gigante fica sempre ligado. Os gradientes são bobinas menores, por dentro dele, que ligam e desligam o tempo todo.'],
  ['m','"Quanto mais fina a fatia, sempre melhor."','Fatias finas mostram mais detalhe, mas têm menos prótons e, por isso, menos sinal. Esse equilíbrio é assunto do capítulo 9.'],

@@ -429,7 +429,7 @@ details p b{color:var(--teal)}
       <span class="eyebrow">Do relógio para a imagem</span>
       <h2>Mesmo corpo, duas fotos diferentes</h2>
       <p>O aparelho escolhe <strong>quando</strong> empurrar de novo e <strong>quando</strong> escutar, como um fotógrafo escolhe quando clicar numa corrida.</p>
-      <p><strong>Empurrando de novo cedo</strong>, antes de todo mundo se levantar, quem é rápido (a gordura) já está quase de pé, tem mais seta para deitar de novo e canta forte. A água, ainda pela metade, canta fraco: aparece preta. Essa é a imagem <strong>"em T1"</strong>, ótima para ver a anatomia.</p>
+      <p><strong>Empurrando de novo cedo</strong>, antes de todo mundo se levantar, quem é rápido (a gordura) já está quase de pé, tem mais seta para deitar de novo e canta forte. A água, ainda lá embaixo, canta fraco: aparece preta. Essa é a imagem <strong>"em T1"</strong>, ótima para ver a anatomia.</p>
       <p><strong>Esperando todos se levantarem e escutando mais tarde</strong>, depois que o coro desafinou, quem ainda canta (a água) é que brilha. Essa é a imagem <strong>"em T2"</strong>, ótima para achar água onde não deveria haver.</p>
     </div>
     <figure class="picfig reveal" style="max-width:880px"><img class="pic" src="../img/cap04/06-hora-da-foto.webp" alt="O aparelho escolhe o momento certo de escutar o sinal, como um fotógrafo numa corrida" width="1400" height="781" loading="lazy" decoding="async"><figcaption>Empurrar de novo cedo ou escutar tarde muda quem aparece claro.</figcaption></figure>
@@ -533,7 +533,7 @@ const tissues=[{n:'Gordura',t1:260,t2:80,c:'#EE6C1E'},{n:'Músculo',t1:900,t2:45
 /* textos */
 $('goals').innerHTML=['O que acontece quando o empurrão de rádio acaba','O que são, de verdade, os famosos T1 e T2','Por que a gordura é rápida e a água é lenta','Como o aparelho escolhe a hora de "tirar a foto"','Por que a água às vezes é preta e às vezes branca','Como isso ajuda o médico a achar problemas']
   .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
-$('sum').innerHTML=['Quando o empurrão acaba, os prótons voltam para o lugar, de dois jeitos ao mesmo tempo.','T1: a seta se levanta, como uma bateria recarregando.','T2: o coro de prótons desafina e o sinal se apaga, bem mais rápido.','A gordura é a mais rápida para se levantar; para desafinar, fica no meio da turma. A água solta é a mais lenta nos dois relógios.','Empurrando de novo cedo, a gordura brilha (foto em T1). Escutando tarde, a água brilha (foto em T2).','Inchaços têm mais água e costumam aparecer brancos na foto em T2.']
+$('sum').innerHTML=['Quando o empurrão acaba, os prótons voltam para o lugar, de dois jeitos ao mesmo tempo.','T1: a seta se levanta, como uma bateria recarregando.','T2: o coro de prótons desafina e o sinal se apaga, bem mais rápido.','A gordura é a mais rápida para se levantar; para desafinar, fica no meio da turma. A água solta é a mais lenta para se levantar (T1) e a que demora mais a desafinar (T2).','Empurrando de novo cedo, a gordura brilha (foto em T1). Escutando tarde, a água brilha (foto em T2).','Inchaços têm mais água e costumam aparecer brancos na foto em T2.']
   .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
 $('quiz').innerHTML=[
  ['1. Um cisto cheio de líquido aparece branco ou preto na foto em T2?','<b>Branco.</b> O líquido segura o "coro afinado" por mais tempo, então ainda está cantando quando o aparelho escuta.'],
@@ -543,9 +543,9 @@ $('quiz').innerHTML=[
 $('myths').innerHTML=[
  ['m','"Primeiro acontece o T1 e, quando ele termina, começa o T2."','Os dois relógios disparam juntos, no instante em que o empurrão acaba. O T2 só é muito mais rápido.'],
  ['m','"Tudo que aparece branco na imagem é doença."','Depende da foto. Na foto em T2, o líquido normal do corpo também é branco. O médico compara várias fotos antes de concluir qualquer coisa.'],
- ['v','"A mesma parte do corpo pode ser branca numa foto e preta em outra."','É justamente o truque da ressonância: mudando a hora de escutar, muda quem brilha.'],
+ ['v','"A mesma parte do corpo pode ser branca numa foto e preta em outra."','É justamente o truque da ressonância: mudando de quanto em quanto tempo o aparelho empurra e quando ele escuta, muda quem brilha.'],
  ['m','"O contraste é uma tinta que aparece sozinha na imagem."','Ele não aparece sozinho. Ele acelera a volta dos prótons vizinhos, e é por isso que o tecido acende.'],
- ['v','"Um exame tem várias sequências de fotos diferentes."','Cada sequência escolhe uma hora diferente de escutar. Por isso o exame tem vários barulhos e várias etapas.']
+ ['v','"Um exame tem várias sequências de fotos diferentes."','Cada sequência escolhe tempos diferentes de empurrar e de escutar. Por isso o exame tem vários barulhos e várias etapas.']
 ].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
 
 /* cérebros esquemáticos */

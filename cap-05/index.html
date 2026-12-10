@@ -449,7 +449,7 @@ details p b{color:var(--teal)}
       <h2>O que o eco <span class="or">não consegue</span> trazer de volta</h2>
       <p>Lembra do segundo culpado, os vizinhos? No laboratório, ligue a opção <strong>"Vida real"</strong> e veja o que acontece.</p>
       <p>Agora os corredores tropeçam de vez em quando, cada um num momento diferente, sem padrão nenhum. O apito continua funcionando, mas os tropeços não se desfazem. Na chegada, alguns ficam um pouco para trás e o eco sai <strong>mais fraco</strong>.</p>
-      <p>E isso é ótimo! A parte que o eco recupera é a desafinação fixa: defeitos do ímã e pequenas distorções que não mudam com o tempo, como as perto do ar dos seios da face. Ela não diz nada sobre o tecido. A parte que <strong>não volta</strong> depende do tecido: na água solta, quase não há tropeços; em outros tecidos, há muitos.</p>
+      <p>E isso é ótimo! A parte que o eco recupera é a desafinação fixa: defeitos do ímã e pequenas distorções que não mudam com o tempo, como as perto do ar dos seios da face. No spin eco, essa parte é descartada. (No capítulo 11 você vai ver técnicas que, ao contrário, aproveitam esse "desafino".) A parte que <strong>não volta</strong> depende do tecido: na água solta, quase não há tropeços; em outros tecidos, há muitos.</p>
       <p>Ou seja: o eco limpa a desafinação fixa e deixa aparecer <strong>só a diferença que vem do corpo</strong>. É essa diferença que faz a água brilhar nas fotos "em T2", como você viu no capítulo anterior.</p>
     </div>
     <div class="figstack">
@@ -565,7 +565,7 @@ const F='font-family="Inter"';
 /* textos */
 $('goals').innerHTML=['Por que o sinal dos prótons some tão depressa','Qual parte desse sumiço pode ser desfeita','O que é um eco e como ele é criado','Por que o eco sempre chega no dobro do tempo','O que é o TE, sigla que aparece em todo exame','Como o eco ajuda a água a brilhar nas fotos']
   .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
-$('sum').innerHTML=['O sinal dos prótons some depressa por dois motivos: a desafinação fixa (ímã imperfeito, ar, metal) e os vizinhos.','A desafinação fixa é sempre igual, então pode ser desfeita.','Um segundo empurrão faz os prótons darem meia-volta, como corredores ao ouvir um apito.','Quando eles se reencontram, o sinal volta: isso é o eco.','O eco chega no dobro do tempo do apito. Esse intervalo se chama TE.','O que o eco não recupera vem do próprio corpo, e é isso que faz a água brilhar em T2.']
+$('sum').innerHTML=['O sinal dos prótons some depressa por dois motivos: a desafinação fixa (ímã imperfeito, ar, metal) e os vizinhos.','A desafinação fixa é sempre igual, então pode ser desfeita.','Um segundo empurrão faz os prótons darem meia-volta, como corredores ao ouvir um apito.','Quando eles se reencontram, o sinal volta: isso é o eco.','O eco chega no dobro do tempo do apito. Do primeiro empurrão até o eco, o tempo se chama TE.','O que o eco não recupera vem do próprio corpo, e é isso que faz a água brilhar em T2.']
   .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
 $('quiz').innerHTML=[
  ['1. Se o segundo empurrão acontece 40 milésimos de segundo depois do primeiro, quando chega o eco?','<b>Aos 80 milésimos de segundo.</b> O eco sempre chega no dobro do tempo do apito.'],
@@ -577,7 +577,7 @@ $('myths').innerHTML=[
  ['v','"O eco recupera um sinal que parecia ter sumido."','É exatamente isso. O sinal não tinha acabado, só estava "embaralhado". O segundo empurrão desembaralha.'],
  ['m','"Com ecos suficientes, dá para recuperar o sinal para sempre."','Cada eco sai um pouco mais fraco, por causa dos vizinhos. Depois de um tempo, não sobra mais nada para recuperar.'],
  ['v','"Muitos exames usam vários ecos seguidos para ganhar tempo."','Sim. As sequências rápidas encadeiam dezenas de ecos para montar a imagem em menos tempo.'],
- ['m','"O eco é um defeito que atrapalha a imagem."','É o contrário: o eco é a ferramenta que limpa a desafinação fixa e deixa aparecer o que realmente vem do corpo.']
+ ['m','"O eco é uma falha que o aparelho precisa corrigir."','É o contrário: o eco é a ferramenta que limpa a desafinação fixa e deixa aparecer o que realmente vem do corpo.']
 ].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
 
 /* figura 1: sinal que some */

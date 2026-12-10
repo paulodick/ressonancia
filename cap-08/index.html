@@ -414,8 +414,8 @@ details p b{color:var(--teal)}
     <div class="prose read reveal">
       <span class="eyebrow">O nome estranho</span>
       <h2>A tabela dos ingredientes: <span class="hl">o espaço k</span></h2>
-      <p>O aparelho guarda cada ingrediente numa tabela. Essa tabela é o <strong>espaço k</strong>. O nome assusta, mas pense nela como uma <strong>despensa organizada</strong>.</p>
-      <p>No <strong>centro</strong> da tabela ficam as listras largas, as que dão o contraste. Quanto mais longe do centro, mais finas as listras. Nas <strong>bordas</strong> moram os detalhes.</p>
+      <p>O aparelho guarda cada ingrediente numa tabela. Essa tabela é o <strong>espaço k</strong>. O "k" vem de "número de onda", que diz quão fina é cada listra. O nome assusta, mas pense nela como uma <strong>despensa organizada</strong>.</p>
+      <p>No <strong>centro</strong> da tabela ficam as listras largas, as que dão o contraste. Quanto mais longe do centro, mais finas as listras. Nas <strong>bordas</strong> moram os detalhes, e nos cantos ficam as listras inclinadas.</p>
       <p>E aqui o capítulo 7 se encaixa. Lembra que cada eco era colhido com um "adiantamento" diferente? Cada adiantamento enche <strong>uma linha da tabela</strong>. Por isso o aparelho repete o empurrão centenas de vezes: uma linha por vez, até a despensa ficar completa.</p>
     </div>
     <div class="figstack">
@@ -470,7 +470,7 @@ details p b{color:var(--teal)}
     <div class="prose read reveal">
       <span class="eyebrow">O último passo</span>
       <h2>Do quebra-cabeça <span class="hl">à imagem</span></h2>
-      <p>Quando a tabela está cheia, o computador faz o caminho de volta: pega cada ingrediente, desenha o seu padrão de listras na medida certa e soma tudo. É como um ouvido treinado que escuta um acorde e diz quais notas foram tocadas, só que ao contrário.</p>
+      <p>Quando a tabela está cheia, o computador faz o caminho de volta: pega cada ingrediente, desenha o seu padrão de listras na medida certa e soma tudo. Cada ingrediente tem uma força e um pequeno deslocamento das listras, e o computador usa os dois. É como um ouvido treinado que escuta um acorde e diz quais notas foram tocadas, só que ao contrário.</p>
       <p>Essa conta tem nome: <strong>transformada de Fourier</strong>, em homenagem a um matemático francês. Você não precisa saber fazê-la. Basta saber que ela transforma a tabela de listras numa imagem, em <strong>frações de segundo</strong>.</p>
       <p>É por isso que, no fim de cada etapa do exame, a imagem aparece na tela quase na mesma hora. O trabalho demorado é encher a tabela. Montar a imagem é rapidinho.</p>
     </div>
@@ -484,10 +484,10 @@ details p b{color:var(--teal)}
     <div class="prose read reveal">
       <span class="eyebrow">Na vida real</span>
       <h2>Por que <span class="or">ficar parado</span> faz tanta diferença</h2>
-      <p>A tabela é preenchida aos poucos, linha por linha, ao longo de vários minutos. Se você se mexe no meio do caminho, as linhas colhidas antes e depois do movimento descrevem dois corpos em lugares diferentes. A receita fica misturada.</p>
-      <p>E como cada linha fala da imagem inteira, o estrago não fica num cantinho: aparecem <strong>cópias fantasmas</strong> repetidas ao longo da imagem, sempre na mesma direção. Você viu isso no botão "Paciente se mexeu". Esse e outros "enganos" da imagem estão no capítulo 19.</p>
+      <p>A tabela é preenchida aos poucos, linha por linha, ao longo de vários minutos. Se você se mexe no meio do caminho, as linhas colhidas antes e depois do movimento descrevem dois corpos em lugares diferentes. A receita fica misturada e a imagem borra.</p>
+      <p>E como cada linha fala da imagem inteira, o estrago não fica num cantinho. Se o movimento é repetitivo, como a respiração ou o batimento do coração, aparecem <strong>cópias fantasmas</strong> repetidas ao longo da imagem, sempre na mesma direção. Você viu isso no botão "Paciente se mexeu". Esse e outros "enganos" da imagem estão no capítulo 19.</p>
     </div>
-    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap08/06-fantasmas.webp" alt="Cérebro sobre uma placa de vidro com cópias fantasmas tênues repetidas acima e abaixo" width="932" height="698" loading="lazy" decoding="async"><figcaption>Um movimento no meio da coleta espalha cópias fantasmas pela imagem.</figcaption></figure>
+    <figure class="picfig reveal" style="max-width:620px"><img class="pic" src="../img/cap08/06-fantasmas.webp" alt="Cérebro sobre uma placa de vidro com cópias fantasmas tênues repetidas acima e abaixo" width="932" height="698" loading="lazy" decoding="async"><figcaption>Um movimento repetitivo no meio da coleta espalha cópias fantasmas pela imagem.</figcaption></figure>
     <div class="split">
       <div class="box box--warm reveal">
         <img class="pic" src="../img/cap08/07-parado.webp" alt="Paciente deitado imóvel na mesa do aparelho, com uma bobina sobre o abdome" width="932" height="698" loading="lazy" decoding="async">
@@ -569,18 +569,18 @@ const F='font-family="Inter"';
 /* textos */
 $('goals').innerHTML=['Por que a ressonância não fotografa ponto por ponto','Como uma imagem pode ser montada somando listras','A diferença entre listras largas (contraste) e finas (detalhe)','O que é o espaço k e como ele é preenchido','Como o computador transforma a tabela em imagem','Por que se mexer durante o exame cria fantasmas']
   .map(t=>`<div class="goal">${CK}${t}</div>`).join('');
-$('sum').innerHTML=['A ressonância não mede pontinhos: mede quanto de cada padrão de listras existe no corpo.','Qualquer imagem pode ser montada somando listras largas e finas.','As listras largas dão o contraste; as finas dão as bordas e os detalhes.','Os ingredientes ficam numa tabela, o espaço k: contraste no centro, detalhes nas bordas.','Cada eco enche uma linha da tabela; no fim, o computador monta a imagem em menos de um segundo.','Como cada linha fala da imagem inteira, um movimento no meio da coleta cria fantasmas.']
+$('sum').innerHTML=['A ressonância não mede pontinhos: mede quanto de cada padrão de listras existe no corpo.','Qualquer imagem pode ser montada somando listras largas e finas.','As listras largas dão o contraste; as finas dão as bordas e os detalhes.','Os ingredientes ficam numa tabela, o espaço k: contraste no centro, detalhes nas bordas.','No modo clássico, cada eco enche uma linha da tabela; no fim, o computador monta a imagem em menos de um segundo.','Como cada linha fala da imagem inteira, um movimento no meio da coleta borra a imagem e, se for repetitivo, cria fantasmas.']
   .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
 $('quiz').innerHTML=[
  ['1. Se o aparelho colhesse só o centro do espaço k, como ficaria a imagem?','<b>Com o contraste certo, mas borrada.</b> O centro guarda as listras largas; faltariam as finas, que desenham os detalhes.'],
  ['2. O que preenche cada linha da tabela?','<b>Um eco.</b> Cada eco é colhido com um "adiantamento" diferente e vira uma linha do espaço k.'],
- ['3. Por que um movimento rápido estraga a imagem inteira, e não só um pedaço?','<b>Porque cada ponto da tabela fala do corpo todo.</b> As linhas misturadas espalham o erro e criam cópias fantasmas pela imagem.']
+ ['3. Por que um movimento rápido estraga a imagem inteira, e não só um pedaço?','<b>Porque cada ponto da tabela fala do corpo todo.</b> As linhas misturadas espalham o erro: borram a imagem e, se o movimento se repete, criam cópias fantasmas.']
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
  ['m','"O aparelho tira uma foto do corpo, como uma câmera."','Ele colhe ingredientes, linha por linha, numa tabela. A imagem só aparece quando o computador junta tudo.'],
  ['m','"Cada ponto do espaço k é um ponto do corpo."','Cada ponto da tabela é um padrão de listras que atravessa a imagem inteira.'],
  ['v','"O centro da tabela é o que mais pesa no contraste da imagem."','É lá que ficam as listras largas, que decidem o claro e o escuro de cada região.'],
- ['v','"Se mexer um pouquinho pode criar cópias fantasmas na imagem."','As linhas colhidas antes e depois do movimento não combinam, e o erro se espalha pela imagem.'],
+ ['v','"Se mexer um pouquinho pode criar cópias fantasmas na imagem."','As linhas colhidas antes e depois do movimento não combinam, e o erro se espalha pela imagem. Movimentos repetitivos, como a respiração, são os que mais criam fantasmas.'],
  ['m','"Montar a imagem é a parte demorada do exame."','O demorado é encher a tabela. O computador monta a imagem em menos de um segundo.']
 ].map(([k,q,a])=>`<details><summary><span class="qq">${q}</span>${CHEV}</summary><p><span class="mv mv--${k}">${k==='m'?'Mito':'Verdade'}</span> ${a}</p></details>`).join('');
 

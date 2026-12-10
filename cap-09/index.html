@@ -420,7 +420,7 @@ details p b{color:var(--teal)}
       <h2>Pixel pequeno, <span class="or">pouca chuva no balde</span></h2>
       <p>A imagem é feita de quadradinhos, os pixels. Na ressonância, cada pixel é na verdade uma <strong>caixinha de tecido</strong>, porque a fatia tem espessura. Essa caixinha tem um nome: <strong>voxel</strong>.</p>
       <p>Imagine baldes espalhados num quintal durante uma chuva fina. Um balde largo enche rápido. Um copinho junta só algumas gotas. Com os voxels é igual: cada um junta o sinal dos prótons que estão dentro dele.</p>
-      <p><strong class="hl">Voxel pequeno</strong> mostra detalhes finos, mas junta pouco sinal. <strong class="or">Voxel grande</strong> junta muito sinal, mas mistura detalhes. Encolher o pixel pela metade nos dois lados deixa cada caixinha com <strong>um quarto</strong> do sinal.</p>
+      <p><strong class="hl">Voxel pequeno</strong> mostra detalhes finos, mas junta pouco sinal. <strong class="or">Voxel grande</strong> junta muito sinal, mas mistura detalhes. Encolher o pixel pela metade nos dois lados deixa cada caixinha com <strong>um quarto</strong> do sinal, mantida a espessura da fatia.</p>
     </div>
     <div class="figstack">
 <figure class="picfig reveal"><img class="pic" src="../img/cap09/03-voxels.webp" alt="Duas fatias do mesmo cérebro: uma com cubinhos pequenos e fracos, outra com cubos grandes e brilhantes" width="1242" height="698" loading="lazy" decoding="async"><figcaption>Caixinhas pequenas brilham fraco; caixinhas grandes brilham forte, mas ficam quadriculadas.</figcaption></figure>
@@ -610,7 +610,7 @@ $('quiz').innerHTML=[
  ['3. Para procurar uma lesão bem pequena, o que a equipe costuma escolher?','<b>Fatias finas e pixels pequenos</b>, aceitando um exame mais longo para compensar o sinal menor.']
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
- ['m','"Um exame mais demorado quer dizer que acharam alguma coisa."','O tempo depende do protocolo escolhido para a região e a pergunta do médico. Etapas extras são rotina.'],
+ ['m','"Um exame mais demorado quer dizer que acharam alguma coisa."','O tempo depende do protocolo escolhido para a região e a pergunta do médico. Às vezes o médico acrescenta etapas para esclarecer um detalhe, o que não significa que seja algo grave.'],
  ['v','"Pixels menores mostram mais detalhe, mas a imagem fica com mais chuvisco."','Cada caixinha menor junta menos sinal, e o chuvisco passa a aparecer mais.'],
  ['m','"Repetir a coleta duas vezes deixa a imagem duas vezes melhor."','Dobra o tempo, mas a imagem fica só cerca de 40% mais limpa. Para dobrar a limpeza, são quatro repetições.'],
  ['v','"Um aparelho de 3 tesla tem mais sinal que um de 1,5 tesla."','Até o dobro. Esse sinal extra pode virar mais detalhe, menos chuvisco ou menos tempo.'],

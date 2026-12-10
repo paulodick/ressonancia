@@ -429,7 +429,7 @@ details p b{color:var(--teal)}
     <div class="prose read reveal">
       <span class="eyebrow">A receita clássica</span>
       <h2>O spin eco: <span class="hl">uma linha por vez</span></h2>
-      <p>Lembra do capítulo 5? Depois do empurrão, os prótons se espalham. Um segundo empurrão faz todo mundo dar <strong>meia-volta</strong>, e eles se reencontram num <strong>eco</strong>. Essa é a receita do <strong>spin eco</strong>.</p>
+      <p>Lembra do capítulo 5? Depois de um empurrão de 90°, os prótons se espalham. Um segundo empurrão, de 180°, faz todo mundo dar <strong>meia-volta</strong>, e eles se reencontram num <strong>eco</strong>. Essa é a receita do <strong>spin eco</strong>.</p>
       <p>No spin eco clássico, cada empurrão rende <strong>um eco</strong>, e cada eco enche <strong>uma linha</strong> da tabela do espaço k. Depois, é preciso esperar o TR inteiro antes do próximo empurrão.</p>
       <p>Faça a conta: 256 linhas, uma a cada 3 segundos, dá quase <strong>13 minutos</strong> para uma série de fatias em T2. É como um banco com uma fila enorme e <strong>um caixa só</strong>.</p>
     </div>
@@ -451,7 +451,7 @@ details p b{color:var(--teal)}
       <h2>O turbo: <span class="or">vários ecos</span> por empurrão</h2>
       <p>Alguém teve uma ideia esperta: se uma meia-volta cria um eco, por que não dar <strong>várias meias-voltas seguidas</strong>? Cada uma cria um novo eco, e o sinal ainda não acabou.</p>
       <p>Essa fileira de ecos se chama <strong>trem de ecos</strong>. E o truque está no adiantamento do capítulo 7: entre um eco e outro, o aparelho muda o adiantamento. Assim, <strong>cada eco do trem enche uma linha diferente</strong> da tabela.</p>
-      <p>Com um trem de 16 ecos, o aparelho enche 16 linhas a cada empurrão. A foto que levava 13 minutos fica pronta em <strong>menos de um minuto</strong>. É o ônibus que leva 16 passageiros por viagem, em vez de um carro com um só.</p>
+      <p>Com um trem de 16 ecos, o aparelho enche 16 linhas a cada empurrão. A foto que levava 13 minutos fica pronta em <strong>menos de um minuto</strong>: até 16 vezes mais rápido (na prática, um pouco menos). É o ônibus que leva 16 passageiros por viagem, em vez de um carro com um só.</p>
       <p>Essa receita tem vários nomes, conforme o fabricante: <strong>turbo spin eco</strong> (TSE), <strong>fast spin eco</strong> (FSE) ou <strong>RARE</strong>. É tudo a mesma ideia.</p>
     </div>
     <div class="figstack">
@@ -519,7 +519,7 @@ details p b{color:var(--teal)}
     <figure class="picfig reveal"><img class="pic" src="../img/cap10/05-preco.webp" alt="Três painéis de vidro: cérebro com bordas suaves, joelho com gordura clara e silhueta recebendo ondas de rádio" width="1242" height="698" loading="lazy" decoding="async"></figure>
     <div class="cards3">
       <div class="card reveal"><span class="n">1</span><h3>Detalhes mais suaves</h3><p>Os últimos ecos do trem já estão fracos. Se eles enchem as bordas da tabela, os detalhes ficam um pouco borrados. Trem longo demais, imagem macia demais.</p></div>
-      <div class="card reveal"><span class="n">2</span><h3>Gordura mais clara</h3><p>Com tantas meias-voltas seguidas, a gordura não tem tempo de "desafinar" como faria no spin eco clássico. Por isso, no T2 turbo, a gordura aparece bem clara. Os truques para apagá-la estão no capítulo 12.</p></div>
+      <div class="card reveal"><span class="n">2</span><h3>Gordura mais clara</h3><p>As meias-voltas muito frequentes "seguram" o sinal da gordura, que no spin eco clássico caía mais depressa. Por isso, no T2 turbo, a gordura aparece bem clara. Os truques para apagá-la estão no capítulo 12.</p></div>
       <div class="card reveal"><span class="n">3</span><h3>Mais energia de rádio</h3><p>Cada meia-volta é um empurrão forte de rádio. Muitos deles em sequência aquecem um pouquinho o corpo. O aparelho controla esse limite o tempo todo.</p></div>
     </div>
   </div>
@@ -558,7 +558,7 @@ details p b{color:var(--teal)}
       <div class="stat"><b>~13 min</b><span>levaria uma série de fatias em T2 no spin eco clássico, uma linha por vez.</span></div>
       <div class="stat"><b>&lt; 1 min</b><span>leva a mesma série com um trem de 16 ecos.</span></div>
       <div class="stat"><b>1986</b><span>foi o ano em que a ideia do trem de ecos foi apresentada.</span></div>
-      <div class="stat"><b>~10 ms</b><span>é o intervalo típico entre um eco e o próximo do trem.</span></div>
+      <div class="stat"><b>~5 a 15 ms</b><span>é o intervalo típico entre um eco e o próximo do trem.</span></div>
     </div>
   </div>
 </section>
@@ -619,12 +619,12 @@ $('sum').innerHTML=['No spin eco, um empurrão e uma meia-volta criam um eco.','
   .map(t=>`<li>${CK}<span>${t}</span></li>`).join('');
 $('quiz').innerHTML=[
  ['1. No spin eco clássico, quantas linhas da tabela são preenchidas a cada repetição?','<b>Uma.</b> Um empurrão, um eco, uma linha. Por isso ele é lento.'],
- ['2. Com um trem de 8 ecos, quantas vezes mais rápido fica o exame?','<b>Cerca de 8 vezes.</b> Cada empurrão passa a encher 8 linhas da tabela.'],
+ ['2. Com um trem de 8 ecos, quantas vezes mais rápido fica o exame?','<b>Até 8 vezes.</b> Cada empurrão passa a encher 8 linhas da tabela. Na prática, o ganho é um pouco menor.'],
  ['3. Num trem de ecos, qual eco decide o contraste da imagem?','<b>O que vai para o centro da tabela.</b> A hora dele é o TE efetivo.']
 ].map(([q,a])=>`<details><summary>${q}${CHEV}</summary><p>${a}</p></details>`).join('');
 $('myths').innerHTML=[
  ['m','"Turbo quer dizer imagem de pior qualidade."','O turbo é o padrão dos exames justamente porque mantém ótima qualidade num tempo curto. Só um trem longo demais deixa os detalhes mais suaves.'],
- ['v','"Na foto em T2 turbo, a gordura aparece bem clara."','As meias-voltas seguidas impedem a gordura de desafinar. Por isso a equipe muitas vezes usa um truque para apagá-la.'],
+ ['v','"Na foto em T2 turbo, a gordura aparece bem clara."','As meias-voltas muito frequentes "seguram" o sinal da gordura. Por isso a equipe muitas vezes usa um truque para apagá-la.'],
  ['m','"Todos os ecos do trem têm o mesmo peso na imagem."','O eco que enche o centro da tabela manda no contraste. Os outros cuidam dos detalhes.'],
  ['v','"TSE, FSE e RARE são a mesma técnica com nomes diferentes."','São nomes dados por fabricantes e pesquisadores diferentes para a mesma ideia: o trem de ecos.'],
  ['m','"Quanto maior o trem de ecos, sempre melhor."','Trens muito longos deixam a imagem borrada e aquecem mais. A equipe escolhe o tamanho certo para cada caso.']
